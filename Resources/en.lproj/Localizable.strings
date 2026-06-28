@@ -143,3 +143,22 @@
 "plan.actions.title" = "Plan Actions";
 "plan.actions.simulate" = "Simulate";
 "plan.actions.record" = "Record payment";
+
+"simulation.title" = "Simulation";
+"simulation.done" = "Done";
+"simulation.headline" = "Test a different month";
+"simulation.subtitle" = "Adjust payment inputs to see projected payoff and interest changes.";
+"simulation.controls.title" = "Scenario Controls";
+"simulation.extraPayment" = "Extra monthly payment";
+"simulation.reserve" = "Emergency reserve";
+"simulation.strategy" = "Strategy";
+"simulation.projected.title" = "Projected Result";
+"simulation.projected.subtitle" = "Estimates for planning purposes.";
+"simulation.months" = "Months";
+"simulation.interest" = "Estimated interest";
+"simulation.available" = "Available payment";
+"simulation.difference.title" = "Compared with current plan";
+"simulation.monthsSaved" = "Months saved";
+"simulation.monthsDelayed" = "Months delayed";
+"simulation.interestDifference" = "Estimated interest difference";
+"simulation.disclaimer" = "Projected dates and interest are estimates based on your inputs and may vary.";

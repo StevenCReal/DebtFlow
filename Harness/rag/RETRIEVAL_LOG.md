@@ -109,3 +109,13 @@ Key context extracted: Strategy switching must use existing planner assumptions;
 Missing context: Payment recording action remains pending until payment tracking phase.  
 Confidence: high  
 Next action: Gate Phase 10 and review P11-001.
+
+Date: 2026-06-28  
+Task ID: P11-001  
+Agent: Domain Logic Agent / UI Engineer Agent / QA Eval Agent  
+Retrieved files: `AGENTS.md`, `Harness/WORK_BOARD.md`, `ViewModels/AppViewModels.swift`, `Views/PlanView.swift`, `Services/RepaymentPlanner.swift`, localization resources, ViewModel tests.  
+Reason for retrieval: Implement Simulation UI and ViewModel behavior.  
+Key context extracted: Simulation must reuse existing planner assumptions and communicate projected/estimated differences without guarantees.  
+Missing context: Scenario persistence and device visual verification remain pending.  
+Confidence: high  
+Next action: Gate Phase 11 and review P12-001.

@@ -53,3 +53,9 @@ Follow-up: Revisit shared app state when an app container is introduced.
 Context: Phase 10 targeted Plan + Strategy UI.  
 Decision: Add `PlanView` that uses `PlanViewModel` and existing `RepaymentPlanner` outputs.  
 Follow-up: Wire simulation and payment recording actions in their assigned phases.
+
+2026-06-28: Launch Simulation as a Plan sheet using existing planner assumptions.
+
+Context: Phase 11 needed scenario controls without introducing a new financial model or persistence surface.  
+Decision: Add `SimulationView` as a Plan-launched sheet and extend `SimulationViewModel` to recalculate with payment, reserve, and strategy adjustments through `RepaymentPlanner`.  
+Follow-up: Payment recording remains assigned to the Payment Tracking phase.

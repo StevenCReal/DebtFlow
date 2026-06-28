@@ -87,3 +87,11 @@ What changed: Added localized Plan screen, strategy picker, recommendation list,
 Verification: `swift test` passed with 35 tests.  
 Decision: Phase 10 passes gate; repayment algorithm unchanged.  
 Next: Manager review P11-001 Simulation.
+
+Date: 2026-06-28  
+Phase: Phase 11  
+Task: P11-001  
+What changed: Added localized Simulation sheet launched from Plan with payment adjustment, reserve contribution, strategy selection, projected payoff months, estimated interest, and difference summaries.  
+Verification: `swift test` passed with 36 tests.  
+Decision: Phase 11 passes gate; simulation reuses existing repayment planner assumptions and uses projected/estimated copy.  
+Next: Manager review P12-001 Payment Tracking.

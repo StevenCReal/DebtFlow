@@ -2,6 +2,7 @@ import SwiftUI
 
 public struct PlanView: View {
     @State private var viewModel: PlanViewModel
+    @State private var isShowingSimulation = false
     private let currencyCode: String
 
     public init(viewModel: PlanViewModel = PlanViewModel(), currencyCode: String = "USD") {
@@ -24,6 +25,16 @@ public struct PlanView: View {
         .background(DebtFlowColors.appBackground.ignoresSafeArea())
         .navigationTitle("tab.plan")
         .debtFlowNavigationTitleDisplayMode()
+        .sheet(isPresented: $isShowingSimulation) {
+            SimulationView(
+                viewModel: SimulationViewModel(
+                    debts: viewModel.debts,
+                    cashFlow: viewModel.cashFlow,
+                    strategy: viewModel.selectedStrategy
+                ),
+                currencyCode: currencyCode
+            )
+        }
     }
 
     private var header: some View {
@@ -117,14 +128,16 @@ public struct PlanView: View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader("plan.actions.title")
             HStack(spacing: 10) {
-                actionButton("plan.actions.simulate", iconName: "slider.horizontal.3")
-                actionButton("plan.actions.record", iconName: "plus.circle")
+                actionButton("plan.actions.simulate", iconName: "slider.horizontal.3") {
+                    isShowingSimulation = true
+                }
+                actionButton("plan.actions.record", iconName: "plus.circle") {}
             }
         }
     }
 
-    private func actionButton(_ title: LocalizedStringKey, iconName: String) -> some View {
-        Button {} label: {
+    private func actionButton(_ title: LocalizedStringKey, iconName: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
             HStack(spacing: 8) {
                 Image(systemName: iconName)
                 Text(title)

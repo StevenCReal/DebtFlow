@@ -143,3 +143,22 @@
 "plan.actions.title" = "计划操作";
 "plan.actions.simulate" = "模拟";
 "plan.actions.record" = "记录还款";
+
+"simulation.title" = "模拟";
+"simulation.done" = "完成";
+"simulation.headline" = "测试不同的月度方案";
+"simulation.subtitle" = "调整还款输入，查看预计还清时间和利息变化。";
+"simulation.controls.title" = "场景控制";
+"simulation.extraPayment" = "每月额外还款";
+"simulation.reserve" = "应急储备";
+"simulation.strategy" = "策略";
+"simulation.projected.title" = "预计结果";
+"simulation.projected.subtitle" = "仅用于规划目的的估算。";
+"simulation.months" = "月数";
+"simulation.interest" = "预计利息";
+"simulation.available" = "可用还款";
+"simulation.difference.title" = "与当前计划对比";
+"simulation.monthsSaved" = "节省月数";
+"simulation.monthsDelayed" = "延后月数";
+"simulation.interestDifference" = "预计利息差异";
+"simulation.disclaimer" = "预计日期和利息基于你的输入估算，实际情况可能会变化。";

@@ -354,14 +354,16 @@ public enum OnboardingAccent: Sendable {
     case mint
 }
 
+@Observable
 @MainActor
 public final class SimulationViewModel {
     public private(set) var basePlan: RepaymentPlan
     public private(set) var simulatedPlan: RepaymentPlan
     public private(set) var extraMonthlyPaymentAdjustment: Double
+    public private(set) var emergencyReserveContribution: Double
+    public private(set) var strategy: RepaymentStrategy
     private var debts: [Debt]
-    private var cashFlow: CashFlow
-    private var strategy: RepaymentStrategy
+    private var baseCashFlow: CashFlow
 
     public init(
         debts: [Debt] = SampleData.debts,
@@ -370,9 +372,10 @@ public final class SimulationViewModel {
         extraMonthlyPaymentAdjustment: Double = 0
     ) {
         self.debts = debts
-        self.cashFlow = cashFlow
+        self.baseCashFlow = cashFlow
         self.strategy = strategy
         self.extraMonthlyPaymentAdjustment = extraMonthlyPaymentAdjustment
+        self.emergencyReserveContribution = cashFlow.emergencyReserveContribution
         self.basePlan = RepaymentPlanner.createPlan(debts: debts, cashFlow: cashFlow, strategy: strategy)
         self.simulatedPlan = RepaymentPlanner.createPlan(
             debts: debts,
@@ -384,6 +387,36 @@ public final class SimulationViewModel {
 
     public func update(extraMonthlyPaymentAdjustment: Double) {
         self.extraMonthlyPaymentAdjustment = extraMonthlyPaymentAdjustment
+        recalculate()
+    }
+
+    public func update(strategy: RepaymentStrategy) {
+        self.strategy = strategy
+        recalculate()
+    }
+
+    public func update(emergencyReserveContribution: Double) {
+        self.emergencyReserveContribution = max(0, emergencyReserveContribution)
+        recalculate()
+    }
+
+    public var monthsDifference: Int {
+        basePlan.projectedPayoffMonths - simulatedPlan.projectedPayoffMonths
+    }
+
+    public var estimatedInterestDifference: Double {
+        basePlan.estimatedInterest - simulatedPlan.estimatedInterest
+    }
+
+    private func recalculate() {
+        let cashFlow = CashFlow(
+            id: baseCashFlow.id,
+            monthlyIncome: baseCashFlow.monthlyIncome,
+            fixedExpenses: baseCashFlow.fixedExpenses,
+            variableExpenses: baseCashFlow.variableExpenses,
+            emergencyReserveContribution: emergencyReserveContribution,
+            updatedAt: baseCashFlow.updatedAt
+        )
         simulatedPlan = RepaymentPlanner.createPlan(
             debts: debts,
             cashFlow: cashFlow,

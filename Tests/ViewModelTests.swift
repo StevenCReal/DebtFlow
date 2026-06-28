@@ -109,6 +109,20 @@ struct ViewModelTests {
         viewModel.update(extraMonthlyPaymentAdjustment: 1_000)
 
         #expect(viewModel.simulatedPlan.projectedPayoffMonths < baseMonths)
+        #expect(viewModel.monthsDifference > 0)
+        #expect(viewModel.estimatedInterestDifference >= 0)
+    }
+
+    @Test
+    func simulationUpdatesStrategyAndReserveContribution() {
+        let viewModel = SimulationViewModel(debts: SampleData.debts, cashFlow: SampleData.cashFlow)
+
+        viewModel.update(strategy: .snowball)
+        viewModel.update(emergencyReserveContribution: 1_000)
+
+        #expect(viewModel.strategy == .snowball)
+        #expect(viewModel.emergencyReserveContribution == 1_000)
+        #expect(viewModel.simulatedPlan.availableToPay == SampleData.cashFlow.availableForDebtPayment - 1_000)
     }
 
     @Test
