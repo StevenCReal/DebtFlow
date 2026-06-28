@@ -240,6 +240,7 @@ public final class MilestonesViewModel {
     }
 }
 
+@Observable
 @MainActor
 public final class SettingsViewModel {
     public private(set) var preferences: UserPreferences
@@ -267,6 +268,21 @@ public final class SettingsViewModel {
 
     public func setNotificationsEnabled(_ enabled: Bool) throws {
         preferences.notificationsEnabled = enabled
+        try persist()
+    }
+
+    public func setDueDateReminderEnabled(_ enabled: Bool) throws {
+        preferences.dueDateReminderEnabled = enabled
+        try persist()
+    }
+
+    public func setMonthlyReviewReminderEnabled(_ enabled: Bool) throws {
+        preferences.monthlyReviewReminderEnabled = enabled
+        try persist()
+    }
+
+    public func setPaymentReminderEnabled(_ enabled: Bool) throws {
+        preferences.paymentReminderEnabled = enabled
         try persist()
     }
 

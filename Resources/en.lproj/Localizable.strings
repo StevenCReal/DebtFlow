@@ -194,3 +194,22 @@
 "milestones.current.subtitle" = "The next milestone DebtFlow is watching.";
 "milestones.timeline.title" = "Timeline";
 "milestones.timeline.subtitle" = "Completed, current, and locked milestones.";
+
+"profile.title" = "Profile";
+"profile.subtitle" = "Local settings for how DebtFlow plans and reminds you.";
+"profile.local.title" = "Local-first";
+"profile.local.subtitle" = "Your v1 data stays on this device";
+"profile.planning.title" = "Planning Preferences";
+"profile.planning.subtitle" = "Choose defaults used across planning views.";
+"profile.strategy" = "Strategy";
+"profile.currency" = "Currency";
+"profile.notifications.title" = "Notifications";
+"profile.notifications.subtitle" = "Reminder switches are stored locally.";
+"profile.notifications.master" = "Enable notifications";
+"profile.notifications.dueDate" = "Due date reminders";
+"profile.notifications.payment" = "Payment reminders";
+"profile.notifications.review" = "Monthly review reminders";
+"profile.privacy.title" = "Privacy";
+"profile.privacy.message" = "DebtFlow v1 is designed around local-only financial data. External sync, bank connections, and cloud accounts are not enabled here.";
+"profile.error.title" = "Could not save settings";
+"profile.error.dismiss" = "OK";

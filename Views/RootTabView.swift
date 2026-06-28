@@ -66,9 +66,7 @@ private extension RootTabView {
         case .milestones:
             MilestonesView()
         case .profile:
-            PlaceholderTabView(tab: tab)
-                .navigationTitle(tab.titleKey)
-                .debtFlowNavigationTitleDisplayMode()
+            ProfileView()
         }
     }
 }

@@ -111,3 +111,11 @@ What changed: Added localized Milestones screen, progress summary, current focus
 Verification: `swift test` passed with 38 tests.  
 Decision: Phase 13 passes gate; milestones remain progress-focused and avoid guaranteed outcome copy.  
 Next: P14-001 Profile + Settings under today's yellow auto-continue approval.
+
+Date: 2026-06-28  
+Phase: Phase 14  
+Task: P14-001  
+What changed: Added localized Profile + Settings screen, observable settings state, strategy/currency preferences, notification preference toggles, and local-first privacy copy.  
+Verification: `swift test` passed with 38 tests.  
+Decision: Phase 14 passes gate; settings remain local-only and persist through existing preferences store.  
+Next: P15-001 Local Notifications under today's yellow auto-continue approval.

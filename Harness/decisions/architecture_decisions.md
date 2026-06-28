@@ -71,3 +71,9 @@ Follow-up: Reconcile this local sheet state with a shared app-wide container whe
 Context: Phase 13 needed to replace the placeholder while dynamic milestone generation is not yet specified.  
 Decision: Add `MilestonesView` using `MilestonesViewModel` and existing milestone timeline data, with localized progress and current-focus framing.  
 Follow-up: Derive milestone state from real payment history when app-wide state is introduced.
+
+2026-06-28: Route Profile tab to local-first settings.
+
+Context: Phase 14 needed settings and privacy framing without introducing account/cloud behavior.  
+Decision: Add `ProfileView` using observable `SettingsViewModel`, persisted user preferences, local reminder toggles, and local-first privacy copy.  
+Follow-up: Implement actual local notification scheduling in the notifications phase.

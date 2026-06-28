@@ -391,3 +391,31 @@ Risks: Settings must preserve local-first/privacy framing
 Token/cost: Estimated; acceptable  
 Can continue automatically: Yes, user approved today's yellow tasks  
 Next: Implement P14-001 Profile + Settings
+
+## 2026-06-28 - P14-001
+
+Agent Run Report  
+Phase: Phase 14  
+Task ID: P14-001  
+Owner: UI Engineer Agent / Persistence Agent / Product Architect Agent  
+Risk: Yellow  
+Files changed: `Views/ProfileView.swift`, `Views/RootTabView.swift`, `ViewModels/AppViewModels.swift`, localization resources, tests, harness records  
+Implemented: Profile tab with planning preferences, currency selection, local notification preference toggles, and local-first privacy copy  
+Verification: `swift test` passed with 38 tests  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Actual local notification scheduling remains pending  
+Human review: User approved automatic continuation for today's yellow tasks  
+Next: P15-001 Local Notifications
+
+Manager Report  
+Phase: Phase 14  
+Task: P14-001  
+Work board: P14-001 done; P15-001 queued  
+Subagents: UI Engineer, Persistence, and Product Architect roles applied; QA gate via `swift test`  
+Blocked: None  
+Decisions: Profile settings remain local-first and do not introduce accounts/cloud sync  
+Risks: Local notifications need testable scheduling without device permission dependency  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes, user approved today's yellow tasks  
+Next: Implement P15-001 Local Notifications

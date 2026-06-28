@@ -1,11 +1,11 @@
 # Project Status
 
-Current phase: Phase 13 - Milestones  
-Current task: P13-001 complete  
-Work board status: Phase 0 through Phase 13 done; Phase 14 pending  
+Current phase: Phase 14 - Profile + Settings  
+Current task: P14-001 complete  
+Work board status: Phase 0 through Phase 14 done; Phase 15 pending  
 Build status: Swift Package builds with `swift test`  
 Test status: 38 tests passing  
-Completeness: 82%
+Completeness: 88%
 
 ## Completed Phases
 - Phase 0 harness setup
@@ -22,9 +22,10 @@ Completeness: 82%
 - Phase 11 Simulation
 - Phase 12 Payment Tracking
 - Phase 13 Milestones
+- Phase 14 Profile + Settings
 
 ## Pending Phases
-- Phase 14 through Phase 18
+- Phase 15 through Phase 18
 
 ## Feature Completion
 | Feature | Status |
@@ -47,7 +48,8 @@ Completeness: 82%
 | Simulation | done |
 | Payment Tracking | done |
 | Milestones | done |
-| Localization | pending |
+| Profile + Settings | done |
+| Localization | partial |
 
 ## Known Issues
 - No Xcode app target has been created yet.
@@ -57,10 +59,10 @@ Completeness: 82%
 - None.
 
 ## Last Manager Report
-Phase 13 added localized Milestones UI with progress summary, current focus, and timeline; full suite has 38 passing tests.
+Phase 14 added localized Profile + Settings UI with local-first privacy copy and persisted strategy/currency/notification preferences; full suite has 38 passing tests.
 
 ## Last Human Feedback Summary
 Human asked to follow the attached md prompt and approved automatic continuation for today's yellow tasks.
 
 ## Next Recommended Action
-Continue to P14-001 Profile + Settings under today's yellow auto-continue approval.
+Continue to P15-001 Local Notifications under today's yellow auto-continue approval.

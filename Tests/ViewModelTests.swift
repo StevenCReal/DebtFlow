@@ -79,11 +79,19 @@ struct ViewModelTests {
 
         try viewModel.load()
         try viewModel.updateStrategy(.snowball)
+        try viewModel.updateCurrencyCode("HKD")
         try viewModel.setNotificationsEnabled(true)
+        try viewModel.setDueDateReminderEnabled(true)
+        try viewModel.setPaymentReminderEnabled(true)
+        try viewModel.setMonthlyReviewReminderEnabled(true)
 
         #expect(viewModel.preferences.selectedStrategy == .snowball)
+        #expect(viewModel.preferences.currencyCode == "HKD")
         #expect(viewModel.preferences.notificationsEnabled)
-        #expect(store.savedPreferences?.notificationsEnabled == true)
+        #expect(viewModel.preferences.dueDateReminderEnabled)
+        #expect(viewModel.preferences.paymentReminderEnabled)
+        #expect(viewModel.preferences.monthlyReviewReminderEnabled)
+        #expect(store.savedPreferences?.monthlyReviewReminderEnabled == true)
     }
 
     @Test
