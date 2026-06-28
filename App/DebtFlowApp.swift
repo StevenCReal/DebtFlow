@@ -5,7 +5,7 @@ public struct DebtFlowApp: App {
 
     public var body: some Scene {
         WindowGroup {
-            RootTabView()
+            AppRootView()
         }
     }
 }

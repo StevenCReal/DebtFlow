@@ -23,3 +23,9 @@ Follow-up: Wire these ViewModels into SwiftUI screens during app shell and featu
 Context: The user wanted to understand when visible pages would exist, and Phase 5 required app entry/root navigation.  
 Decision: Add `DebtFlowApp`, `RootTabView`, tab enum, and localized placeholder screens inside the Swift Package so the shell compiles and is testable now.  
 Follow-up: Create an installable Xcode app project or target when device/run verification becomes necessary.
+
+2026-06-28: Keep onboarding completion in memory for Phase 6.
+
+Context: Onboarding needed to become the first user-facing flow, but persistence of completion state was not explicitly required in Phase 6.  
+Decision: Add `AppRootView` with in-memory onboarding completion state and defer persistent completion tracking.  
+Follow-up: Persist onboarding completion when app-wide state/preferences are integrated.

@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 
 @MainActor
 public final class DashboardViewModel {
@@ -229,16 +230,39 @@ public final class SettingsViewModel {
     }
 }
 
+@Observable
 @MainActor
 public final class OnboardingViewModel {
     public private(set) var currentStep: Int
     public private(set) var isComplete: Bool
-    public let totalSteps: Int
+    public let steps: [OnboardingStep]
 
-    public init(currentStep: Int = 0, totalSteps: Int = 3, isComplete: Bool = false) {
+    public var totalSteps: Int {
+        steps.count
+    }
+
+    public var currentStepContent: OnboardingStep {
+        steps[currentStep]
+    }
+
+    public var canGoBack: Bool {
+        currentStep > 0
+    }
+
+    public var isLastStep: Bool {
+        currentStep == totalSteps - 1
+    }
+
+    public init(
+        currentStep: Int = 0,
+        steps: [OnboardingStep] = OnboardingStep.defaultSteps,
+        isComplete: Bool = false
+    ) {
+        let safeSteps = steps.isEmpty ? OnboardingStep.defaultSteps : steps
         self.currentStep = currentStep
-        self.totalSteps = max(1, totalSteps)
+        self.steps = safeSteps
         self.isComplete = isComplete
+        self.currentStep = min(max(0, currentStep), safeSteps.count - 1)
     }
 
     public func advance() {
@@ -254,6 +278,52 @@ public final class OnboardingViewModel {
         currentStep = max(0, currentStep - 1)
         isComplete = false
     }
+}
+
+public struct OnboardingStep: Identifiable, Equatable, Sendable {
+    public var id: Int
+    public var iconName: String
+    public var titleKey: String
+    public var messageKey: String
+    public var accent: OnboardingAccent
+
+    public init(id: Int, iconName: String, titleKey: String, messageKey: String, accent: OnboardingAccent) {
+        self.id = id
+        self.iconName = iconName
+        self.titleKey = titleKey
+        self.messageKey = messageKey
+        self.accent = accent
+    }
+
+    public static let defaultSteps: [OnboardingStep] = [
+        OnboardingStep(
+            id: 0,
+            iconName: "chart.pie.fill",
+            titleKey: "onboarding.step1.title",
+            messageKey: "onboarding.step1.message",
+            accent: .purple
+        ),
+        OnboardingStep(
+            id: 1,
+            iconName: "list.bullet.clipboard.fill",
+            titleKey: "onboarding.step2.title",
+            messageKey: "onboarding.step2.message",
+            accent: .coral
+        ),
+        OnboardingStep(
+            id: 2,
+            iconName: "sparkles",
+            titleKey: "onboarding.step3.title",
+            messageKey: "onboarding.step3.message",
+            accent: .mint
+        )
+    ]
+}
+
+public enum OnboardingAccent: Sendable {
+    case purple
+    case coral
+    case mint
 }
 
 @MainActor

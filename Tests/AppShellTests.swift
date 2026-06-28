@@ -18,6 +18,9 @@ struct AppShellTests {
     @Test
     func appShellViewsCanBeInstantiated() {
         _ = DebtFlowApp()
+        _ = AppRootView(showOnboarding: true)
+        _ = AppRootView(showOnboarding: false)
+        _ = OnboardingView {}
         _ = RootTabView()
         for tab in DebtFlowTab.allCases {
             _ = PlaceholderTabView(tab: tab)

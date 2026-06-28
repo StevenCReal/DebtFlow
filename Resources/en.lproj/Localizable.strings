@@ -32,3 +32,16 @@
 "label.apr" = "APR";
 "label.minimumPayment" = "Minimum";
 "label.dueDay" = "Due";
+
+"onboarding.headline" = "Plan smart. Pay down debt.";
+"onboarding.subtitle" = "DebtFlow helps you build a realistic plan based on your cash flow.";
+"onboarding.step1.title" = "Start with what you can pay";
+"onboarding.step1.message" = "Enter income, expenses, and debt details so your plan starts from real monthly cash flow.";
+"onboarding.step2.title" = "Choose a repayment strategy";
+"onboarding.step2.message" = "Compare avalanche, snowball, or custom priority plans using estimates for planning purposes.";
+"onboarding.step3.title" = "Track progress calmly";
+"onboarding.step3.message" = "Record payments, review milestones, and adjust your plan as life changes.";
+"onboarding.back" = "Back";
+"onboarding.next" = "Continue";
+"onboarding.finish" = "Start planning";
+"onboarding.progress" = "Onboarding progress";

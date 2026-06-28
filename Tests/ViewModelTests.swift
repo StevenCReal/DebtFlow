@@ -74,7 +74,10 @@ struct ViewModelTests {
 
     @Test
     func onboardingAdvancesAndCompletes() {
-        let viewModel = OnboardingViewModel(totalSteps: 2)
+        let viewModel = OnboardingViewModel(steps: [
+            OnboardingStep(id: 0, iconName: "1.circle", titleKey: "one", messageKey: "one.message", accent: .purple),
+            OnboardingStep(id: 1, iconName: "2.circle", titleKey: "two", messageKey: "two.message", accent: .mint)
+        ])
 
         viewModel.advance()
         #expect(!viewModel.isComplete)

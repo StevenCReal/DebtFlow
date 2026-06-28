@@ -32,3 +32,16 @@
 "label.apr" = "年利率";
 "label.minimumPayment" = "最低还款";
 "label.dueDay" = "到期日";
+
+"onboarding.headline" = "聪明规划，稳步还债。";
+"onboarding.subtitle" = "DebtFlow 会根据你的现金流，帮助你制定更现实的还款计划。";
+"onboarding.step1.title" = "先了解你能还多少";
+"onboarding.step1.message" = "输入收入、支出和债务信息，让计划从真实的月度现金流开始。";
+"onboarding.step2.title" = "选择还款策略";
+"onboarding.step2.message" = "比较雪崩法、雪球法或自定义优先级。结果仅作为规划估算。";
+"onboarding.step3.title" = "平静地跟踪进度";
+"onboarding.step3.message" = "记录还款、查看里程碑，并在生活变化时调整计划。";
+"onboarding.back" = "返回";
+"onboarding.next" = "继续";
+"onboarding.finish" = "开始规划";
+"onboarding.progress" = "引导进度";

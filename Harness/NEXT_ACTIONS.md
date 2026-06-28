@@ -1,6 +1,6 @@
 # Next Actions
 
-1. Review P6-001 as a yellow task.
-2. Implement onboarding with localized copy and no financial guarantees.
-3. Keep onboarding persistence minimal unless approved.
-4. Add tests for onboarding state and shell integration.
+1. Review P7-001 as a yellow task.
+2. Implement Dashboard with localized supportive copy and ViewModel-backed numbers.
+3. Replace the Dashboard placeholder without changing other tab placeholders.
+4. Verify `swift test`; visual device verification remains pending until an installable app target exists.

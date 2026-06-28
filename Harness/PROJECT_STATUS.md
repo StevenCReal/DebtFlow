@@ -1,11 +1,11 @@
 # Project Status
 
-Current phase: Phase 5 - App Shell + Navigation  
-Current task: P5-001 complete  
-Work board status: Phase 0 through Phase 5 done; Phase 6 pending Manager review  
+Current phase: Phase 6 - Onboarding  
+Current task: P6-001 complete  
+Work board status: Phase 0 through Phase 6 done; Phase 7 pending Manager review  
 Build status: Swift Package builds with `swift test`  
 Test status: 32 tests passing  
-Completeness: 35%
+Completeness: 40%
 
 ## Completed Phases
 - Phase 0 harness setup
@@ -14,9 +14,10 @@ Completeness: 35%
 - Phase 3 ViewModels
 - Phase 4 design system and reusable components
 - Phase 5 app shell and tab navigation placeholders
+- Phase 6 onboarding
 
 ## Pending Phases
-- Phase 6 through Phase 18
+- Phase 7 through Phase 18
 
 ## Feature Completion
 | Feature | Status |
@@ -31,6 +32,7 @@ Completeness: 35%
 | ViewModels | done |
 | Design system/components | done |
 | App shell/navigation | done |
+| Onboarding | done |
 | Localization | pending |
 
 ## Known Issues
@@ -42,10 +44,10 @@ Completeness: 35%
 - None.
 
 ## Last Manager Report
-Phase 5 created a SwiftUI app entry type, root five-tab navigation, localized placeholder screens, and localization resources; full suite has 32 passing tests.
+Phase 6 created the localized onboarding flow and app root handoff into the tab shell; full suite has 32 passing tests.
 
 ## Last Human Feedback Summary
 Human asked to follow the attached md prompt.
 
 ## Next Recommended Action
-Manager review P6-001 before implementing onboarding.
+Manager review P7-001 before implementing Dashboard.

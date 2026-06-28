@@ -47,3 +47,11 @@ What changed: Added `DebtFlowApp`, `RootTabView`, five localized tab placeholder
 Verification: `swift test` passed with 32 tests.  
 Decision: Phase 5 passes gate.  
 Next: Manager review P6-001 onboarding.
+
+Date: 2026-06-28  
+Phase: Phase 6  
+Task: P6-001  
+What changed: Added localized onboarding flow, `AppRootView`, onboarding state wiring, Swift Observation support for onboarding, and app shell instantiation tests.  
+Verification: `swift test` passed with 32 tests.  
+Decision: Phase 6 passes gate.  
+Next: Manager review P7-001 Dashboard.
