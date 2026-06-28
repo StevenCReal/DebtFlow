@@ -213,3 +213,10 @@
 "profile.privacy.message" = "DebtFlow v1 is designed around local-only financial data. External sync, bank connections, and cloud accounts are not enabled here.";
 "profile.error.title" = "Could not save settings";
 "profile.error.dismiss" = "OK";
+
+"notification.dueDate.title" = "Debt payment coming up";
+"notification.dueDate.body" = "Review your plan and upcoming due date.";
+"notification.payment.title" = "Payment check-in";
+"notification.payment.body" = "Record payments you made and keep your local plan current.";
+"notification.review.title" = "Monthly DebtFlow review";
+"notification.review.body" = "Take a few minutes to review progress and adjust your plan if needed.";

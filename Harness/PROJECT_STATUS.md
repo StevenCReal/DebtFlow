@@ -1,11 +1,11 @@
 # Project Status
 
-Current phase: Phase 14 - Profile + Settings  
-Current task: P14-001 complete  
-Work board status: Phase 0 through Phase 14 done; Phase 15 pending  
+Current phase: Phase 15 - Local Notifications  
+Current task: P15-001 complete  
+Work board status: Phase 0 through Phase 15 done; Phase 16 pending  
 Build status: Swift Package builds with `swift test`  
-Test status: 38 tests passing  
-Completeness: 88%
+Test status: 41 tests passing  
+Completeness: 92%
 
 ## Completed Phases
 - Phase 0 harness setup
@@ -23,9 +23,10 @@ Completeness: 88%
 - Phase 12 Payment Tracking
 - Phase 13 Milestones
 - Phase 14 Profile + Settings
+- Phase 15 Local Notifications
 
 ## Pending Phases
-- Phase 15 through Phase 18
+- Phase 16 through Phase 18
 
 ## Feature Completion
 | Feature | Status |
@@ -49,6 +50,7 @@ Completeness: 88%
 | Payment Tracking | done |
 | Milestones | done |
 | Profile + Settings | done |
+| Local Notifications | done |
 | Localization | partial |
 
 ## Known Issues
@@ -59,10 +61,10 @@ Completeness: 88%
 - None.
 
 ## Last Manager Report
-Phase 14 added localized Profile + Settings UI with local-first privacy copy and persisted strategy/currency/notification preferences; full suite has 38 passing tests.
+Phase 15 added local notification planning and UserNotifications adapter with testable reminder request generation; full suite has 41 passing tests.
 
 ## Last Human Feedback Summary
 Human asked to follow the attached md prompt and approved automatic continuation for today's yellow tasks.
 
 ## Next Recommended Action
-Continue to P15-001 Local Notifications under today's yellow auto-continue approval.
+Continue to P16-001 CSV Export under today's yellow auto-continue approval.

@@ -119,3 +119,11 @@ What changed: Added localized Profile + Settings screen, observable settings sta
 Verification: `swift test` passed with 38 tests.  
 Decision: Phase 14 passes gate; settings remain local-only and persist through existing preferences store.  
 Next: P15-001 Local Notifications under today's yellow auto-continue approval.
+
+Date: 2026-06-28  
+Phase: Phase 15  
+Task: P15-001  
+What changed: Added local notification planner, reminder request model, UserNotifications adapter, notification localization keys, and planner tests for disabled/enabled/inactive-debt behavior.  
+Verification: `swift test` passed with 41 tests.  
+Decision: Phase 15 passes gate; scheduling is local-only and testable without system permission dependency.  
+Next: P16-001 CSV Export under today's yellow auto-continue approval.

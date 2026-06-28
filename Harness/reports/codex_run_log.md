@@ -419,3 +419,31 @@ Risks: Local notifications need testable scheduling without device permission de
 Token/cost: Estimated; acceptable  
 Can continue automatically: Yes, user approved today's yellow tasks  
 Next: Implement P15-001 Local Notifications
+
+## 2026-06-28 - P15-001
+
+Agent Run Report  
+Phase: Phase 15  
+Task ID: P15-001  
+Owner: iOS Architect Agent / Product Architect Agent / QA Eval Agent  
+Risk: Yellow  
+Files changed: `Services/LocalNotificationScheduler.swift`, notification tests, localization resources, harness records  
+Implemented: Local notification request model, planner, UserNotifications adapter, and tests for preference-gated scheduling  
+Verification: `swift test` passed with 41 tests  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: App target permission prompt wiring remains pending  
+Human review: User approved automatic continuation for today's yellow tasks  
+Next: P16-001 CSV Export
+
+Manager Report  
+Phase: Phase 15  
+Task: P15-001  
+Work board: P15-001 done; P16-001 queued  
+Subagents: iOS Architect, Product Architect, and QA Eval roles applied; QA gate via `swift test`  
+Blocked: None  
+Decisions: Notification planning is separated from system scheduling for testability  
+Risks: CSV export must correctly escape user-entered fields  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes, user approved today's yellow tasks  
+Next: Implement P16-001 CSV Export

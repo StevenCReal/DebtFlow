@@ -213,3 +213,10 @@
 "profile.privacy.message" = "DebtFlow v1 以本地财务数据为核心设计。这里不会启用外部同步、银行连接或云账户。";
 "profile.error.title" = "无法保存设置";
 "profile.error.dismiss" = "好的";
+
+"notification.dueDate.title" = "债务还款即将到期";
+"notification.dueDate.body" = "查看你的计划和即将到来的到期日。";
+"notification.payment.title" = "还款提醒";
+"notification.payment.body" = "记录已经完成的还款，让本地计划保持最新。";
+"notification.review.title" = "DebtFlow 月度复盘";
+"notification.review.body" = "花几分钟查看进展，并在需要时调整计划。";

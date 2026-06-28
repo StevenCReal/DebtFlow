@@ -77,3 +77,9 @@ Follow-up: Derive milestone state from real payment history when app-wide state 
 Context: Phase 14 needed settings and privacy framing without introducing account/cloud behavior.  
 Decision: Add `ProfileView` using observable `SettingsViewModel`, persisted user preferences, local reminder toggles, and local-first privacy copy.  
 Follow-up: Implement actual local notification scheduling in the notifications phase.
+
+2026-06-28: Separate notification planning from system scheduling.
+
+Context: Phase 15 needed local notifications while unit tests cannot depend on OS permission prompts.  
+Decision: Add a pure Swift `LocalNotificationPlanner` that produces request models and a `UserNotificationsLocalScheduler` adapter for system scheduling.  
+Follow-up: Wire permission requests and scheduler invocation from the app target when it exists.
