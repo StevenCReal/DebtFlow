@@ -35,3 +35,9 @@ Follow-up: Persist onboarding completion when app-wide state/preferences are int
 Context: Phase 7 targeted Dashboard and later phases own Plan, Accounts, Milestones, and Profile.  
 Decision: `RootTabView` routes Dashboard to `DashboardView` while other tabs remain placeholders.  
 Follow-up: Replace each remaining placeholder only during its assigned phase.
+
+2026-06-28: Route Accounts tab to real Accounts flow.
+
+Context: Phase 8 targeted Accounts + Debt CRUD.  
+Decision: `RootTabView` routes Accounts to `AccountsView`; Plan, Milestones, and Profile remain placeholders.  
+Follow-up: Replace remaining placeholders in their assigned phases.

@@ -223,3 +223,31 @@ Risks: Accounts CRUD must avoid permanent delete unless explicitly approved
 Token/cost: Estimated; acceptable  
 Can continue automatically: No, P8 contains deletion behavior that requires a decision  
 Next: Prepare P8-001 execution plan after human direction on delete behavior
+
+## 2026-06-28 - P8-001
+
+Agent Run Report  
+Phase: Phase 8  
+Task ID: P8-001  
+Owner: UI Engineer Agent / Persistence Agent / iOS Architect Agent  
+Risk: Yellow with approved red deletion behavior  
+Files changed: `Views/AccountsView.swift`, `Views/RootTabView.swift`, `ViewModels/AppViewModels.swift`, localization resources, tests, harness records  
+Implemented: Accounts list, add/edit form, archive, mark paid off, permanent delete with confirmation  
+Verification: `swift test` passed with 35 tests  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Device visual verification pending  
+Human review: Permanent delete explicitly approved  
+Next: P9-001 Cash Flow review
+
+Manager Report  
+Phase: Phase 8  
+Task: P8-001  
+Work board: P8-001 done; P9-001 queued  
+Subagents: UI Engineer, Persistence, and iOS Architect roles applied; QA gate via `swift test`  
+Blocked: None  
+Decisions: Permanent debt delete approved and implemented with confirmation  
+Risks: Future reset/migration behavior still requires separate review  
+Token/cost: Estimated; acceptable  
+Can continue automatically: No, P9 is yellow and needs Manager review  
+Next: Prepare P9-001 execution plan

@@ -63,3 +63,11 @@ What changed: Added localized Dashboard screen using `DashboardViewModel`, curre
 Verification: `swift test` passed with 34 tests.  
 Decision: Phase 7 passes gate.  
 Next: Manager review P8-001 Accounts + Debt CRUD; permanent deletion requires explicit approval.
+
+Date: 2026-06-28  
+Phase: Phase 8  
+Task: P8-001  
+What changed: Added localized Accounts screen, debt add/edit form, archive, mark-paid-off, and explicitly approved permanent delete with confirmation.  
+Verification: `swift test` passed with 35 tests.  
+Decision: Phase 8 passes gate; permanent delete was human-approved and recorded.  
+Next: Manager review P9-001 Cash Flow.

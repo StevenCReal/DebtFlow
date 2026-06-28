@@ -1,11 +1,11 @@
 # Project Status
 
-Current phase: Phase 7 - Dashboard  
-Current task: P7-001 complete  
-Work board status: Phase 0 through Phase 7 done; Phase 8 pending Manager review  
+Current phase: Phase 8 - Accounts + Debt CRUD  
+Current task: P8-001 complete  
+Work board status: Phase 0 through Phase 8 done; Phase 9 pending Manager review  
 Build status: Swift Package builds with `swift test`  
-Test status: 34 tests passing  
-Completeness: 46%
+Test status: 35 tests passing  
+Completeness: 52%
 
 ## Completed Phases
 - Phase 0 harness setup
@@ -16,9 +16,10 @@ Completeness: 46%
 - Phase 5 app shell and tab navigation placeholders
 - Phase 6 onboarding
 - Phase 7 Dashboard
+- Phase 8 Accounts + Debt CRUD
 
 ## Pending Phases
-- Phase 8 through Phase 18
+- Phase 9 through Phase 18
 
 ## Feature Completion
 | Feature | Status |
@@ -35,6 +36,7 @@ Completeness: 46%
 | App shell/navigation | done |
 | Onboarding | done |
 | Dashboard | done |
+| Accounts + debt CRUD | done |
 | Localization | pending |
 
 ## Known Issues
@@ -46,10 +48,10 @@ Completeness: 46%
 - None.
 
 ## Last Manager Report
-Phase 7 replaced the Dashboard placeholder with a localized ViewModel-backed Dashboard; full suite has 34 passing tests.
+Phase 8 replaced the Accounts placeholder with localized add/edit/archive/paid-off/permanent-delete flow; full suite has 35 passing tests.
 
 ## Last Human Feedback Summary
 Human asked to follow the attached md prompt.
 
 ## Next Recommended Action
-Manager review P8-001 before implementing Accounts. Permanent deletion behavior requires explicit red-task approval.
+Manager review P9-001 before implementing Cash Flow.

@@ -99,6 +99,18 @@ public final class AccountsViewModel {
     public private(set) var debts: [Debt]
     private let store: DebtStoring?
 
+    public var activeDebts: [Debt] {
+        debts.filter { $0.isActive }
+    }
+
+    public var archivedDebts: [Debt] {
+        debts.filter { !$0.isActive }
+    }
+
+    public var totalBalance: Double {
+        activeDebts.reduce(0) { $0 + $1.balance }
+    }
+
     public init(debts: [Debt] = SampleData.debts, store: DebtStoring? = nil) {
         self.debts = debts
         self.store = store
@@ -134,6 +146,16 @@ public final class AccountsViewModel {
         debts[index].isActive = false
         debts[index].updatedAt = Date()
         try persist()
+    }
+
+    public func permanentlyDeleteDebt(id: UUID) throws {
+        debts.removeAll { $0.id == id }
+        try persist()
+    }
+
+    public func progress(for debt: Debt) -> Double {
+        guard debt.originalBalance > 0 else { return 0 }
+        return min(1, max(0, (debt.originalBalance - debt.balance) / debt.originalBalance))
     }
 
     private func persist() throws {

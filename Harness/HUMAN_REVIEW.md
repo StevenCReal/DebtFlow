@@ -1,5 +1,7 @@
 # Human Review
 
-No human approval is currently required for completed Phase 0 through Phase 7.
+No human approval is currently required for completed Phase 0 through Phase 8.
 
-Next possible review: P8-001 is yellow for Accounts CRUD. Permanent debt deletion is red and requires explicit human approval before implementation.
+Resolved red decision: Permanent debt deletion was explicitly approved by the user for P8 and implemented with confirmation.
+
+Next possible review: P9-001 is yellow because it implements Cash Flow editing. Manager review is required before execution.

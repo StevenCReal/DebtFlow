@@ -79,3 +79,13 @@ Key context extracted: Dashboard should be supportive, ViewModel-backed, localiz
 Missing context: Device visual verification remains pending until installable app target exists.  
 Confidence: high  
 Next action: Gate Phase 7 and review P8-001.
+
+Date: 2026-06-28  
+Task ID: P8-001  
+Agent: UI Engineer Agent / Persistence Agent / iOS Architect Agent  
+Retrieved files: `AGENTS.md`, `Harness/WORK_BOARD.md`, UI/Persistence/iOS agent rules, `ViewModels/AppViewModels.swift`, `Persistence/LocalStores.swift`, `Views/RootTabView.swift`, design system components, localization resources, ViewModel tests.  
+Reason for retrieval: Implement Accounts + Debt CRUD including approved permanent delete.  
+Key context extracted: Delete is red-risk and was explicitly approved; archive remains non-destructive alternative; persistence remains local-only.  
+Missing context: Device visual verification remains pending until installable app target exists.  
+Confidence: high  
+Next action: Gate Phase 8 and review P9-001.

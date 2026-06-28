@@ -29,9 +29,46 @@
 "placeholder.localOnly" = "Local-only data";
 
 "debtType.creditCard" = "Credit card";
+"debtType.personalLoan" = "Personal loan";
+"debtType.studentLoan" = "Student loan";
+"debtType.autoLoan" = "Auto loan";
+"debtType.friendLoan" = "Friend loan";
+"debtType.mortgage" = "Mortgage";
+"debtType.other" = "Other";
 "label.apr" = "APR";
 "label.minimumPayment" = "Minimum";
 "label.dueDay" = "Due";
+
+"accounts.summary.title" = "Active Debt";
+"accounts.summary.subtitle" = "Across your active accounts";
+"accounts.empty.title" = "No debts yet";
+"accounts.empty.message" = "Add a debt account to start building your plan.";
+"accounts.active.title" = "Active Accounts";
+"accounts.active.subtitle" = "Manage balances, priorities, and payment status.";
+"accounts.archived.title" = "Archived Accounts";
+"accounts.add" = "Add Debt";
+"accounts.edit" = "Edit";
+"accounts.archive" = "Archive";
+"accounts.paidOff" = "Mark Paid Off";
+"accounts.delete" = "Delete";
+"accounts.delete.confirm.title" = "Delete this debt?";
+"accounts.delete.confirm.message" = "This permanently removes the debt from this device.";
+"accounts.delete.confirm.action" = "Delete Permanently";
+"accounts.delete.confirm.cancel" = "Cancel";
+"accounts.error.title" = "Something went wrong";
+"accounts.error.dismiss" = "OK";
+"accounts.form.section.details" = "Details";
+"accounts.form.section.numbers" = "Numbers";
+"accounts.form.name" = "Name";
+"accounts.form.type" = "Type";
+"accounts.form.balance" = "Balance";
+"accounts.form.originalBalance" = "Original balance";
+"accounts.form.apr" = "APR";
+"accounts.form.minimumPayment" = "Minimum payment";
+"accounts.form.dueDay" = "Due day";
+"accounts.form.priority" = "Priority";
+"accounts.form.cancel" = "Cancel";
+"accounts.form.save" = "Save";
 
 "onboarding.headline" = "Plan smart. Pay down debt.";
 "onboarding.subtitle" = "DebtFlow helps you build a realistic plan based on your cash flow.";

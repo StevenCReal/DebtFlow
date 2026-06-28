@@ -29,9 +29,46 @@
 "placeholder.localOnly" = "仅本地数据";
 
 "debtType.creditCard" = "信用卡";
+"debtType.personalLoan" = "个人贷款";
+"debtType.studentLoan" = "学生贷款";
+"debtType.autoLoan" = "车贷";
+"debtType.friendLoan" = "朋友借款";
+"debtType.mortgage" = "房贷";
+"debtType.other" = "其他";
 "label.apr" = "年利率";
 "label.minimumPayment" = "最低还款";
 "label.dueDay" = "到期日";
+
+"accounts.summary.title" = "当前债务";
+"accounts.summary.subtitle" = "基于所有活跃账户";
+"accounts.empty.title" = "还没有债务账户";
+"accounts.empty.message" = "添加一个债务账户，开始制定你的计划。";
+"accounts.active.title" = "活跃账户";
+"accounts.active.subtitle" = "管理余额、优先级和还款状态。";
+"accounts.archived.title" = "已归档账户";
+"accounts.add" = "添加债务";
+"accounts.edit" = "编辑";
+"accounts.archive" = "归档";
+"accounts.paidOff" = "标记已还清";
+"accounts.delete" = "删除";
+"accounts.delete.confirm.title" = "删除这笔债务？";
+"accounts.delete.confirm.message" = "这会从本设备永久移除此债务。";
+"accounts.delete.confirm.action" = "永久删除";
+"accounts.delete.confirm.cancel" = "取消";
+"accounts.error.title" = "出现问题";
+"accounts.error.dismiss" = "好的";
+"accounts.form.section.details" = "详情";
+"accounts.form.section.numbers" = "金额";
+"accounts.form.name" = "名称";
+"accounts.form.type" = "类型";
+"accounts.form.balance" = "余额";
+"accounts.form.originalBalance" = "初始余额";
+"accounts.form.apr" = "年利率";
+"accounts.form.minimumPayment" = "最低还款";
+"accounts.form.dueDay" = "到期日";
+"accounts.form.priority" = "优先级";
+"accounts.form.cancel" = "取消";
+"accounts.form.save" = "保存";
 
 "onboarding.headline" = "聪明规划，稳步还债。";
 "onboarding.subtitle" = "DebtFlow 会根据你的现金流，帮助你制定更现实的还款计划。";

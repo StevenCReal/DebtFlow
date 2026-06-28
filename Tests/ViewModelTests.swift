@@ -42,6 +42,19 @@ struct ViewModelTests {
     }
 
     @Test
+    func accountsViewModelPermanentlyDeletesAndPersists() throws {
+        let store = InMemoryDebtStore(debts: SampleData.debts)
+        let viewModel = AccountsViewModel(store: store)
+
+        try viewModel.load()
+        try viewModel.permanentlyDeleteDebt(id: SampleData.debts[0].id)
+
+        #expect(viewModel.debts.count == SampleData.debts.count - 1)
+        #expect(!viewModel.debts.contains { $0.id == SampleData.debts[0].id })
+        #expect(store.savedDebts?.count == SampleData.debts.count - 1)
+    }
+
+    @Test
     func cashFlowViewModelUpdatesAndPersistsAvailablePayment() throws {
         let store = InMemoryCashFlowStore(cashFlow: SampleData.cashFlow)
         let viewModel = CashFlowViewModel(store: store)
