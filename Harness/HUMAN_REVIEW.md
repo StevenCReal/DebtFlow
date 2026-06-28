@@ -1,5 +1,5 @@
 # Human Review
 
-No human approval is currently required for completed Phase 0, Phase 1, Phase 2, or Phase 3.
+No human approval is currently required for completed Phase 0 through Phase 4.
 
-Next possible review: Phase 4 is green and can auto-execute. Later major screens remain yellow.
+Next possible review: P5-001 is yellow because it adds app shell and navigation. Manager review is required before execution.

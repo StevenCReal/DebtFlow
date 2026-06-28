@@ -21,9 +21,8 @@ let package = Package(
                 "Harness",
                 "Resources",
                 "Tests",
-                "Views"
             ],
-            sources: ["Models", "Services", "Persistence", "ViewModels"]
+            sources: ["Models", "Services", "Persistence", "ViewModels", "Views"]
         ),
         .testTarget(
             name: "DebtFlowTests",

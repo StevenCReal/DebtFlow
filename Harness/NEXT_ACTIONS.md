@@ -1,6 +1,6 @@
 # Next Actions
 
-1. Start P4-001 design system and reusable components.
-2. Keep components presentation-focused and avoid business logic in SwiftUI.
-3. Add previews where practical after an app/UI target is available.
-4. Continue avoiding destructive reset/delete flows unless explicitly approved.
+1. Review P5-001 as a yellow task.
+2. Create app entry and root tab navigation placeholders after Manager review.
+3. Keep feature screens lightweight until their assigned phases.
+4. Add localization resources before finalizing user-facing screen copy.

@@ -31,3 +31,11 @@ What changed: Added ViewModels for dashboard, plan, accounts, cash flow, milesto
 Verification: `swift test` passed with 28 tests.  
 Decision: Phase 3 passes gate.  
 Next: Phase 4 design system and reusable components.
+
+Date: 2026-06-28  
+Phase: Phase 4  
+Task: P4-001  
+What changed: Added SwiftUI design tokens and reusable components including summary, metric, recommendation, milestone timeline, progress bar, debt card, section header, empty state, primary button, form row, and amount text.  
+Verification: `swift test` passed with 30 tests.  
+Decision: Phase 4 passes gate.  
+Next: Manager review P5-001 app shell and navigation.
