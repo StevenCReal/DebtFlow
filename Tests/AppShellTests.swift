@@ -1,0 +1,28 @@
+import SwiftUI
+import Testing
+@testable import DebtFlow
+
+@MainActor
+@Suite("App shell")
+struct AppShellTests {
+    @Test
+    func rootTabsMatchRequiredNavigation() {
+        #expect(DebtFlowTab.allCases == [.dashboard, .plan, .milestones, .accounts, .profile])
+        #expect(DebtFlowTab.dashboard.systemImage == "house.fill")
+        #expect(DebtFlowTab.plan.systemImage == "list.bullet.clipboard.fill")
+        #expect(DebtFlowTab.milestones.systemImage == "trophy.fill")
+        #expect(DebtFlowTab.accounts.systemImage == "creditcard.fill")
+        #expect(DebtFlowTab.profile.systemImage == "person.crop.circle.fill")
+    }
+
+    @Test
+    func appShellViewsCanBeInstantiated() {
+        _ = DebtFlowApp()
+        _ = RootTabView()
+        for tab in DebtFlowTab.allCases {
+            _ = PlaceholderTabView(tab: tab)
+        }
+
+        #expect(DebtFlowTab.allCases.count == 5)
+    }
+}

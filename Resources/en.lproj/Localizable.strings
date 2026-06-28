@@ -1,0 +1,34 @@
+"tab.dashboard" = "Dashboard";
+"tab.plan" = "Plan";
+"tab.milestones" = "Milestones";
+"tab.accounts" = "Accounts";
+"tab.profile" = "Profile";
+
+"placeholder.dashboard.subtitle" = "Your progress overview will live here.";
+"placeholder.plan.subtitle" = "This month’s recommended actions will live here.";
+"placeholder.milestones.subtitle" = "Milestone progress will live here.";
+"placeholder.accounts.subtitle" = "Debt accounts will live here.";
+"placeholder.profile.subtitle" = "Settings and privacy details will live here.";
+
+"placeholder.dashboard.title" = "Dashboard shell ready";
+"placeholder.plan.title" = "Plan shell ready";
+"placeholder.milestones.title" = "Milestones shell ready";
+"placeholder.accounts.title" = "Accounts shell ready";
+"placeholder.profile.title" = "Profile shell ready";
+
+"placeholder.dashboard.message" = "The full dashboard will be implemented in its assigned phase.";
+"placeholder.plan.message" = "The full plan view will be implemented in its assigned phase.";
+"placeholder.milestones.message" = "The full milestones view will be implemented in its assigned phase.";
+"placeholder.accounts.message" = "The full accounts flow will be implemented in its assigned phase.";
+"placeholder.profile.message" = "The full profile and settings flow will be implemented in its assigned phase.";
+
+"placeholder.totalDebt" = "Total Debt";
+"placeholder.progress" = "32% paid off";
+"placeholder.recommendation" = "Pay down Chase Card";
+"placeholder.reason" = "High interest";
+"placeholder.localOnly" = "Local-only data";
+
+"debtType.creditCard" = "Credit card";
+"label.apr" = "APR";
+"label.minimumPayment" = "Minimum";
+"label.dueDay" = "Due";

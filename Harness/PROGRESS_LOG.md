@@ -39,3 +39,11 @@ What changed: Added SwiftUI design tokens and reusable components including summ
 Verification: `swift test` passed with 30 tests.  
 Decision: Phase 4 passes gate.  
 Next: Manager review P5-001 app shell and navigation.
+
+Date: 2026-06-28  
+Phase: Phase 5  
+Task: P5-001  
+What changed: Added `DebtFlowApp`, `RootTabView`, five localized tab placeholders, English and Simplified Chinese strings, and app shell tests.  
+Verification: `swift test` passed with 32 tests.  
+Decision: Phase 5 passes gate.  
+Next: Manager review P6-001 onboarding.

@@ -22,7 +22,10 @@ let package = Package(
                 "Resources",
                 "Tests",
             ],
-            sources: ["Models", "Services", "Persistence", "ViewModels", "Views"]
+            sources: ["App", "Models", "Services", "Persistence", "ViewModels", "Views"],
+            resources: [
+                .process("Resources")
+            ]
         ),
         .testTarget(
             name: "DebtFlowTests",

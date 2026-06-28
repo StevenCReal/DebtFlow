@@ -7,5 +7,6 @@
 | P2-001 | Create local persistence layer and tests | Persistence Agent | Yellow | done | P1-001 | Local stores persist required entities; tests cover save/load | `swift test` | 16000 | 20000 | Manager review completed |
 | P3-001 | Create ViewModels | iOS Architect Agent | Yellow | done | P1-001,P2-001 | ViewModels coordinate app state without view business logic | `swift test` | 12000 | 18000 | Manager review completed |
 | P4-001 | Create design system and reusable components | UI Engineer Agent | Green | done | P3-001 | Components exist with reusable localized-string APIs and tests | `swift test` | 8000 | 10000 | no |
-| P5-001 | Create app shell and navigation placeholders | iOS Architect Agent | Yellow | todo | P4-001 | App entry/root tab structure compiles; no full feature screens yet | TBD | 12000 | 18000 | Manager review first |
+| P5-001 | Create app shell and navigation placeholders | iOS Architect Agent | Yellow | done | P4-001 | App entry/root tab structure compiles; no full feature screens yet | `swift test` | 12000 | 18000 | Manager review completed |
+| P6-001 | Implement onboarding | Product Architect Agent / UI Engineer Agent | Yellow | todo | P5-001 | Onboarding flow compiles with localized copy and tests | TBD | 14000 | 18000 | Manager review first |
 | P18-001 | Final v1.0 release review | Release Agent | Red | todo | all phases | Final report complete; release readiness reviewed | TBD | TBD | TBD | yes |

@@ -1,0 +1,34 @@
+"tab.dashboard" = "首页";
+"tab.plan" = "计划";
+"tab.milestones" = "里程碑";
+"tab.accounts" = "账户";
+"tab.profile" = "我的";
+
+"placeholder.dashboard.subtitle" = "你的进度概览会显示在这里。";
+"placeholder.plan.subtitle" = "本月建议操作会显示在这里。";
+"placeholder.milestones.subtitle" = "里程碑进度会显示在这里。";
+"placeholder.accounts.subtitle" = "债务账户会显示在这里。";
+"placeholder.profile.subtitle" = "设置和隐私信息会显示在这里。";
+
+"placeholder.dashboard.title" = "首页框架已就绪";
+"placeholder.plan.title" = "计划框架已就绪";
+"placeholder.milestones.title" = "里程碑框架已就绪";
+"placeholder.accounts.title" = "账户框架已就绪";
+"placeholder.profile.title" = "我的页面框架已就绪";
+
+"placeholder.dashboard.message" = "完整首页将在对应阶段实现。";
+"placeholder.plan.message" = "完整计划页将在对应阶段实现。";
+"placeholder.milestones.message" = "完整里程碑页面将在对应阶段实现。";
+"placeholder.accounts.message" = "完整账户流程将在对应阶段实现。";
+"placeholder.profile.message" = "完整个人与设置流程将在对应阶段实现。";
+
+"placeholder.totalDebt" = "总债务";
+"placeholder.progress" = "已还清 32%";
+"placeholder.recommendation" = "偿还 Chase Card";
+"placeholder.reason" = "高利息";
+"placeholder.localOnly" = "仅本地数据";
+
+"debtType.creditCard" = "信用卡";
+"label.apr" = "年利率";
+"label.minimumPayment" = "最低还款";
+"label.dueDay" = "到期日";

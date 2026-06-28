@@ -139,3 +139,31 @@ Risks: P5 is yellow because it changes app shell/navigation
 Token/cost: Estimated; acceptable  
 Can continue automatically: No, next task is yellow and requires Manager review  
 Next: Prepare P5-001 execution plan
+
+## 2026-06-28 - P5-001
+
+Agent Run Report  
+Phase: Phase 5  
+Task ID: P5-001  
+Owner: iOS Architect Agent  
+Risk: Yellow  
+Files changed: `Package.swift`, `App/DebtFlowApp.swift`, `Views/RootTabView.swift`, localization resources, `Tests/AppShellTests.swift`, harness records  
+Implemented: SwiftUI app shell, five-tab root navigation, localized placeholder screens  
+Verification: `swift test` passed with 32 tests  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Not yet an installable Xcode app project  
+Human review: User said "继续"  
+Next: P6-001 onboarding review
+
+Manager Report  
+Phase: Phase 5  
+Task: P5-001  
+Work board: P5-001 done; P6-001 queued  
+Subagents: iOS Architect Agent executed; QA gate via `swift test`  
+Blocked: None  
+Decisions: Package-compiled SwiftUI shell added before Xcode target  
+Risks: P6 is user-facing onboarding and remains yellow  
+Token/cost: Estimated; acceptable  
+Can continue automatically: No, next task is yellow and requires Manager review  
+Next: Prepare P6-001 execution plan
