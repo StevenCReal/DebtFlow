@@ -452,6 +452,75 @@ public final class PaymentHistoryViewModel {
     }
 }
 
+@Observable
+@MainActor
+public final class PaymentRecordingViewModel {
+    public private(set) var debts: [Debt]
+    public private(set) var payments: [Payment]
+    private let debtStore: DebtStoring?
+    private let paymentStore: PaymentStoring?
+
+    public var activeDebts: [Debt] {
+        debts.filter { $0.isActive }
+    }
+
+    public init(
+        debts: [Debt] = SampleData.debts,
+        payments: [Payment] = [],
+        debtStore: DebtStoring? = nil,
+        paymentStore: PaymentStoring? = nil
+    ) {
+        self.debts = debts
+        self.payments = payments.sorted { $0.date > $1.date }
+        self.debtStore = debtStore
+        self.paymentStore = paymentStore
+    }
+
+    public func load() throws {
+        if let debtStore {
+            let loadedDebts = try debtStore.loadDebts()
+            debts = loadedDebts.isEmpty ? debts : loadedDebts
+        }
+        if let paymentStore {
+            payments = try paymentStore.loadPayments().sorted { $0.date > $1.date }
+        }
+    }
+
+    @discardableResult
+    public func recordPayment(
+        debtID: UUID,
+        amount: Double,
+        date: Date = Date(),
+        note: String = "",
+        paymentType: PaymentType = .custom
+    ) throws -> Payment {
+        let safeAmount = max(0, amount)
+        let payment = Payment(
+            debtId: debtID,
+            amount: safeAmount,
+            date: date,
+            note: note.trimmingCharacters(in: .whitespacesAndNewlines),
+            paymentType: paymentType
+        )
+
+        guard let debtIndex = debts.firstIndex(where: { $0.id == debtID }) else {
+            return payment
+        }
+
+        payments.append(payment)
+        payments.sort { $0.date > $1.date }
+        debts[debtIndex].balance = max(0, debts[debtIndex].balance - safeAmount)
+        debts[debtIndex].updatedAt = Date()
+        if debts[debtIndex].balance == 0 {
+            debts[debtIndex].isActive = false
+        }
+
+        try debtStore?.saveDebts(debts)
+        try paymentStore?.savePayments(payments)
+        return payment
+    }
+}
+
 public extension UserPreferences {
     static let defaultDebtFlowPreferences = UserPreferences(
         currencyCode: "USD",

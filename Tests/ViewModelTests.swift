@@ -145,6 +145,52 @@ struct ViewModelTests {
     }
 
     @Test
+    func paymentRecordingPersistsPaymentAndUpdatesDebtBalance() throws {
+        let debtStore = InMemoryDebtStore(debts: SampleData.debts)
+        let paymentStore = InMemoryPaymentStore(payments: [])
+        let viewModel = PaymentRecordingViewModel(
+            debts: SampleData.debts,
+            debtStore: debtStore,
+            paymentStore: paymentStore
+        )
+        let debt = SampleData.debts[0]
+
+        let payment = try viewModel.recordPayment(
+            debtID: debt.id,
+            amount: 250,
+            date: Date(timeIntervalSince1970: 400),
+            note: "  posted payment  ",
+            paymentType: .extra
+        )
+
+        #expect(payment.amount == 250)
+        #expect(payment.note == "posted payment")
+        #expect(viewModel.payments.first?.id == payment.id)
+        #expect(viewModel.debts.first { $0.id == debt.id }?.balance == debt.balance - 250)
+        #expect(debtStore.savedDebts?.first { $0.id == debt.id }?.balance == debt.balance - 250)
+        #expect(paymentStore.savedPayments?.first?.id == payment.id)
+    }
+
+    @Test
+    func paymentRecordingMarksDebtInactiveWhenPaidOff() throws {
+        let debt = Debt(
+            name: "Small balance",
+            type: .creditCard,
+            balance: 100,
+            originalBalance: 500,
+            apr: 19,
+            minimumPayment: 25,
+            dueDay: 7
+        )
+        let viewModel = PaymentRecordingViewModel(debts: [debt])
+
+        try viewModel.recordPayment(debtID: debt.id, amount: 150, paymentType: .custom)
+
+        #expect(viewModel.debts[0].balance == 0)
+        #expect(viewModel.debts[0].isActive == false)
+    }
+
+    @Test
     func milestonesExposeCurrentAndCompletedCounts() {
         let viewModel = MilestonesViewModel()
 

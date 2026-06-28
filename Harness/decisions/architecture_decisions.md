@@ -59,3 +59,9 @@ Follow-up: Wire simulation and payment recording actions in their assigned phase
 Context: Phase 11 needed scenario controls without introducing a new financial model or persistence surface.  
 Decision: Add `SimulationView` as a Plan-launched sheet and extend `SimulationViewModel` to recalculate with payment, reserve, and strategy adjustments through `RepaymentPlanner`.  
 Follow-up: Payment recording remains assigned to the Payment Tracking phase.
+
+2026-06-28: Record payments through a Plan sheet and update local balances.
+
+Context: Phase 12 needed payment tracking without a shared app container or backend.  
+Decision: Add `PaymentEntryView` and `PaymentRecordingViewModel` to save payments through `PaymentStoring`, update matching debt balances through `DebtStoring`, and mark debts inactive when fully paid.  
+Follow-up: Reconcile this local sheet state with a shared app-wide container when the installable app target is introduced.

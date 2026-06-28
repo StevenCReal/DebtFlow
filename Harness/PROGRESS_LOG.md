@@ -95,3 +95,11 @@ What changed: Added localized Simulation sheet launched from Plan with payment a
 Verification: `swift test` passed with 36 tests.  
 Decision: Phase 11 passes gate; simulation reuses existing repayment planner assumptions and uses projected/estimated copy.  
 Next: Manager review P12-001 Payment Tracking.
+
+Date: 2026-06-28  
+Phase: Phase 12  
+Task: P12-001  
+What changed: Added localized Payment Entry sheet from Plan, `PaymentRecordingViewModel`, local payment persistence, debt balance updates, paid-off handling, and Dashboard recent activity based on real payments.  
+Verification: `swift test` passed with 38 tests.  
+Decision: Phase 12 passes gate; payment tracking uses local-only stores and keeps balance updates in ViewModels.  
+Next: P13-001 Milestones under today's yellow auto-continue approval.

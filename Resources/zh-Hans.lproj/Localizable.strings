@@ -104,6 +104,7 @@
 "cashFlow.edit" = "编辑现金流";
 "dashboard.activity.title" = "近期动态";
 "dashboard.activity.payment" = "已记录还款";
+"dashboard.activity.empty" = "还没有记录还款";
 "dashboard.activity.strategy" = "已更新策略";
 "dashboard.activity.milestone" = "已达成里程碑";
 
@@ -162,3 +163,23 @@
 "simulation.monthsDelayed" = "延后月数";
 "simulation.interestDifference" = "预计利息差异";
 "simulation.disclaimer" = "预计日期和利息基于你的输入估算，实际情况可能会变化。";
+
+"payment.title" = "记录还款";
+"payment.cancel" = "取消";
+"payment.save" = "保存";
+"payment.summary.title" = "还款金额";
+"payment.summary.subtitle" = "保存后会更新本地余额";
+"payment.form.title" = "还款详情";
+"payment.form.subtitle" = "记录一笔已经完成或本月要计入的还款。";
+"payment.debt" = "债务";
+"payment.amount" = "金额";
+"payment.type" = "类型";
+"payment.date" = "日期";
+"payment.note" = "备注";
+"payment.recent.title" = "近期还款";
+"payment.type.minimum" = "最低还款";
+"payment.type.extra" = "额外还款";
+"payment.type.custom" = "自定义";
+"payment.unknownDebt" = "未知债务";
+"payment.error.title" = "无法保存还款";
+"payment.error.dismiss" = "好的";

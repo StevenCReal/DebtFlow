@@ -133,7 +133,7 @@ public struct CashFlowView: View {
     }
 }
 
-private extension View {
+extension View {
     @ViewBuilder
     func debtFlowDecimalKeyboard() -> some View {
         #if os(iOS)

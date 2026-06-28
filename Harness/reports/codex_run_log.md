@@ -335,3 +335,31 @@ Risks: Payment tracking will update histories and recent activity
 Token/cost: Estimated; acceptable  
 Can continue automatically: No, P12 is yellow and needs Manager review  
 Next: Prepare P12-001 execution plan
+
+## 2026-06-28 - P12-001
+
+Agent Run Report  
+Phase: Phase 12  
+Task ID: P12-001  
+Owner: Persistence Agent / UI Engineer Agent / Domain Logic Agent  
+Risk: Yellow  
+Files changed: `Views/PaymentEntryView.swift`, `Views/PlanView.swift`, `Views/DashboardView.swift`, `ViewModels/AppViewModels.swift`, localization resources, tests, harness records  
+Implemented: Payment recording sheet, local payment persistence coordination, debt balance updates, paid-off inactive handling, and payment-backed recent activity  
+Verification: `swift test` passed with 38 tests  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Shared app-wide persistence container remains pending  
+Human review: User approved automatic continuation for today's yellow tasks  
+Next: P13-001 Milestones
+
+Manager Report  
+Phase: Phase 12  
+Task: P12-001  
+Work board: P12-001 done; P13-001 queued  
+Subagents: Persistence, UI Engineer, and Domain Logic roles applied; QA gate via `swift test`  
+Blocked: None  
+Decisions: Payment entry launches from Plan and writes local payment/debt state  
+Risks: Milestones should remain progress-focused and avoid overstating outcomes  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes, user approved today's yellow tasks  
+Next: Implement P13-001 Milestones

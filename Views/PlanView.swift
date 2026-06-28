@@ -3,6 +3,7 @@ import SwiftUI
 public struct PlanView: View {
     @State private var viewModel: PlanViewModel
     @State private var isShowingSimulation = false
+    @State private var isRecordingPayment = false
     private let currencyCode: String
 
     public init(viewModel: PlanViewModel = PlanViewModel(), currencyCode: String = "USD") {
@@ -34,6 +35,14 @@ public struct PlanView: View {
                 ),
                 currencyCode: currencyCode
             )
+        }
+        .sheet(isPresented: $isRecordingPayment) {
+            PaymentEntryView(
+                viewModel: PaymentRecordingViewModel(debts: viewModel.debts),
+                currencyCode: currencyCode
+            ) { debts, _ in
+                viewModel.updateDebts(debts)
+            }
         }
     }
 
@@ -131,7 +140,9 @@ public struct PlanView: View {
                 actionButton("plan.actions.simulate", iconName: "slider.horizontal.3") {
                     isShowingSimulation = true
                 }
-                actionButton("plan.actions.record", iconName: "plus.circle") {}
+                actionButton("plan.actions.record", iconName: "plus.circle") {
+                    isRecordingPayment = true
+                }
             }
         }
     }

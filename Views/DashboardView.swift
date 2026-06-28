@@ -140,9 +140,15 @@ public struct DashboardView: View {
         VStack(alignment: .leading, spacing: 14) {
             SectionHeader("dashboard.activity.title")
 
-            activityRow(iconName: "checkmark.circle.fill", title: "dashboard.activity.payment", tint: DebtFlowColors.mint)
-            activityRow(iconName: "arrow.triangle.2.circlepath", title: "dashboard.activity.strategy", tint: DebtFlowColors.primaryPurple)
-            activityRow(iconName: "trophy.fill", title: "dashboard.activity.milestone", tint: DebtFlowColors.coral)
+            if viewModel.payments.isEmpty {
+                activityRow(iconName: "checkmark.circle.fill", title: "dashboard.activity.empty", tint: DebtFlowColors.mint)
+                activityRow(iconName: "arrow.triangle.2.circlepath", title: "dashboard.activity.strategy", tint: DebtFlowColors.primaryPurple)
+                activityRow(iconName: "trophy.fill", title: "dashboard.activity.milestone", tint: DebtFlowColors.coral)
+            } else {
+                ForEach(viewModel.payments.sorted { $0.date > $1.date }.prefix(3)) { payment in
+                    paymentActivityRow(payment)
+                }
+            }
         }
         .padding(DebtFlowSpacing.cardPadding)
         .background(DebtFlowColors.cardBackground)
@@ -161,11 +167,32 @@ public struct DashboardView: View {
         }
     }
 
+    private func paymentActivityRow(_ payment: Payment) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: payment.paymentType.iconName)
+                .foregroundStyle(DebtFlowColors.mint)
+                .frame(width: 24, height: 24)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(debtName(for: payment.debtId))
+                    .font(.subheadline)
+                    .foregroundStyle(DebtFlowColors.deepNavy)
+                Text(currency(payment.amount))
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(DebtFlowColors.mutedText)
+            }
+            Spacer()
+        }
+    }
+
     private var totalExpenses: Double {
         viewModel.cashFlow.fixedExpenses + viewModel.cashFlow.variableExpenses + viewModel.cashFlow.emergencyReserveContribution
     }
 
     private func currency(_ amount: Double) -> String {
         DebtFlowFormatters.currency(amount, currencyCode: currencyCode)
+    }
+
+    private func debtName(for debtID: UUID) -> String {
+        viewModel.debts.first { $0.id == debtID }?.name ?? String(localized: "payment.unknownDebt")
     }
 }
