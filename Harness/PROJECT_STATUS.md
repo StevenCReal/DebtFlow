@@ -1,11 +1,11 @@
 # Project Status
 
-Current phase: Phase 15 - Local Notifications  
-Current task: P15-001 complete  
-Work board status: Phase 0 through Phase 15 done; Phase 16 pending  
+Current phase: Phase 16 - CSV Export  
+Current task: P16-001 complete  
+Work board status: Phase 0 through Phase 16 done; Phase 17 pending  
 Build status: Swift Package builds with `swift test`  
-Test status: 41 tests passing  
-Completeness: 92%
+Test status: 44 tests passing  
+Completeness: 95%
 
 ## Completed Phases
 - Phase 0 harness setup
@@ -24,9 +24,10 @@ Completeness: 92%
 - Phase 13 Milestones
 - Phase 14 Profile + Settings
 - Phase 15 Local Notifications
+- Phase 16 CSV Export
 
 ## Pending Phases
-- Phase 16 through Phase 18
+- Phase 17 through Phase 18
 
 ## Feature Completion
 | Feature | Status |
@@ -51,6 +52,7 @@ Completeness: 92%
 | Milestones | done |
 | Profile + Settings | done |
 | Local Notifications | done |
+| CSV Export | done |
 | Localization | partial |
 
 ## Known Issues
@@ -61,10 +63,10 @@ Completeness: 92%
 - None.
 
 ## Last Manager Report
-Phase 15 added local notification planning and UserNotifications adapter with testable reminder request generation; full suite has 41 passing tests.
+Phase 16 added local CSV export builders for debts and payments with escaping and ordering tests; full suite has 44 passing tests.
 
 ## Last Human Feedback Summary
 Human asked to follow the attached md prompt and approved automatic continuation for today's yellow tasks.
 
 ## Next Recommended Action
-Continue to P16-001 CSV Export under today's yellow auto-continue approval.
+Continue to P17-001 Privacy, Disclaimer, and Polish under today's yellow auto-continue approval.

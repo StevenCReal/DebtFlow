@@ -127,3 +127,11 @@ What changed: Added local notification planner, reminder request model, UserNoti
 Verification: `swift test` passed with 41 tests.  
 Decision: Phase 15 passes gate; scheduling is local-only and testable without system permission dependency.  
 Next: P16-001 CSV Export under today's yellow auto-continue approval.
+
+Date: 2026-06-28  
+Phase: Phase 16  
+Task: P16-001  
+What changed: Added local CSV export builder for debts and payment history, stable ordering, ISO dates, CSV field escaping, and export tests.  
+Verification: `swift test` passed with 44 tests.  
+Decision: Phase 16 passes gate; export is local string generation and does not introduce external sync.  
+Next: P17-001 Privacy, Disclaimer, and Polish under today's yellow auto-continue approval.

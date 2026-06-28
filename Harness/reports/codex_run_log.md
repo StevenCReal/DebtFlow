@@ -447,3 +447,31 @@ Risks: CSV export must correctly escape user-entered fields
 Token/cost: Estimated; acceptable  
 Can continue automatically: Yes, user approved today's yellow tasks  
 Next: Implement P16-001 CSV Export
+
+## 2026-06-28 - P16-001
+
+Agent Run Report  
+Phase: Phase 16  
+Task ID: P16-001  
+Owner: Persistence Agent / QA Eval Agent / Product Architect Agent  
+Risk: Yellow  
+Files changed: `Services/CSVExporter.swift`, CSV export tests, harness records  
+Implemented: Local debt and payment CSV exports with stable ordering, ISO dates, debt-name joins, and CSV escaping  
+Verification: `swift test` passed with 44 tests  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Share sheet/file export UI remains pending until app target  
+Human review: User approved automatic continuation for today's yellow tasks  
+Next: P17-001 Privacy, Disclaimer, and Polish
+
+Manager Report  
+Phase: Phase 16  
+Task: P16-001  
+Work board: P16-001 done; P17-001 queued  
+Subagents: Persistence, QA Eval, and Product Architect roles applied; QA gate via `swift test`  
+Blocked: None  
+Decisions: CSV export is local string generation for now  
+Risks: Final polish must surface disclaimers clearly without overloading the UI  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes, user approved today's yellow tasks  
+Next: Implement P17-001 Privacy, Disclaimer, and Polish

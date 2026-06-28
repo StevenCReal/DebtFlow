@@ -83,3 +83,9 @@ Follow-up: Implement actual local notification scheduling in the notifications p
 Context: Phase 15 needed local notifications while unit tests cannot depend on OS permission prompts.  
 Decision: Add a pure Swift `LocalNotificationPlanner` that produces request models and a `UserNotificationsLocalScheduler` adapter for system scheduling.  
 Follow-up: Wire permission requests and scheduler invocation from the app target when it exists.
+
+2026-06-28: Implement CSV export as local string generation.
+
+Context: Phase 16 needed data export before app-target share sheet integration exists.  
+Decision: Add `CSVExporter` functions that generate debt and payment CSV strings with stable ordering, ISO dates, and RFC-style escaping.  
+Follow-up: Add file writing/share sheet integration after the installable app target exists.
