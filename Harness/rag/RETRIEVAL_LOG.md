@@ -169,3 +169,13 @@ Key context extracted: Debts and payments are local Codable models; export must 
 Missing context: Share sheet and document picker wiring remain pending until app target.  
 Confidence: high  
 Next action: Gate Phase 16 and continue P17-001 under yellow auto-continue approval.
+
+Date: 2026-06-28  
+Task ID: P17-001  
+Agent: Product Architect Agent / UI Engineer Agent / QA Eval Agent  
+Retrieved files: `Views/ProfileView.swift`, localization resources, app shell tests, harness next actions.  
+Reason for retrieval: Add explicit privacy and disclaimer surfaces.  
+Key context extracted: Profile already contains local-first summary; P17 needs explicit reviewable detail pages before release review.  
+Missing context: Device visual verification remains pending until installable app target.  
+Confidence: high  
+Next action: Stop before P18-001 until explicit human approval because P18 is red.

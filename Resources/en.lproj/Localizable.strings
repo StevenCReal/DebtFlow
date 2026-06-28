@@ -213,6 +213,19 @@
 "profile.privacy.message" = "DebtFlow v1 is designed around local-only financial data. External sync, bank connections, and cloud accounts are not enabled here.";
 "profile.error.title" = "Could not save settings";
 "profile.error.dismiss" = "OK";
+"profile.legal.title" = "Privacy and Disclaimers";
+"profile.legal.subtitle" = "Review how DebtFlow handles local data and planning estimates.";
+"profile.legal.privacy" = "Privacy details";
+"profile.legal.disclaimer" = "Planning disclaimer";
+"profile.legal.done" = "Done";
+"profile.privacyDetail.title" = "Privacy Details";
+"profile.privacyDetail.item1" = "DebtFlow v1 stores debt, cash flow, payment, and preference data locally on this device.";
+"profile.privacyDetail.item2" = "DebtFlow v1 does not enable bank connections, cloud accounts, or remote financial sync.";
+"profile.privacyDetail.item3" = "Exports are generated locally so you can decide where to save or share them.";
+"profile.disclaimer.title" = "Planning Disclaimer";
+"profile.disclaimer.item1" = "DebtFlow provides planning estimates, not financial, legal, tax, or credit advice.";
+"profile.disclaimer.item2" = "Projected payoff dates, interest, and milestones depend on the inputs you provide and may vary.";
+"profile.disclaimer.item3" = "Review lender statements and minimum payment obligations before making payment decisions.";
 
 "notification.dueDate.title" = "Debt payment coming up";
 "notification.dueDate.body" = "Review your plan and upcoming due date.";

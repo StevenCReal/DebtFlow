@@ -213,6 +213,19 @@
 "profile.privacy.message" = "DebtFlow v1 以本地财务数据为核心设计。这里不会启用外部同步、银行连接或云账户。";
 "profile.error.title" = "无法保存设置";
 "profile.error.dismiss" = "好的";
+"profile.legal.title" = "隐私与免责声明";
+"profile.legal.subtitle" = "了解 DebtFlow 如何处理本地数据和规划估算。";
+"profile.legal.privacy" = "隐私详情";
+"profile.legal.disclaimer" = "规划免责声明";
+"profile.legal.done" = "完成";
+"profile.privacyDetail.title" = "隐私详情";
+"profile.privacyDetail.item1" = "DebtFlow v1 会把债务、现金流、还款和偏好数据保存在本设备。";
+"profile.privacyDetail.item2" = "DebtFlow v1 不启用银行连接、云账户或远程财务同步。";
+"profile.privacyDetail.item3" = "导出内容会在本地生成，由你决定保存或分享的位置。";
+"profile.disclaimer.title" = "规划免责声明";
+"profile.disclaimer.item1" = "DebtFlow 提供的是规划估算，不是财务、法律、税务或信用建议。";
+"profile.disclaimer.item2" = "预计还清日期、利息和里程碑取决于你提供的输入，实际情况可能变化。";
+"profile.disclaimer.item3" = "在做出还款决定前，请查看贷款方账单和最低还款义务。";
 
 "notification.dueDate.title" = "债务还款即将到期";
 "notification.dueDate.body" = "查看你的计划和即将到来的到期日。";

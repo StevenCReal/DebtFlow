@@ -1,11 +1,11 @@
 # Project Status
 
-Current phase: Phase 16 - CSV Export  
-Current task: P16-001 complete  
-Work board status: Phase 0 through Phase 16 done; Phase 17 pending  
+Current phase: Phase 17 - Privacy, Disclaimer, and Polish  
+Current task: P17-001 complete  
+Work board status: Phase 0 through Phase 17 done; Phase 18 red release review pending  
 Build status: Swift Package builds with `swift test`  
 Test status: 44 tests passing  
-Completeness: 95%
+Completeness: 98%
 
 ## Completed Phases
 - Phase 0 harness setup
@@ -25,9 +25,10 @@ Completeness: 95%
 - Phase 14 Profile + Settings
 - Phase 15 Local Notifications
 - Phase 16 CSV Export
+- Phase 17 Privacy, Disclaimer, and Polish
 
 ## Pending Phases
-- Phase 17 through Phase 18
+- Phase 18 final release review
 
 ## Feature Completion
 | Feature | Status |
@@ -53,6 +54,7 @@ Completeness: 95%
 | Profile + Settings | done |
 | Local Notifications | done |
 | CSV Export | done |
+| Privacy / Disclaimer | done |
 | Localization | partial |
 
 ## Known Issues
@@ -63,10 +65,10 @@ Completeness: 95%
 - None.
 
 ## Last Manager Report
-Phase 16 added local CSV export builders for debts and payments with escaping and ordering tests; full suite has 44 passing tests.
+Phase 17 added explicit privacy and planning disclaimer surfaces in Profile; full suite has 44 passing tests.
 
 ## Last Human Feedback Summary
 Human asked to follow the attached md prompt and approved automatic continuation for today's yellow tasks.
 
 ## Next Recommended Action
-Continue to P17-001 Privacy, Disclaimer, and Polish under today's yellow auto-continue approval.
+P18-001 final release review is red and requires explicit human approval before execution.

@@ -135,3 +135,11 @@ What changed: Added local CSV export builder for debts and payment history, stab
 Verification: `swift test` passed with 44 tests.  
 Decision: Phase 16 passes gate; export is local string generation and does not introduce external sync.  
 Next: P17-001 Privacy, Disclaimer, and Polish under today's yellow auto-continue approval.
+
+Date: 2026-06-28  
+Phase: Phase 17  
+Task: P17-001  
+What changed: Added explicit Profile links and detail sheets for privacy details and planning disclaimer, with localized copy and shell instantiation coverage.  
+Verification: `swift test` passed with 44 tests.  
+Decision: Phase 17 passes gate; privacy/disclaimer copy is explicit and local-first.  
+Next: P18-001 final v1.0 release review requires explicit human approval because it is red.

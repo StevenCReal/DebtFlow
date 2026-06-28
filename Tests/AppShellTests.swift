@@ -27,6 +27,8 @@ struct AppShellTests {
         _ = PaymentEntryView()
         _ = MilestonesView()
         _ = ProfileView()
+        _ = ProfileInfoDetailView(sheet: .privacy)
+        _ = ProfileInfoDetailView(sheet: .disclaimer)
         _ = CashFlowView()
         _ = AccountsView()
         _ = DebtFormView(state: .add) { _ in }

@@ -3,6 +3,7 @@ import SwiftUI
 public struct ProfileView: View {
     @State private var viewModel: SettingsViewModel
     @State private var errorMessage: String?
+    @State private var infoSheet: ProfileInfoSheet?
 
     private let currencyCodes = ["USD", "HKD", "CNY", "EUR", "GBP"]
 
@@ -18,6 +19,7 @@ public struct ProfileView: View {
                 planningPreferences
                 notificationPreferences
                 privacyNotice
+                legalLinks
             }
             .padding(20)
         }
@@ -30,6 +32,9 @@ public struct ProfileView: View {
             }
         } message: {
             Text(errorMessage ?? "")
+        }
+        .sheet(item: $infoSheet) { sheet in
+            ProfileInfoDetailView(sheet: sheet)
         }
     }
 
@@ -135,6 +140,23 @@ public struct ProfileView: View {
         .clipShape(RoundedRectangle(cornerRadius: DebtFlowSpacing.cardRadius, style: .continuous))
     }
 
+    private var legalLinks: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader("profile.legal.title", subtitle: "profile.legal.subtitle")
+
+            profileLinkButton("profile.legal.privacy", iconName: "lock.doc.fill") {
+                infoSheet = .privacy
+            }
+
+            profileLinkButton("profile.legal.disclaimer", iconName: "exclamationmark.shield.fill") {
+                infoSheet = .disclaimer
+            }
+        }
+        .padding(DebtFlowSpacing.cardPadding)
+        .background(DebtFlowColors.cardBackground)
+        .clipShape(RoundedRectangle(cornerRadius: DebtFlowSpacing.cardRadius, style: .continuous))
+    }
+
     private func settingToggle(_ title: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
         Toggle(isOn: isOn) {
             Text(title)
@@ -149,6 +171,100 @@ public struct ProfileView: View {
             try action()
         } catch {
             errorMessage = error.localizedDescription
+        }
+    }
+
+    private func profileLinkButton(_ title: LocalizedStringKey, iconName: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: iconName)
+                    .foregroundStyle(DebtFlowColors.primaryPurple)
+                    .frame(width: 30, height: 30)
+                    .background(DebtFlowColors.softPurple.opacity(0.18), in: Circle())
+                Text(title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(DebtFlowColors.deepNavy)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(DebtFlowColors.mutedText)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+public enum ProfileInfoSheet: String, Identifiable {
+    case privacy
+    case disclaimer
+
+    public var id: String { rawValue }
+
+    var titleKey: LocalizedStringKey {
+        switch self {
+        case .privacy: "profile.privacyDetail.title"
+        case .disclaimer: "profile.disclaimer.title"
+        }
+    }
+
+    var iconName: String {
+        switch self {
+        case .privacy: "lock.shield.fill"
+        case .disclaimer: "exclamationmark.triangle.fill"
+        }
+    }
+
+    var messageKeys: [LocalizedStringKey] {
+        switch self {
+        case .privacy:
+            ["profile.privacyDetail.item1", "profile.privacyDetail.item2", "profile.privacyDetail.item3"]
+        case .disclaimer:
+            ["profile.disclaimer.item1", "profile.disclaimer.item2", "profile.disclaimer.item3"]
+        }
+    }
+}
+
+public struct ProfileInfoDetailView: View {
+    @Environment(\.dismiss) private var dismiss
+    private let sheet: ProfileInfoSheet
+
+    public init(sheet: ProfileInfoSheet) {
+        self.sheet = sheet
+    }
+
+    public var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: DebtFlowSpacing.sectionSpacing) {
+                    Image(systemName: sheet.iconName)
+                        .font(.title2)
+                        .foregroundStyle(DebtFlowColors.primaryPurple)
+                        .frame(width: 48, height: 48)
+                        .background(DebtFlowColors.softPurple.opacity(0.18), in: Circle())
+
+                    ForEach(Array(sheet.messageKeys.enumerated()), id: \.offset) { _, key in
+                        HStack(alignment: .top, spacing: 10) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(DebtFlowColors.mint)
+                            Text(key)
+                                .font(.body)
+                                .foregroundStyle(DebtFlowColors.deepNavy)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+                .padding(20)
+            }
+            .background(DebtFlowColors.appBackground.ignoresSafeArea())
+            .navigationTitle(sheet.titleKey)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("profile.legal.done") {
+                        dismiss()
+                    }
+                }
+            }
         }
     }
 }

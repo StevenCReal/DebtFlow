@@ -475,3 +475,31 @@ Risks: Final polish must surface disclaimers clearly without overloading the UI
 Token/cost: Estimated; acceptable  
 Can continue automatically: Yes, user approved today's yellow tasks  
 Next: Implement P17-001 Privacy, Disclaimer, and Polish
+
+## 2026-06-28 - P17-001
+
+Agent Run Report  
+Phase: Phase 17  
+Task ID: P17-001  
+Owner: Product Architect Agent / UI Engineer Agent / QA Eval Agent  
+Risk: Yellow  
+Files changed: `Views/ProfileView.swift`, localization resources, app shell tests, harness records  
+Implemented: Explicit Profile privacy details and planning disclaimer sheets  
+Verification: `swift test` passed with 44 tests  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Device visual verification remains pending until app target  
+Human review: User approved automatic continuation for today's yellow tasks  
+Next: P18-001 final release review, red approval required
+
+Manager Report  
+Phase: Phase 17  
+Task: P17-001  
+Work board: P17-001 done; P18-001 remains queued as red  
+Subagents: Product Architect, UI Engineer, and QA Eval roles applied; QA gate via `swift test`  
+Blocked: P18 requires explicit human approval because it is red  
+Decisions: Privacy and disclaimer details are accessible from Profile  
+Risks: Final release audit must document lack of installable app target/device visual verification  
+Token/cost: Estimated; acceptable  
+Can continue automatically: No, next task is red  
+Next: Wait for explicit approval for P18-001 final release review

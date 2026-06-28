@@ -89,3 +89,9 @@ Follow-up: Wire permission requests and scheduler invocation from the app target
 Context: Phase 16 needed data export before app-target share sheet integration exists.  
 Decision: Add `CSVExporter` functions that generate debt and payment CSV strings with stable ordering, ISO dates, and RFC-style escaping.  
 Follow-up: Add file writing/share sheet integration after the installable app target exists.
+
+2026-06-28: Surface privacy and disclaimer details from Profile.
+
+Context: Phase 17 needed explicit, reviewable privacy/disclaimer surfaces before final release review.  
+Decision: Add Profile legal links that open local-only privacy details and planning disclaimer sheets.  
+Follow-up: Include these surfaces in final release audit and future device visual verification.

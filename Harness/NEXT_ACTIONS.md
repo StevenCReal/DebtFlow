@@ -1,6 +1,6 @@
 # Next Actions
 
-1. Implement P17-001 Privacy, Disclaimer, and Polish under today's yellow auto-continue approval.
-2. Add explicit privacy/disclaimer surfaces using existing Profile navigation.
-3. Run final localization and copy pass before release review.
-4. Verify `swift test`; visual device verification remains pending until an installable app target exists.
+1. Request explicit human approval for P18-001 final v1.0 release review.
+2. If approved, run final release audit against harness checklists.
+3. Verify `swift test` and summarize remaining non-code release risks.
+4. Device visual verification remains pending until an installable app target exists.
