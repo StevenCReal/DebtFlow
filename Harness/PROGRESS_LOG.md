@@ -71,3 +71,11 @@ What changed: Added localized Accounts screen, debt add/edit form, archive, mark
 Verification: `swift test` passed with 35 tests.  
 Decision: Phase 8 passes gate; permanent delete was human-approved and recorded.  
 Next: Manager review P9-001 Cash Flow.
+
+Date: 2026-06-28  
+Phase: Phase 9  
+Task: P9-001  
+What changed: Added localized Cash Flow editor, Dashboard edit sheet, observable CashFlowViewModel support, and localized planning-purpose copy.  
+Verification: `swift test` passed with 35 tests.  
+Decision: Phase 9 passes gate.  
+Next: Manager review P10-001 Plan + Strategy.

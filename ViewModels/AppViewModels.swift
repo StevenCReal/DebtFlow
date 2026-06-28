@@ -163,6 +163,7 @@ public final class AccountsViewModel {
     }
 }
 
+@Observable
 @MainActor
 public final class CashFlowViewModel {
     public private(set) var cashFlow: CashFlow

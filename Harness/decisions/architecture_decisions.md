@@ -41,3 +41,9 @@ Follow-up: Replace each remaining placeholder only during its assigned phase.
 Context: Phase 8 targeted Accounts + Debt CRUD.  
 Decision: `RootTabView` routes Accounts to `AccountsView`; Plan, Milestones, and Profile remain placeholders.  
 Follow-up: Replace remaining placeholders in their assigned phases.
+
+2026-06-28: Surface Cash Flow editing from Dashboard.
+
+Context: Cash Flow is not one of the five root tabs, and the specification allows sheets for editing cash flow.  
+Decision: Add `CashFlowView` as a Dashboard-launched sheet while keeping calculation in `CashFlow`.  
+Follow-up: Revisit shared app state when an app container is introduced.

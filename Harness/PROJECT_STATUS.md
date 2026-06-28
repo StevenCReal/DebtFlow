@@ -1,11 +1,11 @@
 # Project Status
 
-Current phase: Phase 8 - Accounts + Debt CRUD  
-Current task: P8-001 complete  
-Work board status: Phase 0 through Phase 8 done; Phase 9 pending Manager review  
+Current phase: Phase 9 - Cash Flow  
+Current task: P9-001 complete  
+Work board status: Phase 0 through Phase 9 done; Phase 10 pending Manager review  
 Build status: Swift Package builds with `swift test`  
 Test status: 35 tests passing  
-Completeness: 52%
+Completeness: 58%
 
 ## Completed Phases
 - Phase 0 harness setup
@@ -17,9 +17,10 @@ Completeness: 52%
 - Phase 6 onboarding
 - Phase 7 Dashboard
 - Phase 8 Accounts + Debt CRUD
+- Phase 9 Cash Flow
 
 ## Pending Phases
-- Phase 9 through Phase 18
+- Phase 10 through Phase 18
 
 ## Feature Completion
 | Feature | Status |
@@ -37,6 +38,7 @@ Completeness: 52%
 | Onboarding | done |
 | Dashboard | done |
 | Accounts + debt CRUD | done |
+| Cash Flow | done |
 | Localization | pending |
 
 ## Known Issues
@@ -48,10 +50,10 @@ Completeness: 52%
 - None.
 
 ## Last Manager Report
-Phase 8 replaced the Accounts placeholder with localized add/edit/archive/paid-off/permanent-delete flow; full suite has 35 passing tests.
+Phase 9 added localized Cash Flow editing from the Dashboard and kept available-payment calculation in the model layer; full suite has 35 passing tests.
 
 ## Last Human Feedback Summary
 Human asked to follow the attached md prompt.
 
 ## Next Recommended Action
-Manager review P9-001 before implementing Cash Flow.
+Manager review P10-001 before implementing Plan + Strategy.

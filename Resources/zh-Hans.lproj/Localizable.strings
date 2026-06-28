@@ -101,7 +101,23 @@
 "dashboard.cashFlow.income" = "收入";
 "dashboard.cashFlow.expenses" = "支出";
 "dashboard.cashFlow.available" = "可用";
+"cashFlow.edit" = "编辑现金流";
 "dashboard.activity.title" = "近期动态";
 "dashboard.activity.payment" = "已记录还款";
 "dashboard.activity.strategy" = "已更新策略";
 "dashboard.activity.milestone" = "已达成里程碑";
+
+"cashFlow.title" = "现金流";
+"cashFlow.cancel" = "取消";
+"cashFlow.save" = "保存";
+"cashFlow.available.title" = "可用于还款金额";
+"cashFlow.available.subtitle" = "根据你的月度输入估算";
+"cashFlow.form.title" = "月度现金流";
+"cashFlow.form.subtitle" = "更新 DebtFlow 用于规划的输入。";
+"cashFlow.income" = "月收入";
+"cashFlow.fixedExpenses" = "固定支出";
+"cashFlow.variableExpenses" = "可变支出";
+"cashFlow.reserve" = "应急储备";
+"cashFlow.note" = "DebtFlow 会围绕你现实中能支付的金额来制定计划。这些结果仅用于规划估算，实际情况可能会变化。";
+"cashFlow.error.title" = "无法保存现金流";
+"cashFlow.error.dismiss" = "好的";

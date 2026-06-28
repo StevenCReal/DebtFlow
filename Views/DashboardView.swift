@@ -1,6 +1,7 @@
 import SwiftUI
 
 public struct DashboardView: View {
+    @State private var isEditingCashFlow = false
     private let viewModel: DashboardViewModel
     private let currencyCode: String
 
@@ -24,6 +25,9 @@ public struct DashboardView: View {
         .background(DebtFlowColors.appBackground.ignoresSafeArea())
         .navigationTitle("tab.dashboard")
         .debtFlowNavigationTitleDisplayMode()
+        .sheet(isPresented: $isEditingCashFlow) {
+            CashFlowView(viewModel: CashFlowViewModel(cashFlow: viewModel.cashFlow))
+        }
     }
 
     private var header: some View {
@@ -121,6 +125,10 @@ public struct DashboardView: View {
                 FormRow(label: "dashboard.cashFlow.income", value: currency(viewModel.cashFlow.monthlyIncome))
                 FormRow(label: "dashboard.cashFlow.expenses", value: currency(totalExpenses))
                 FormRow(label: "dashboard.cashFlow.available", value: currency(viewModel.plan.availableToPay))
+            }
+
+            PrimaryButton("cashFlow.edit", iconName: "pencil") {
+                isEditingCashFlow = true
             }
         }
         .padding(DebtFlowSpacing.cardPadding)

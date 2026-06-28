@@ -22,6 +22,7 @@ struct AppShellTests {
         _ = AppRootView(showOnboarding: false)
         _ = OnboardingView {}
         _ = DashboardView()
+        _ = CashFlowView()
         _ = AccountsView()
         _ = DebtFormView(state: .add) { _ in }
         _ = RootTabView()

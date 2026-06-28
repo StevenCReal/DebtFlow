@@ -101,7 +101,23 @@
 "dashboard.cashFlow.income" = "Income";
 "dashboard.cashFlow.expenses" = "Expenses";
 "dashboard.cashFlow.available" = "Available";
+"cashFlow.edit" = "Edit cash flow";
 "dashboard.activity.title" = "Recent Activity";
 "dashboard.activity.payment" = "Payment recorded";
 "dashboard.activity.strategy" = "Strategy updated";
 "dashboard.activity.milestone" = "Milestone reached";
+
+"cashFlow.title" = "Cash Flow";
+"cashFlow.cancel" = "Cancel";
+"cashFlow.save" = "Save";
+"cashFlow.available.title" = "Available for Debt Payment";
+"cashFlow.available.subtitle" = "Estimated from your monthly inputs";
+"cashFlow.form.title" = "Monthly Cash Flow";
+"cashFlow.form.subtitle" = "Update the inputs DebtFlow uses for planning.";
+"cashFlow.income" = "Monthly income";
+"cashFlow.fixedExpenses" = "Fixed expenses";
+"cashFlow.variableExpenses" = "Variable expenses";
+"cashFlow.reserve" = "Emergency reserve";
+"cashFlow.note" = "DebtFlow builds your plan around what you can realistically pay. These estimates are for planning purposes and may vary.";
+"cashFlow.error.title" = "Could not save cash flow";
+"cashFlow.error.dismiss" = "OK";
