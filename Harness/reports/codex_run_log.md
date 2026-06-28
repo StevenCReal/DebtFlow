@@ -83,3 +83,31 @@ Risks: Future deletion, reset, and migration behavior require explicit review
 Token/cost: Estimated; acceptable  
 Can continue automatically: No, next task is yellow and requires Manager review  
 Next: Prepare P3-001 execution plan
+
+## 2026-06-28 - P3-001
+
+Agent Run Report  
+Phase: Phase 3  
+Task ID: P3-001  
+Owner: iOS Architect Agent  
+Risk: Yellow  
+Files changed: `Package.swift`, `ViewModels/AppViewModels.swift`, `Tests/ViewModelTests.swift`, harness records  
+Implemented: Dashboard, plan, accounts, cash flow, milestones, settings, onboarding, simulation, and payment history ViewModels  
+Verification: `swift test` passed with 28 tests  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: SwiftUI app target not created yet  
+Human review: User said "继续"; previous changes accepted  
+Next: P4-001 design system/components
+
+Manager Report  
+Phase: Phase 3  
+Task: P3-001  
+Work board: P3-001 done; P4-001 ready  
+Subagents: iOS Architect Agent executed; QA gate via `swift test`  
+Blocked: None  
+Decisions: Pure Swift `@MainActor` ViewModels added before SwiftUI screens  
+Risks: UI phases must keep business logic out of views  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes, P4-001 is green  
+Next: Start P4-001 unless redirected

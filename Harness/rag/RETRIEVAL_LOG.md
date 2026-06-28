@@ -29,3 +29,13 @@ Key context extracted: Persistence must be local-only; no destructive data behav
 Missing context: SwiftData app container remains pending.  
 Confidence: high  
 Next action: Gate Phase 2 and review P3-001.
+
+Date: 2026-06-28  
+Task ID: P3-001  
+Agent: iOS Architect Agent  
+Retrieved files: `AGENTS.md`, `Harness/WORK_BOARD.md`, `Harness/agents/subagents/IOS_ARCHITECT_AGENT.md`, `Harness/memory/semantic/ARCHITECTURE_FACTS.md`, `Harness/decisions/architecture_decisions.md`, `Models/`, `Services/`, `Persistence/`.  
+Reason for retrieval: Implement ViewModels that coordinate state without moving business logic into views.  
+Key context extracted: ViewModels coordinate app state; repayment logic remains in services; persistence remains in persistence layer; no UI in Phase 3.  
+Missing context: SwiftUI app target remains pending.  
+Confidence: high  
+Next action: Gate Phase 3 and start P4-001.

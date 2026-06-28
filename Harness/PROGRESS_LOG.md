@@ -23,3 +23,11 @@ What changed: Added local Codable JSON stores for debts, cash flow, payments, an
 Verification: `swift test` passed with 19 tests.  
 Decision: Phase 2 passes gate.  
 Next: Manager review P3-001 ViewModels.
+
+Date: 2026-06-28  
+Phase: Phase 3  
+Task: P3-001  
+What changed: Added ViewModels for dashboard, plan, accounts, cash flow, milestones, settings, onboarding, simulation, and payment history.  
+Verification: `swift test` passed with 28 tests.  
+Decision: Phase 3 passes gate.  
+Next: Phase 4 design system and reusable components.

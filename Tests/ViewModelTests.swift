@@ -1,0 +1,195 @@
+import Foundation
+import Testing
+@testable import DebtFlow
+
+@MainActor
+@Suite("ViewModels")
+struct ViewModelTests {
+    @Test
+    func dashboardSummarizesActiveDebtAndPlan() {
+        let viewModel = DashboardViewModel(debts: SampleData.debts, cashFlow: SampleData.cashFlow)
+
+        #expect(viewModel.totalDebt == 68_450)
+        #expect(viewModel.originalDebt == 87_000)
+        #expect(viewModel.plan.availableToPay == 7_700)
+        #expect(viewModel.paidOffPercentage > 0)
+    }
+
+    @Test
+    func planViewModelRecalculatesWhenStrategyChanges() {
+        let viewModel = PlanViewModel(debts: SampleData.debts, cashFlow: SampleData.cashFlow, selectedStrategy: .avalanche)
+        let avalancheFirst = viewModel.plan.recommendations.max { $0.extraPayment < $1.extraPayment }?.debtName
+
+        viewModel.updateStrategy(.snowball)
+        let snowballFirst = viewModel.plan.recommendations.max { $0.extraPayment < $1.extraPayment }?.debtName
+
+        #expect(avalancheFirst == "Chase Card")
+        #expect(snowballFirst == "Chase Card")
+        #expect(viewModel.selectedStrategy == .snowball)
+    }
+
+    @Test
+    func accountsViewModelArchivesAndPersistsWithoutDeleting() throws {
+        let store = InMemoryDebtStore(debts: SampleData.debts)
+        let viewModel = AccountsViewModel(store: store)
+
+        try viewModel.load()
+        try viewModel.archiveDebt(id: SampleData.debts[0].id)
+
+        #expect(viewModel.debts.count == SampleData.debts.count)
+        #expect(viewModel.debts[0].isActive == false)
+        #expect(store.savedDebts?.count == SampleData.debts.count)
+    }
+
+    @Test
+    func cashFlowViewModelUpdatesAndPersistsAvailablePayment() throws {
+        let store = InMemoryCashFlowStore(cashFlow: SampleData.cashFlow)
+        let viewModel = CashFlowViewModel(store: store)
+
+        try viewModel.load()
+        try viewModel.update(
+            monthlyIncome: 8_000,
+            fixedExpenses: 2_000,
+            variableExpenses: 500,
+            emergencyReserveContribution: 300
+        )
+
+        #expect(viewModel.availableForDebtPayment == 5_200)
+        #expect(store.savedCashFlow?.availableForDebtPayment == 5_200)
+    }
+
+    @Test
+    func settingsViewModelLoadsDefaultsAndPersistsChanges() throws {
+        let store = InMemoryUserPreferencesStore(preferences: nil)
+        let viewModel = SettingsViewModel(store: store)
+
+        try viewModel.load()
+        try viewModel.updateStrategy(.snowball)
+        try viewModel.setNotificationsEnabled(true)
+
+        #expect(viewModel.preferences.selectedStrategy == .snowball)
+        #expect(viewModel.preferences.notificationsEnabled)
+        #expect(store.savedPreferences?.notificationsEnabled == true)
+    }
+
+    @Test
+    func onboardingAdvancesAndCompletes() {
+        let viewModel = OnboardingViewModel(totalSteps: 2)
+
+        viewModel.advance()
+        #expect(!viewModel.isComplete)
+
+        viewModel.advance()
+        #expect(viewModel.isComplete)
+        #expect(viewModel.currentStep == 1)
+    }
+
+    @Test
+    func simulationAdjustmentImprovesPayoffTiming() {
+        let viewModel = SimulationViewModel(debts: SampleData.debts, cashFlow: SampleData.cashFlow)
+        let baseMonths = viewModel.basePlan.projectedPayoffMonths
+
+        viewModel.update(extraMonthlyPaymentAdjustment: 1_000)
+
+        #expect(viewModel.simulatedPlan.projectedPayoffMonths < baseMonths)
+    }
+
+    @Test
+    func paymentHistorySortsAndFiltersPayments() throws {
+        let debtID = SampleData.debts[0].id
+        let otherDebtID = SampleData.debts[1].id
+        let store = InMemoryPaymentStore(payments: [])
+        let viewModel = PaymentHistoryViewModel(store: store)
+        let oldPayment = Payment(debtId: debtID, amount: 100, date: Date(timeIntervalSince1970: 100), paymentType: .minimum)
+        let recentPayment = Payment(debtId: debtID, amount: 200, date: Date(timeIntervalSince1970: 200), paymentType: .extra)
+        let otherPayment = Payment(debtId: otherDebtID, amount: 300, date: Date(timeIntervalSince1970: 300), paymentType: .custom)
+
+        try viewModel.addPayment(oldPayment)
+        try viewModel.addPayment(recentPayment)
+        try viewModel.addPayment(otherPayment)
+
+        #expect(viewModel.payments.first?.amount == 300)
+        #expect(viewModel.payments(for: debtID).map(\.amount) == [200, 100])
+        #expect(store.savedPayments?.count == 3)
+    }
+
+    @Test
+    func milestonesExposeCurrentAndCompletedCounts() {
+        let viewModel = MilestonesViewModel()
+
+        #expect(viewModel.completedCount == 2)
+        #expect(viewModel.currentMilestone?.title == "Halfway There! 🎉")
+    }
+}
+
+private final class InMemoryDebtStore: DebtStoring {
+    var debts: [Debt]
+    var savedDebts: [Debt]?
+
+    init(debts: [Debt]) {
+        self.debts = debts
+    }
+
+    func loadDebts() throws -> [Debt] {
+        debts
+    }
+
+    func saveDebts(_ debts: [Debt]) throws {
+        savedDebts = debts
+        self.debts = debts
+    }
+}
+
+private final class InMemoryCashFlowStore: CashFlowStoring {
+    var cashFlow: CashFlow?
+    var savedCashFlow: CashFlow?
+
+    init(cashFlow: CashFlow?) {
+        self.cashFlow = cashFlow
+    }
+
+    func loadCashFlow() throws -> CashFlow? {
+        cashFlow
+    }
+
+    func saveCashFlow(_ cashFlow: CashFlow) throws {
+        savedCashFlow = cashFlow
+        self.cashFlow = cashFlow
+    }
+}
+
+private final class InMemoryPaymentStore: PaymentStoring {
+    var payments: [Payment]
+    var savedPayments: [Payment]?
+
+    init(payments: [Payment]) {
+        self.payments = payments
+    }
+
+    func loadPayments() throws -> [Payment] {
+        payments
+    }
+
+    func savePayments(_ payments: [Payment]) throws {
+        savedPayments = payments
+        self.payments = payments
+    }
+}
+
+private final class InMemoryUserPreferencesStore: UserPreferencesStoring {
+    var preferences: UserPreferences?
+    var savedPreferences: UserPreferences?
+
+    init(preferences: UserPreferences?) {
+        self.preferences = preferences
+    }
+
+    func loadUserPreferences() throws -> UserPreferences? {
+        preferences
+    }
+
+    func saveUserPreferences(_ preferences: UserPreferences) throws {
+        savedPreferences = preferences
+        self.preferences = preferences
+    }
+}

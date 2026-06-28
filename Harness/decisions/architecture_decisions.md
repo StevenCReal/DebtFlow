@@ -11,3 +11,9 @@ Follow-up: Add an Xcode app target in a later app-shell phase.
 Context: The iOS app target and SwiftData container do not exist yet, but v1 requires local persistence and tests.  
 Decision: Add local JSON stores with injectable directories for debts, cash flow, payments, and user preferences.  
 Follow-up: Revisit SwiftData integration after app target creation; destructive deletion and migrations require separate review.
+
+2026-06-28: Use testable pure Swift ViewModels before SwiftUI screens.
+
+Context: Phase 3 needed app state coordination while UI phases have not started.  
+Decision: Add `@MainActor` ViewModel classes that call services and stores without owning business algorithms or persistence mechanics.  
+Follow-up: Wire these ViewModels into SwiftUI screens during app shell and feature phases.

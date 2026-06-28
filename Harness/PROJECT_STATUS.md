@@ -1,19 +1,20 @@
 # Project Status
 
-Current phase: Phase 2 - Persistence  
-Current task: P2-001 complete  
-Work board status: Phase 0, Phase 1, and Phase 2 done; Phase 3 pending Manager review  
+Current phase: Phase 3 - ViewModels  
+Current task: P3-001 complete  
+Work board status: Phase 0 through Phase 3 done; Phase 4 ready  
 Build status: Swift Package builds with `swift test`  
-Test status: 19 tests passing  
-Completeness: 18%
+Test status: 28 tests passing  
+Completeness: 24%
 
 ## Completed Phases
 - Phase 0 harness setup
 - Phase 1 models, sample data, repayment planner, tests
 - Phase 2 local Codable JSON persistence
+- Phase 3 ViewModels
 
 ## Pending Phases
-- Phase 3 through Phase 18
+- Phase 4 through Phase 18
 
 ## Feature Completion
 | Feature | Status |
@@ -25,6 +26,7 @@ Completeness: 18%
 | Planner logic | done |
 | UI | pending |
 | Persistence | done |
+| ViewModels | done |
 | Localization | pending |
 
 ## Known Issues
@@ -36,10 +38,10 @@ Completeness: 18%
 - None.
 
 ## Last Manager Report
-Phase 2 created local Codable JSON stores and 5 persistence tests; full suite has 19 passing tests.
+Phase 3 created ViewModels for dashboard, plan, accounts, cash flow, milestones, settings, onboarding, simulation, and payment history; full suite has 28 passing tests.
 
 ## Last Human Feedback Summary
 Human asked to follow the attached md prompt.
 
 ## Next Recommended Action
-Manager review P3-001 before creating ViewModels.
+Phase 4 design system and components can start next.
