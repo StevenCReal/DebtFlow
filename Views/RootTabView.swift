@@ -41,9 +41,7 @@ public struct RootTabView: View {
         TabView(selection: $selection) {
             ForEach(DebtFlowTab.allCases) { tab in
                 NavigationStack {
-                    PlaceholderTabView(tab: tab)
-                        .navigationTitle(tab.titleKey)
-                        .debtFlowNavigationTitleDisplayMode()
+                    tabContent(for: tab)
                 }
                 .tabItem {
                     Label(tab.titleKey, systemImage: tab.systemImage)
@@ -55,7 +53,21 @@ public struct RootTabView: View {
     }
 }
 
-private extension View {
+private extension RootTabView {
+    @ViewBuilder
+    func tabContent(for tab: DebtFlowTab) -> some View {
+        switch tab {
+        case .dashboard:
+            DashboardView()
+        case .plan, .milestones, .accounts, .profile:
+            PlaceholderTabView(tab: tab)
+                .navigationTitle(tab.titleKey)
+                .debtFlowNavigationTitleDisplayMode()
+        }
+    }
+}
+
+extension View {
     @ViewBuilder
     func debtFlowNavigationTitleDisplayMode() -> some View {
         #if os(iOS)

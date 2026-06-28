@@ -55,3 +55,11 @@ What changed: Added localized onboarding flow, `AppRootView`, onboarding state w
 Verification: `swift test` passed with 32 tests.  
 Decision: Phase 6 passes gate.  
 Next: Manager review P7-001 Dashboard.
+
+Date: 2026-06-28  
+Phase: Phase 7  
+Task: P7-001  
+What changed: Added localized Dashboard screen using `DashboardViewModel`, currency/percent formatters, design system cards, cash flow snapshot, motivation card, and recent activity.  
+Verification: `swift test` passed with 34 tests.  
+Decision: Phase 7 passes gate.  
+Next: Manager review P8-001 Accounts + Debt CRUD; permanent deletion requires explicit approval.

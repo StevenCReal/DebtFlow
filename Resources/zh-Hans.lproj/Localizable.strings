@@ -45,3 +45,26 @@
 "onboarding.next" = "继续";
 "onboarding.finish" = "开始规划";
 "onboarding.progress" = "引导进度";
+
+"dashboard.greeting" = "早上好";
+"dashboard.headline" = "你正在按计划前进";
+"dashboard.subtitle" = "你的还款计划正在发挥作用，继续保持。";
+"dashboard.notifications" = "通知";
+"dashboard.totalDebt" = "总债务";
+"dashboard.paidOffSummary" = "基于初始余额计算的已还进度";
+"dashboard.availablePayment" = "本月可用于还款金额";
+"dashboard.monthsRemaining" = "预计剩余月数";
+"dashboard.estimatedInterest" = "预计利息";
+"dashboard.progress" = "进度";
+"dashboard.motivation.title" = "你已经取得了实际进展";
+"dashboard.motivation.message" = "持续执行现在的计划，未来可能会拥有更多自由。生活变化时，也可以及时调整计划。";
+"dashboard.viewPlan" = "查看计划";
+"dashboard.cashFlow.title" = "现金流概览";
+"dashboard.cashFlow.subtitle" = "DebtFlow 会围绕你现实中能支付的金额来制定计划。";
+"dashboard.cashFlow.income" = "收入";
+"dashboard.cashFlow.expenses" = "支出";
+"dashboard.cashFlow.available" = "可用";
+"dashboard.activity.title" = "近期动态";
+"dashboard.activity.payment" = "已记录还款";
+"dashboard.activity.strategy" = "已更新策略";
+"dashboard.activity.milestone" = "已达成里程碑";

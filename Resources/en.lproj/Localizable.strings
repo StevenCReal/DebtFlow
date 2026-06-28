@@ -45,3 +45,26 @@
 "onboarding.next" = "Continue";
 "onboarding.finish" = "Start planning";
 "onboarding.progress" = "Onboarding progress";
+
+"dashboard.greeting" = "Good morning";
+"dashboard.headline" = "You’re on track";
+"dashboard.subtitle" = "Your plan is working. Keep going.";
+"dashboard.notifications" = "Notifications";
+"dashboard.totalDebt" = "Total Debt";
+"dashboard.paidOffSummary" = "Paid off based on your starting balances";
+"dashboard.availablePayment" = "This Month’s Available Payment";
+"dashboard.monthsRemaining" = "Projected Months Remaining";
+"dashboard.estimatedInterest" = "Estimated Interest";
+"dashboard.progress" = "Progress";
+"dashboard.motivation.title" = "You’ve made meaningful progress";
+"dashboard.motivation.message" = "Staying consistent now can create more freedom later. Review your plan and adjust when life changes.";
+"dashboard.viewPlan" = "View your plan";
+"dashboard.cashFlow.title" = "Cash Flow Snapshot";
+"dashboard.cashFlow.subtitle" = "DebtFlow builds your plan around what you can realistically pay.";
+"dashboard.cashFlow.income" = "Income";
+"dashboard.cashFlow.expenses" = "Expenses";
+"dashboard.cashFlow.available" = "Available";
+"dashboard.activity.title" = "Recent Activity";
+"dashboard.activity.payment" = "Payment recorded";
+"dashboard.activity.strategy" = "Strategy updated";
+"dashboard.activity.milestone" = "Milestone reached";

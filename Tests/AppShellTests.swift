@@ -21,6 +21,7 @@ struct AppShellTests {
         _ = AppRootView(showOnboarding: true)
         _ = AppRootView(showOnboarding: false)
         _ = OnboardingView {}
+        _ = DashboardView()
         _ = RootTabView()
         for tab in DebtFlowTab.allCases {
             _ = PlaceholderTabView(tab: tab)

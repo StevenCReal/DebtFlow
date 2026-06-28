@@ -9,5 +9,6 @@
 | P4-001 | Create design system and reusable components | UI Engineer Agent | Green | done | P3-001 | Components exist with reusable localized-string APIs and tests | `swift test` | 8000 | 10000 | no |
 | P5-001 | Create app shell and navigation placeholders | iOS Architect Agent | Yellow | done | P4-001 | App entry/root tab structure compiles; no full feature screens yet | `swift test` | 12000 | 18000 | Manager review completed |
 | P6-001 | Implement onboarding | Product Architect Agent / UI Engineer Agent | Yellow | done | P5-001 | Onboarding flow compiles with localized copy and tests | `swift test` | 14000 | 18000 | Manager review completed |
-| P7-001 | Implement Dashboard | UI Engineer Agent / Product Architect Agent | Yellow | todo | P6-001 | Dashboard uses real ViewModel data, localized copy, and design system | TBD | 16000 | 18000 | Manager review first |
+| P7-001 | Implement Dashboard | UI Engineer Agent / Product Architect Agent | Yellow | done | P6-001 | Dashboard uses real ViewModel data, localized copy, and design system | `swift test` | 16000 | 18000 | Manager review completed |
+| P8-001 | Implement Accounts + Debt CRUD | UI Engineer Agent / Persistence Agent / iOS Architect Agent | Yellow | todo | P7-001 | Accounts flow supports add/edit/archive/paid-off; permanent delete requires red approval | TBD | 18000 | 22000 | Manager review first; deletion approval required |
 | P18-001 | Final v1.0 release review | Release Agent | Red | todo | all phases | Final report complete; release readiness reviewed | TBD | TBD | TBD | yes |
