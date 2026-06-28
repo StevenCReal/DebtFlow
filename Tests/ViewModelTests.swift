@@ -26,6 +26,7 @@ struct ViewModelTests {
         #expect(avalancheFirst == "Chase Card")
         #expect(snowballFirst == "Chase Card")
         #expect(viewModel.selectedStrategy == .snowball)
+        #expect(viewModel.totalRecommendedPayment == viewModel.plan.recommendations.reduce(0) { $0 + $1.recommendedPayment })
     }
 
     @Test

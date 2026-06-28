@@ -1,0 +1,164 @@
+import SwiftUI
+
+public struct PlanView: View {
+    @State private var viewModel: PlanViewModel
+    private let currencyCode: String
+
+    public init(viewModel: PlanViewModel = PlanViewModel(), currencyCode: String = "USD") {
+        self._viewModel = State(initialValue: viewModel)
+        self.currencyCode = currencyCode
+    }
+
+    public var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DebtFlowSpacing.sectionSpacing) {
+                header
+                strategyPicker
+                underfundedNotice
+                recommendations
+                summary
+                actions
+            }
+            .padding(20)
+        }
+        .background(DebtFlowColors.appBackground.ignoresSafeArea())
+        .navigationTitle("tab.plan")
+        .debtFlowNavigationTitleDisplayMode()
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("plan.title")
+                .font(.system(.title, design: .rounded, weight: .bold))
+                .foregroundStyle(DebtFlowColors.deepNavy)
+
+            Text("plan.subtitle")
+                .font(.subheadline)
+                .foregroundStyle(DebtFlowColors.mutedText)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var strategyPicker: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionHeader("plan.strategy.title")
+            Picker("plan.strategy.title", selection: Binding(
+                get: { viewModel.selectedStrategy },
+                set: { viewModel.updateStrategy($0) }
+            )) {
+                ForEach(RepaymentStrategy.allCases, id: \.self) { strategy in
+                    Text(strategy.localizedKey).tag(strategy)
+                }
+            }
+            .pickerStyle(.segmented)
+        }
+        .padding(DebtFlowSpacing.cardPadding)
+        .background(DebtFlowColors.cardBackground)
+        .clipShape(RoundedRectangle(cornerRadius: DebtFlowSpacing.cardRadius, style: .continuous))
+    }
+
+    @ViewBuilder
+    private var underfundedNotice: some View {
+        if viewModel.plan.underfunded {
+            HStack(alignment: .top, spacing: 10) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(DebtFlowColors.coral)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("plan.underfunded.title")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(DebtFlowColors.deepNavy)
+                    Text("plan.underfunded.message")
+                        .font(.subheadline)
+                        .foregroundStyle(DebtFlowColors.mutedText)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(DebtFlowSpacing.cardPadding)
+            .background(DebtFlowColors.coral.opacity(0.12))
+            .clipShape(RoundedRectangle(cornerRadius: DebtFlowSpacing.cardRadius, style: .continuous))
+        }
+    }
+
+    private var recommendations: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader("plan.recommendations.title", subtitle: "plan.recommendations.subtitle")
+
+            if viewModel.plan.recommendations.isEmpty {
+                EmptyStateView(iconName: "checkmark.seal.fill", title: "plan.empty.title", message: "plan.empty.message")
+            } else {
+                ForEach(viewModel.plan.recommendations) { recommendation in
+                    RecommendationCard(
+                        title: LocalizedStringKey(recommendation.debtName),
+                        amount: currency(recommendation.recommendedPayment),
+                        detail: recommendationDetail(for: recommendation),
+                        iconName: recommendation.extraPayment > 0 ? "arrow.down.circle.fill" : "checkmark.circle.fill",
+                        tint: recommendation.extraPayment > 0 ? DebtFlowColors.coral : DebtFlowColors.mint
+                    )
+                }
+            }
+        }
+    }
+
+    private var summary: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            SectionHeader("plan.summary.title")
+            HStack(spacing: 12) {
+                FormRow(label: "plan.summary.minimum", value: currency(viewModel.plan.minimumDue))
+                FormRow(label: "plan.summary.extra", value: currency(viewModel.plan.extraToPay))
+                FormRow(label: "plan.summary.total", value: currency(viewModel.totalRecommendedPayment))
+            }
+        }
+        .padding(DebtFlowSpacing.cardPadding)
+        .background(DebtFlowColors.cardBackground)
+        .clipShape(RoundedRectangle(cornerRadius: DebtFlowSpacing.cardRadius, style: .continuous))
+    }
+
+    private var actions: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader("plan.actions.title")
+            HStack(spacing: 10) {
+                actionButton("plan.actions.simulate", iconName: "slider.horizontal.3")
+                actionButton("plan.actions.record", iconName: "plus.circle")
+            }
+        }
+    }
+
+    private func actionButton(_ title: LocalizedStringKey, iconName: String) -> some View {
+        Button {} label: {
+            HStack(spacing: 8) {
+                Image(systemName: iconName)
+                Text(title)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(DebtFlowColors.primaryPurple)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 12)
+            .background(DebtFlowColors.softPurple.opacity(0.18))
+            .clipShape(RoundedRectangle(cornerRadius: DebtFlowSpacing.cardRadius, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func recommendationDetail(for recommendation: PaymentRecommendation) -> LocalizedStringKey {
+        if recommendation.extraPayment > 0 {
+            return LocalizedStringKey("plan.recommendation.extra")
+        }
+        return LocalizedStringKey("plan.recommendation.minimum")
+    }
+
+    private func currency(_ amount: Double) -> String {
+        DebtFlowFormatters.currency(amount, currencyCode: currencyCode)
+    }
+}
+
+public extension RepaymentStrategy {
+    var localizedKey: LocalizedStringKey {
+        switch self {
+        case .avalanche: "strategy.avalanche"
+        case .snowball: "strategy.snowball"
+        case .customPriority: "strategy.customPriority"
+        }
+    }
+}

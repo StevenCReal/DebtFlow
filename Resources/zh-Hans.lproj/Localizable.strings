@@ -121,3 +121,25 @@
 "cashFlow.note" = "DebtFlow 会围绕你现实中能支付的金额来制定计划。这些结果仅用于规划估算，实际情况可能会变化。";
 "cashFlow.error.title" = "无法保存现金流";
 "cashFlow.error.dismiss" = "好的";
+
+"plan.title" = "你的计划";
+"plan.subtitle" = "基于当前债务和现金流输入生成的建议。";
+"plan.strategy.title" = "策略";
+"strategy.avalanche" = "雪崩法";
+"strategy.snowball" = "雪球法";
+"strategy.customPriority" = "自定义";
+"plan.underfunded.title" = "最低还款超过可用现金流";
+"plan.underfunded.message" = "根据你的输入，这个计划目前资金不足。可以考虑调整现金流或重新查看最低还款义务。";
+"plan.recommendations.title" = "本月建议操作";
+"plan.recommendations.subtitle" = "用于规划目的的估算还款金额。";
+"plan.empty.title" = "暂无活跃债务";
+"plan.empty.message" = "添加活跃债务账户后即可生成计划。";
+"plan.recommendation.extra" = "重点额外还款";
+"plan.recommendation.minimum" = "最低还款";
+"plan.summary.title" = "计划摘要";
+"plan.summary.minimum" = "最低应还";
+"plan.summary.extra" = "可额外还款";
+"plan.summary.total" = "建议合计";
+"plan.actions.title" = "计划操作";
+"plan.actions.simulate" = "模拟";
+"plan.actions.record" = "记录还款";

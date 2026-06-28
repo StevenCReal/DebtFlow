@@ -47,3 +47,9 @@ Follow-up: Replace remaining placeholders in their assigned phases.
 Context: Cash Flow is not one of the five root tabs, and the specification allows sheets for editing cash flow.  
 Decision: Add `CashFlowView` as a Dashboard-launched sheet while keeping calculation in `CashFlow`.  
 Follow-up: Revisit shared app state when an app container is introduced.
+
+2026-06-28: Route Plan tab to real Plan view without changing planner assumptions.
+
+Context: Phase 10 targeted Plan + Strategy UI.  
+Decision: Add `PlanView` that uses `PlanViewModel` and existing `RepaymentPlanner` outputs.  
+Follow-up: Wire simulation and payment recording actions in their assigned phases.

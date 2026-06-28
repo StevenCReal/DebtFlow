@@ -59,9 +59,11 @@ private extension RootTabView {
         switch tab {
         case .dashboard:
             DashboardView()
+        case .plan:
+            PlanView()
         case .accounts:
             AccountsView()
-        case .plan, .milestones, .profile:
+        case .milestones, .profile:
             PlaceholderTabView(tab: tab)
                 .navigationTitle(tab.titleKey)
                 .debtFlowNavigationTitleDisplayMode()

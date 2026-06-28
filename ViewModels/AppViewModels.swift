@@ -47,6 +47,7 @@ public final class DashboardViewModel {
     }
 }
 
+@Observable
 @MainActor
 public final class PlanViewModel {
     public private(set) var debts: [Debt]
@@ -63,6 +64,10 @@ public final class PlanViewModel {
         self.cashFlow = cashFlow
         self.selectedStrategy = selectedStrategy
         self.plan = RepaymentPlanner.createPlan(debts: debts, cashFlow: cashFlow, strategy: selectedStrategy)
+    }
+
+    public var totalRecommendedPayment: Double {
+        plan.recommendations.reduce(0) { $0 + $1.recommendedPayment }
     }
 
     public func updateStrategy(_ strategy: RepaymentStrategy) {
