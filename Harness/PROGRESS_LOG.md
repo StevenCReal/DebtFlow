@@ -103,3 +103,11 @@ What changed: Added localized Payment Entry sheet from Plan, `PaymentRecordingVi
 Verification: `swift test` passed with 38 tests.  
 Decision: Phase 12 passes gate; payment tracking uses local-only stores and keeps balance updates in ViewModels.  
 Next: P13-001 Milestones under today's yellow auto-continue approval.
+
+Date: 2026-06-28  
+Phase: Phase 13  
+Task: P13-001  
+What changed: Added localized Milestones screen, progress summary, current focus card, completed/locked metrics, timeline routing, and ViewModel progress helpers.  
+Verification: `swift test` passed with 38 tests.  
+Decision: Phase 13 passes gate; milestones remain progress-focused and avoid guaranteed outcome copy.  
+Next: P14-001 Profile + Settings under today's yellow auto-continue approval.

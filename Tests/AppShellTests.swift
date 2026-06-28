@@ -25,6 +25,7 @@ struct AppShellTests {
         _ = PlanView()
         _ = SimulationView()
         _ = PaymentEntryView()
+        _ = MilestonesView()
         _ = CashFlowView()
         _ = AccountsView()
         _ = DebtFormView(state: .add) { _ in }

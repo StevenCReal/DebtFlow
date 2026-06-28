@@ -183,3 +183,14 @@
 "payment.unknownDebt" = "未知债务";
 "payment.error.title" = "无法保存还款";
 "payment.error.dismiss" = "好的";
+
+"milestones.title" = "里程碑";
+"milestones.subtitle" = "跟踪有意义的进展，但不把估算当成承诺。";
+"milestones.summary.title" = "进度里程碑";
+"milestones.summary.subtitle" = "基于当前里程碑路径的完成情况";
+"milestones.completed" = "已完成";
+"milestones.locked" = "未解锁";
+"milestones.current.title" = "当前重点";
+"milestones.current.subtitle" = "DebtFlow 正在关注的下一个里程碑。";
+"milestones.timeline.title" = "时间线";
+"milestones.timeline.subtitle" = "已完成、当前和未解锁的里程碑。";

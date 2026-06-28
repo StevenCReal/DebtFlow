@@ -218,8 +218,25 @@ public final class MilestonesViewModel {
         milestones.filter { $0.status == .completed }.count
     }
 
+    public var totalCount: Int {
+        milestones.count
+    }
+
+    public var lockedCount: Int {
+        milestones.filter { $0.status == .locked }.count
+    }
+
+    public var completionProgress: Double {
+        guard totalCount > 0 else { return 0 }
+        return Double(completedCount) / Double(totalCount)
+    }
+
     public var currentMilestone: Milestone? {
         milestones.first { $0.status == .current }
+    }
+
+    public var nextLockedMilestone: Milestone? {
+        milestones.first { $0.status == .locked }
     }
 }
 

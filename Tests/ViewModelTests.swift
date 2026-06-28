@@ -195,7 +195,11 @@ struct ViewModelTests {
         let viewModel = MilestonesViewModel()
 
         #expect(viewModel.completedCount == 2)
+        #expect(viewModel.totalCount == 5)
+        #expect(viewModel.lockedCount == 2)
+        #expect(viewModel.completionProgress == 0.4)
         #expect(viewModel.currentMilestone?.title == "Halfway There! 🎉")
+        #expect(viewModel.nextLockedMilestone?.title == "75% Paid Off")
     }
 }
 

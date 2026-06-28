@@ -183,3 +183,14 @@
 "payment.unknownDebt" = "Unknown debt";
 "payment.error.title" = "Could not save payment";
 "payment.error.dismiss" = "OK";
+
+"milestones.title" = "Milestones";
+"milestones.subtitle" = "Track meaningful progress without turning estimates into promises.";
+"milestones.summary.title" = "Progress Milestones";
+"milestones.summary.subtitle" = "Completed from your current milestone path";
+"milestones.completed" = "Completed";
+"milestones.locked" = "Locked";
+"milestones.current.title" = "Current Focus";
+"milestones.current.subtitle" = "The next milestone DebtFlow is watching.";
+"milestones.timeline.title" = "Timeline";
+"milestones.timeline.subtitle" = "Completed, current, and locked milestones.";

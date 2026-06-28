@@ -65,3 +65,9 @@ Follow-up: Payment recording remains assigned to the Payment Tracking phase.
 Context: Phase 12 needed payment tracking without a shared app container or backend.  
 Decision: Add `PaymentEntryView` and `PaymentRecordingViewModel` to save payments through `PaymentStoring`, update matching debt balances through `DebtStoring`, and mark debts inactive when fully paid.  
 Follow-up: Reconcile this local sheet state with a shared app-wide container when the installable app target is introduced.
+
+2026-06-28: Route Milestones tab to a progress-focused SwiftUI screen.
+
+Context: Phase 13 needed to replace the placeholder while dynamic milestone generation is not yet specified.  
+Decision: Add `MilestonesView` using `MilestonesViewModel` and existing milestone timeline data, with localized progress and current-focus framing.  
+Follow-up: Derive milestone state from real payment history when app-wide state is introduced.
