@@ -1,0 +1,25 @@
+# Progress Log
+
+Date: 2026-06-28  
+Phase: Phase 0  
+Task: P0-001  
+What changed: Created the DebtFlow engineering harness, policies, agent role files, RAG/memory layer, LLMOps files, work board, status files, reports, and templates.  
+Verification: File presence check. No build/test command applicable yet.  
+Decision: Phase 0 passes gate with documented limitation that no app target exists yet.  
+Next: Manager review P1-001.
+
+Date: 2026-06-28  
+Phase: Phase 1  
+Task: P1-001  
+What changed: Added `Package.swift`, core models, centralized sample data, `RepaymentPlanner`, and 14 repayment planner tests.  
+Verification: `swift test` passed with 14 tests.  
+Decision: Phase 1 passes gate.  
+Next: Manager review P2-001 persistence.
+
+Date: 2026-06-28  
+Phase: Phase 2  
+Task: P2-001  
+What changed: Added local Codable JSON stores for debts, cash flow, payments, and user preferences with injectable directories and tests.  
+Verification: `swift test` passed with 19 tests.  
+Decision: Phase 2 passes gate.  
+Next: Manager review P3-001 ViewModels.

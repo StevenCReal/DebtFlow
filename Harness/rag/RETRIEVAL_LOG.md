@@ -1,0 +1,31 @@
+# Retrieval Log
+
+Date: 2026-06-28  
+Task ID: P0-001  
+Agent: Manager Agent  
+Retrieved files: Attached engineering specification, repository file listing, `AGENTS.md` as created, harness policies as created.  
+Reason for retrieval: Start Phase 0 per prompt and create required harness files.  
+Key context extracted: Phase 0 is green and must not implement app UI or business logic.  
+Missing context: Existing app project was not present.  
+Confidence: high  
+Next action: Gate Phase 0 and review P1-001.
+
+Date: 2026-06-28  
+Task ID: P1-001  
+Agent: Domain Logic Agent  
+Retrieved files: `AGENTS.md`, `Harness/WORK_BOARD.md`, `Harness/agents/subagents/DOMAIN_LOGIC_AGENT.md`, `Harness/memory/semantic/DOMAIN_LOGIC_FACTS.md`, `Harness/decisions/architecture_decisions.md`.  
+Reason for retrieval: Implement Phase 1 models, sample data, repayment planner, and tests.  
+Key context extracted: Repayment logic belongs in `Services`; all non-trivial calculations need tests; simulation terminates by 600 months; no UI/persistence in Phase 1.  
+Missing context: Xcode app target remains pending.  
+Confidence: high  
+Next action: Gate Phase 1 and review P2-001.
+
+Date: 2026-06-28  
+Task ID: P2-001  
+Agent: Persistence Agent  
+Retrieved files: `AGENTS.md`, `Harness/WORK_BOARD.md`, `Harness/agents/subagents/PERSISTENCE_AGENT.md`, `Harness/memory/semantic/ARCHITECTURE_FACTS.md`, `Models/DebtFlowModels.swift`, Phase 1 service/test files.  
+Reason for retrieval: Implement local persistence stores and tests.  
+Key context extracted: Persistence must be local-only; no destructive data behavior; use Codable fallback before app target exists.  
+Missing context: SwiftData app container remains pending.  
+Confidence: high  
+Next action: Gate Phase 2 and review P3-001.

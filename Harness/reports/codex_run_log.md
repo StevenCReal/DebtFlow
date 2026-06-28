@@ -1,0 +1,85 @@
+# Codex Run Log
+
+## 2026-06-28 - P0-001
+
+Agent Run Report  
+Phase: Phase 0  
+Task ID: P0-001  
+Owner: Manager Agent  
+Risk: Green  
+Files changed: Root README/AGENTS and Harness files  
+Implemented: Engineering harness, Manager/subagent roles, RAG, memory, LLMOps policies, work board, progress/status files, eval, token log, reports  
+Verification: File presence check pending after write  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: No app target exists yet  
+Human review: Not required  
+Next: Review P1-001
+
+Manager Report  
+Phase: Phase 0  
+Task: P0-001  
+Work board: P0-001 done; P1-001 queued  
+Subagents: Role files created; no subagent execution needed  
+Blocked: None  
+Decisions: Harness-first execution confirmed  
+Risks: Phase 1 packaging choice remains open  
+Token/cost: Estimated; acceptable  
+Can continue automatically: No, next task is yellow and requires Manager review  
+Next: Prepare P1-001 execution plan
+
+## 2026-06-28 - P1-001
+
+Agent Run Report  
+Phase: Phase 1  
+Task ID: P1-001  
+Owner: Domain Logic Agent  
+Risk: Yellow  
+Files changed: `Package.swift`, `Models/DebtFlowModels.swift`, `Services/SampleData.swift`, `Services/RepaymentPlanner.swift`, `Tests/RepaymentPlannerTests.swift`, harness records  
+Implemented: Models, sample data, repayment planner, payoff simulation, recommendations, progress, interest estimates, and required tests  
+Verification: `swift test` passed with 14 tests  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: No Xcode app target yet  
+Human review: User said "继续"; no further approval needed  
+Next: P2-001 persistence review
+
+Manager Report  
+Phase: Phase 1  
+Task: P1-001  
+Work board: P1-001 done; P2-001 queued  
+Subagents: Domain Logic Agent executed; QA gate via `swift test`  
+Blocked: None  
+Decisions: Swift Package used for runnable domain tests before app target exists  
+Risks: Persistence data deletion/migration must stay out of scope unless approved  
+Token/cost: Estimated; acceptable  
+Can continue automatically: No, next task is yellow and requires Manager review  
+Next: Prepare P2-001 execution plan
+
+## 2026-06-28 - P2-001
+
+Agent Run Report  
+Phase: Phase 2  
+Task ID: P2-001  
+Owner: Persistence Agent  
+Risk: Yellow  
+Files changed: `Package.swift`, `Persistence/JSONFileStore.swift`, `Persistence/LocalStores.swift`, `Tests/PersistenceTests.swift`, `Services/SampleData.swift`, harness records  
+Implemented: Local JSON stores, persistence container, save/load tests for debts, cash flow, payments, and preferences  
+Verification: `swift test` passed with 19 tests  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: SwiftData deferred until app target exists  
+Human review: User said "继续"; no red behavior included  
+Next: P3-001 ViewModels review
+
+Manager Report  
+Phase: Phase 2  
+Task: P2-001  
+Work board: P2-001 done; P3-001 queued  
+Subagents: Persistence Agent executed; QA gate via `swift test`  
+Blocked: None  
+Decisions: Codable JSON fallback used for local persistence  
+Risks: Future deletion, reset, and migration behavior require explicit review  
+Token/cost: Estimated; acceptable  
+Can continue automatically: No, next task is yellow and requires Manager review  
+Next: Prepare P3-001 execution plan

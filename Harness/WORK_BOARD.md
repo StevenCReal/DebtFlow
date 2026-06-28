@@ -1,0 +1,10 @@
+# Work Board
+
+| Task ID | Title | Owner agent | Risk | Status | Dependencies | Acceptance criteria | Verification command | Expected tokens | Max tokens | Human approval |
+|---|---|---|---|---|---|---|---|---:|---:|---|
+| P0-001 | Create harness, Manager, RAG, memory, LLMOps, policies, and progress files | Manager Agent | Green | done | none | Required Phase 0 files exist; no app UI/business logic added | `find Harness -type f | sort` | 4000 | 8000 | no |
+| P1-001 | Create models, sample data, repayment planner, and planner tests | Domain Logic Agent | Yellow | done | P0-001 | Models and planner compile; required tests added | `swift test` | 12000 | 18000 | Manager review completed |
+| P2-001 | Create local persistence layer and tests | Persistence Agent | Yellow | done | P1-001 | Local stores persist required entities; tests cover save/load | `swift test` | 16000 | 20000 | Manager review completed |
+| P3-001 | Create ViewModels | iOS Architect Agent | Yellow | todo | P1-001,P2-001 | ViewModels coordinate app state without view business logic | TBD | 12000 | 18000 | Manager review first |
+| P4-001 | Create design system and reusable components | UI Engineer Agent | Green | todo | P3-001 | Components exist with previews and localized strings | TBD | 8000 | 10000 | no |
+| P18-001 | Final v1.0 release review | Release Agent | Red | todo | all phases | Final report complete; release readiness reviewed | TBD | TBD | TBD | yes |

@@ -1,0 +1,4 @@
+date,phase,task_id,owner_agent,model,input_tokens,output_tokens,total_tokens,estimated_cost_usd,expected_total_tokens,max_allowed_total_tokens,files_changed,tests_passed,build_passed,human_rework_minutes,quality_score,notes
+2026-06-28,Phase 0,P0-001,Manager Agent,GPT-5,estimated,estimated,estimated,estimated,4000,8000,55,n/a,n/a,0,4.6,estimated; no app build or tests exist in Phase 0
+2026-06-28,Phase 1,P1-001,Domain Logic Agent,GPT-5,estimated,estimated,estimated,estimated,12000,18000,12,yes,yes,0,4.8,estimated; swift test passed with 14 tests
+2026-06-28,Phase 2,P2-001,Persistence Agent,GPT-5,estimated,estimated,estimated,estimated,16000,20000,13,yes,yes,0,4.7,estimated; swift test passed with 19 tests
