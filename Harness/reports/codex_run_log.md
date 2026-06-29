@@ -923,3 +923,31 @@ Risks: Backup files can expose financial data if shared carelessly
 Token/cost: Estimated; acceptable  
 Can continue automatically: Yes for proposal work; destructive restore implementation remains separately gated  
 Next: V1.1-014
+
+## 2026-06-29 - V1.1-014
+
+Agent Run Report  
+Phase: Phase 24 proposal  
+Task ID: V1.1-014  
+Owner: Persistence Agent  
+Risk: Red  
+Files changed: JSON restore proposal, context pack, Manager review, eval, status, next actions, progress, retrieval, run log, and token records  
+Implemented: Proposal only; no app restore code  
+Verification: Documentation review completed  
+Gate: Pass as proposal-only  
+Tokens: Estimated, within max  
+Issues: Restore implementation remains blocked  
+Human review: User approved red tasks today; this task still stayed proposal-only  
+Next: V1.1-015 localization terminology memory
+
+Manager Report  
+Phase: Phase 24 proposal  
+Task: V1.1-014  
+Work board: V1.1-014 complete; restore implementation remains blocked  
+Subagents: Persistence responsibility applied  
+Blocked: Destructive restore implementation needs a separate red implementation gate  
+Decisions: Preview, validation, pre-restore backup, and explicit overwrite confirmation are mandatory before any implementation  
+Risks: Sequential JSON stores are not transactional  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes for non-destructive localization tasks  
+Next: V1.1-015

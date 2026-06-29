@@ -255,3 +255,11 @@ What changed: Added local JSON backup model/exporter/file writer, Profile backup
 Verification: `swift test` passed with 68 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
 Decision: V1.1-013 passes Manager gate; restore/overwrite remains unimplemented.  
 Next: V1.1-014 JSON Restore Proposal only.
+
+Date: 2026-06-29  
+Phase: Phase 24 proposal  
+Task: V1.1-014  
+What changed: Created JSON Restore proposal with preview flow, validation rules, destructive overwrite confirmation copy, store write strategy, and required implementation tests.  
+Verification: Documentation review completed; no restore implementation added.  
+Decision: V1.1-014 passes as proposal-only red task.  
+Next: V1.1-015 localization terminology memory.

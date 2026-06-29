@@ -339,3 +339,13 @@ Key context extracted: Existing Profile export uses local ShareLink files; JSON 
 Missing context: Restore behavior intentionally deferred to proposal-only V1.1-014.  
 Confidence: high  
 Next action: Create restore proposal only.
+
+Date: 2026-06-29  
+Task ID: V1.1-014  
+Agent: Persistence Agent  
+Retrieved files: V1.1-013 backup export, harness work board, project status, and data safety rules.  
+Reason for retrieval: Create restore proposal without implementing destructive overwrite behavior.  
+Key context extracted: Backup schema exists; restore must preview, validate, confirm, pre-backup current data, and avoid partial/silent overwrite.  
+Missing context: None for proposal-only work.  
+Confidence: high  
+Next action: Create localization terminology memory.
