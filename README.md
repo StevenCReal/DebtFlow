@@ -2,7 +2,7 @@
 
 DebtFlow is a local-first native iOS debt repayment planner. It helps users plan realistic monthly debt payments, choose a repayment strategy, track progress, and understand projected payoff timing.
 
-Current phase: Phase 17 complete, with an installable Xcode app target now available for local simulator builds.
+Current phase: Phase 18 complete. The v1.0 harness implementation is ready for local Xcode simulator review; external distribution is a separate release track.
 
 ## Open The App
 

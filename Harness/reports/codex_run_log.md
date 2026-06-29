@@ -531,3 +531,31 @@ Risks: Regenerate project with XcodeGen after future target changes
 Token/cost: Estimated; acceptable  
 Can continue automatically: No, next formal task is P18 red  
 Next: Wait for explicit approval for P18-001 final release review or run visual verification on request
+
+## 2026-06-29 - P18-001
+
+Agent Run Report  
+Phase: Phase 18  
+Task ID: P18-001  
+Owner: Release Agent  
+Risk: Red  
+Files changed: `project.yml`, generated Xcode project, final report, release eval, manager review, context pack, harness status records  
+Implemented: Final v1.0 release readiness review and localization resource packaging fix  
+Verification: `swift test` passed with 44 tests; generic iOS Simulator clean `xcodebuild` passed; app bundle contains `en.lproj/Localizable.strings` and `zh-Hans.lproj/Localizable.strings`  
+Gate: Pass for local development readiness after fix  
+Tokens: Estimated, within max  
+Issues: Concrete simulator visual verification should be repeated; App Store signing/packaging and SwiftData migration remain outside this closure  
+Human review: User approved P18 execution on 2026-06-29 with "继续"; user then reported incorrect simulator text, which was addressed  
+Next: User reruns the app in Xcode simulator to visually confirm localized text
+
+Manager Report  
+Phase: Phase 18  
+Task: P18-001  
+Work board: P18-001 done  
+Subagents: Release Agent and QA Eval responsibilities applied; QA gate via `swift test`, Xcode build, and bundle resource check  
+Blocked: None for release readiness review  
+Decisions: v1.0 harness is complete for local development readiness; external distribution is a separate decision  
+Risks: Visual/device QA must be repeated after localization fix; persistence remains JSON-backed rather than SwiftData  
+Token/cost: Estimated; acceptable  
+Can continue automatically: No formal v1.0 harness tasks remain  
+Next: Optional post-v1 backlog planning or simulator visual QA

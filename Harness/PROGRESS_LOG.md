@@ -151,3 +151,11 @@ What changed: Added an XcodeGen `project.yml`, generated `DebtFlow.xcodeproj`, a
 Verification: `swift test` passed with 44 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
 Decision: App target setup passes gate; keep existing package tests and local-only architecture intact.  
 Next: Run the app visually in Xcode on a local simulator; P18 remains red and requires explicit approval.
+
+Date: 2026-06-29  
+Phase: Phase 18  
+Task: P18-001  
+What changed: Completed final v1.0 release readiness review, final report, release eval, and harness closure records.  
+Verification: `swift test` passed with 44 tests; generic iOS Simulator `xcodebuild` passed.  
+Decision: Phase 18 passes review gate for local development readiness; external distribution remains a separate decision.  
+Next: Review final report and run visual/device verification from Xcode on a healthy simulator.

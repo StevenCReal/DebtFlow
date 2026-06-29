@@ -101,3 +101,9 @@ Follow-up: Include these surfaces in final release audit and future device visua
 Context: The user wanted to open and run the app, but the repository only had Swift Package sources and no installable Xcode project.  
 Decision: Add `project.yml`, generate `DebtFlow.xcodeproj`, and add a thin iOS `@main` entry point in `AppTarget` that launches the existing `AppRootView`.  
 Follow-up: Run visual simulator verification from Xcode and keep `project.yml` as the source of truth for regenerating the project.
+
+2026-06-29: Close v1.0 harness as local-development ready, not externally distributed.
+
+Context: Phase 18 reviewed completed implementation, SwiftPM tests, and generic iOS Simulator Xcode build.  
+Decision: Mark v1.0 harness implementation complete with residual risks documented around visual simulator verification, SwiftData evaluation, and external distribution/signing.  
+Follow-up: Treat TestFlight/App Store release, concrete simulator walkthrough, and persistence migration as separate post-v1 decisions.
