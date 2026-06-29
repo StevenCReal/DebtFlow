@@ -70,4 +70,13 @@ struct NotificationSchedulerTests {
         #expect(requests[0].day == 1)
         #expect(requests[0].id == "due-date-\(activeDebt.id.uuidString)")
     }
+
+    @Test
+    func debtFlowNotificationIdentifierMatcherIncludesDynamicAndLegacyIDs() {
+        #expect(LocalNotificationIdentifier.isDebtFlowIdentifier("due-date-00000000-0000-0000-0000-000000000001"))
+        #expect(LocalNotificationIdentifier.isDebtFlowIdentifier("payment-monthly"))
+        #expect(LocalNotificationIdentifier.isDebtFlowIdentifier("monthly-review"))
+        #expect(LocalNotificationIdentifier.isDebtFlowIdentifier(LocalNotificationKind.paymentReminder.rawValue))
+        #expect(!LocalNotificationIdentifier.isDebtFlowIdentifier("other-app-reminder"))
+    }
 }

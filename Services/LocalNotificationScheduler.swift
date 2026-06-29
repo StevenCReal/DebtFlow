@@ -37,6 +37,19 @@ public struct LocalNotificationRequest: Identifiable, Equatable, Sendable {
     }
 }
 
+public enum LocalNotificationIdentifier {
+    public static let dueDatePrefix = "due-date-"
+    public static let paymentMonthly = "payment-monthly"
+    public static let monthlyReview = "monthly-review"
+
+    public static func isDebtFlowIdentifier(_ identifier: String) -> Bool {
+        identifier.hasPrefix(dueDatePrefix)
+            || identifier == paymentMonthly
+            || identifier == monthlyReview
+            || LocalNotificationKind.allCases.map(\.rawValue).contains(identifier)
+    }
+}
+
 public protocol LocalNotificationPlanning {
     func makeRequests(preferences: UserPreferences, debts: [Debt]) -> [LocalNotificationRequest]
 }
@@ -100,14 +113,14 @@ public struct LocalNotificationPlanner: LocalNotificationPlanning {
     }
 }
 
-public protocol LocalNotificationScheduling {
+public protocol LocalNotificationScheduling: Sendable {
     func replaceScheduledNotifications(with requests: [LocalNotificationRequest]) async throws
 }
 
 #if canImport(UserNotifications)
 import UserNotifications
 
-public struct UserNotificationsLocalScheduler: LocalNotificationScheduling {
+public struct UserNotificationsLocalScheduler: LocalNotificationScheduling, @unchecked Sendable {
     private let center: UNUserNotificationCenter
 
     public init(center: UNUserNotificationCenter = .current()) {
@@ -115,8 +128,16 @@ public struct UserNotificationsLocalScheduler: LocalNotificationScheduling {
     }
 
     public func replaceScheduledNotifications(with requests: [LocalNotificationRequest]) async throws {
-        center.removePendingNotificationRequests(withIdentifiers: LocalNotificationKind.allCases.map(\.rawValue))
-        center.removePendingNotificationRequests(withIdentifiers: requests.map(\.id))
+        let pendingRequests = await center.pendingNotificationRequests()
+        let existingDebtFlowIdentifiers = pendingRequests
+            .map(\.identifier)
+            .filter(LocalNotificationIdentifier.isDebtFlowIdentifier)
+        center.removePendingNotificationRequests(withIdentifiers: existingDebtFlowIdentifiers)
+
+        guard !requests.isEmpty else { return }
+
+        let granted = try await center.requestAuthorization(options: [.alert, .sound, .badge])
+        guard granted else { return }
 
         for request in requests {
             let content = UNMutableNotificationContent()

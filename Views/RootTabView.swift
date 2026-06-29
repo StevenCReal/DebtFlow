@@ -103,8 +103,15 @@ private extension RootTabView {
         case .milestones:
             MilestonesView()
         case .profile:
+            #if canImport(UserNotifications)
+            let notificationScheduler: LocalNotificationScheduling? = UserNotificationsLocalScheduler()
+            #else
+            let notificationScheduler: LocalNotificationScheduling? = nil
+            #endif
             ProfileView(
-                viewModel: SettingsViewModel(preferences: appState.preferences)
+                viewModel: SettingsViewModel(preferences: appState.preferences),
+                debts: appState.debts,
+                notificationScheduler: notificationScheduler
             ) { preferences in
                 appState.savePreferences(preferences)
             }

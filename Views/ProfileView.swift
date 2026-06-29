@@ -6,13 +6,22 @@ public struct ProfileView: View {
     @State private var infoSheet: ProfileInfoSheet?
 
     private let currencyCodes = ["USD", "HKD", "CNY", "EUR", "GBP"]
+    private let debts: [Debt]
+    private let notificationPlanner: LocalNotificationPlanning
+    private let notificationScheduler: LocalNotificationScheduling?
     private let onPreferencesChanged: (UserPreferences) -> Void
 
     public init(
         viewModel: SettingsViewModel = SettingsViewModel(),
+        debts: [Debt] = SampleData.debts,
+        notificationPlanner: LocalNotificationPlanning = LocalNotificationPlanner(),
+        notificationScheduler: LocalNotificationScheduling? = nil,
         onPreferencesChanged: @escaping (UserPreferences) -> Void = { _ in }
     ) {
         self._viewModel = State(initialValue: viewModel)
+        self.debts = debts
+        self.notificationPlanner = notificationPlanner
+        self.notificationScheduler = notificationScheduler
         self.onPreferencesChanged = onPreferencesChanged
     }
 
@@ -174,9 +183,26 @@ public struct ProfileView: View {
     private func update(_ action: () throws -> Void) {
         do {
             try action()
-            onPreferencesChanged(viewModel.preferences)
+            let preferences = viewModel.preferences
+            onPreferencesChanged(preferences)
+            scheduleNotifications(for: preferences)
         } catch {
             errorMessage = error.localizedDescription
+        }
+    }
+
+    private func scheduleNotifications(for preferences: UserPreferences) {
+        guard let notificationScheduler else { return }
+
+        let requests = notificationPlanner.makeRequests(preferences: preferences, debts: debts)
+        Task {
+            do {
+                try await notificationScheduler.replaceScheduledNotifications(with: requests)
+            } catch {
+                await MainActor.run {
+                    errorMessage = error.localizedDescription
+                }
+            }
         }
     }
 
