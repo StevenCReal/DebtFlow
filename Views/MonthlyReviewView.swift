@@ -26,12 +26,19 @@ public struct MonthlyReviewView: View {
                     header
                     stepIndicator
                     content
-                    navigationControls
                 }
                 .padding(20)
+                .padding(.bottom, 96)
             }
             .background(DebtFlowColors.appBackground.ignoresSafeArea())
             .navigationTitle("monthlyReview.title")
+            .safeAreaInset(edge: .bottom) {
+                navigationControls
+                    .padding(.horizontal, 20)
+                    .padding(.top, 12)
+                    .padding(.bottom, 12)
+                    .background(DebtFlowColors.appBackground)
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("monthlyReview.close") {

@@ -419,3 +419,13 @@ Key context extracted: User requested a complete usage tutorial with images and 
 Missing context: Real-device screenshots.  
 Confidence: high  
 Next action: Localization and Dynamic Type visual audit.
+
+Date: 2026-06-29  
+Task ID: P19-004  
+Agent: UI Engineer Agent / QA Eval Agent  
+Retrieved files: Dashboard, Plan, Monthly Review, design system, UI screenshot tests, localization strings, work board, project status, and next actions.  
+Reason for retrieval: Audit English and zh-Hans visual behavior under large and accessibility-large Dynamic Type on standard and compact simulators.  
+Key context extracted: Monthly Review navigation controls needed a fixed bottom safe-area placement; Dashboard `Start review` is a compact-layout risk on iPhone SE English accessibility-large; Plan Review remains a reliable entry for the repeatable screenshot path.  
+Missing context: Real-device Dynamic Type screenshots.  
+Confidence: high  
+Next action: Notification delivery verification.

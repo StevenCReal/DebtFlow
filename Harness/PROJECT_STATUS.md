@@ -1,7 +1,7 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: P19-003 complete  
+Current task: P19-004 complete  
 Work board status: v1.1 local development milestone complete; external release not approved  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 68 tests passing  
@@ -36,7 +36,6 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Phase 26 v1.1 Regression and Release Review
 
 ## Pending Post-v1.1 Tasks
-- Localization and Dynamic Type visual audit
 - Notification delivery verification
 - Persistence strategy evaluation
 - Internal beta release checklist
@@ -72,6 +71,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 | Release review | done |
 | User guide | initial v1.0 guide created |
 | v1.1 illustrated user guide | done |
+| v1.1 localization and Dynamic Type audit | done |
 | v1.1 planning | done |
 | v1.1 risk register | done |
 | Monthly Review | done |
@@ -105,6 +105,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Concrete simulator build/install/launch verified on iOS 26.5 iPhone 17.
 - P19-002 UI screenshot harness passed on iPhone 17 iOS 26.5 and generated 16 screenshots under `/tmp/debtflow-screenshots/v1_1_ui_tests`.
 - P19-003 v1.1 illustrated user guide created with persistent screenshots under `Harness/assets/v1_1_screenshots`.
+- P19-004 localization and Dynamic Type audit completed; iPhone SE English accessibility-large UI screenshot walkthrough passed and generated 16 persistent screenshots under `Harness/assets/v1_1_dynamic_type_audit/se_en_accessibility_large`.
 - Screenshots captured:
   - `/tmp/debtflow-screenshots/debtflow-launch-app.png`
   - `/tmp/debtflow-screenshots/debtflow-dashboard-padding-wait.png`
@@ -115,6 +116,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - SwiftData integration remains unevaluated; current persistence uses local Codable JSON stores.
 - App Store/TestFlight packaging, signing, provisioning, and store metadata are out of scope until a separate red approval.
 - Notification delivery needs deeper real-device verification.
+- Dashboard `Start review` can sit close to the floating tab bar on iPhone SE with English accessibility-large text; Plan tab Review remains usable, and Dashboard compact-layout polish is recommended before external beta.
 - `Harness/reports/final_v1_report.md` reflects the P18 release-review moment; P19 documents capture post-P18 polish.
 
 ## Blocked Tasks
@@ -123,10 +125,10 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-P19-003 illustrated user guide completed. The guide covers v1.1 workflows with persistent screenshots and operation hints.
+P19-004 localization and Dynamic Type audit completed. Monthly Review navigation is now fixed at the bottom, the screenshot harness supports language/config variants, and the hardest iPhone SE English accessibility-large screenshot flow passes.
 
 ## Last Human Feedback Summary
 Human approved continuing yellow and red tasks today. V1.1-018 proceeded as a red report task; no external release was performed.
 
 ## Next Recommended Action
-Next recommended action is P19-004 localization and Dynamic Type visual audit.
+Next recommended action is P19-030 notification delivery verification, followed by P19-020 persistence strategy evaluation.

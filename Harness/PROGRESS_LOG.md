@@ -319,3 +319,11 @@ What changed: Created `Harness/reports/v1_1_user_guide.md` and copied 16 persist
 Verification: Documentation review completed; screenshot paths exist.  
 Decision: P19-003 passes and is complete.  
 Next: P19-004 localization and Dynamic Type visual audit.
+
+Date: 2026-06-29  
+Phase: Post-v1.1 QA  
+Task: P19-004  
+What changed: Completed localization and Dynamic Type audit, added configurable English/zh-Hans UI screenshot harness behavior, fixed Monthly Review bottom navigation accessibility, and saved iPhone SE English accessibility-large audit screenshots.  
+Verification: `swift test` passed with 68 tests; iPhone SE English accessibility-large UI screenshot walkthrough passed with 16 screenshots.  
+Decision: P19-004 passes with a tracked Dashboard compact-layout follow-up for `Start review`.  
+Next: P19-030 notification delivery verification.
