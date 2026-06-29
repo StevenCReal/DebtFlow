@@ -309,3 +309,13 @@ Key context extracted: Existing `RepaymentPlan` already exposes required assumpt
 Missing context: None for display-only implementation.  
 Confidence: high  
 Next action: Start Scenario Comparison service.
+
+Date: 2026-06-29  
+Task ID: V1.1-011  
+Agent: Domain Logic Agent  
+Retrieved files: Complete v1.1 brief Scenario Comparison section, `Services/RepaymentPlanner.swift`, `Models/DebtFlowModels.swift`, simulation tests, and Plan Assumptions status.  
+Reason for retrieval: Add tested scenario comparison without creating a separate payoff engine.  
+Key context extracted: `RepaymentPlanner.createPlan` already supports strategy, reserve, and extra payment adjustments; comparison service should compose it.  
+Missing context: UI presentation is deferred to V1.1-012.  
+Confidence: high  
+Next action: Start Scenario Comparison UI.

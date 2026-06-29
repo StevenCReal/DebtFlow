@@ -1,10 +1,10 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: V1.1-010 complete  
-Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review complete; Quick Payment Recording complete; Plan Assumptions complete; Scenario Comparison queued  
+Current task: V1.1-011 complete  
+Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review complete; Quick Payment Recording complete; Plan Assumptions complete; Scenario Comparison service complete; Scenario Comparison UI queued  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
-Test status: 62 tests passing  
+Test status: 66 tests passing  
 Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.1 UX polish complete; Monthly Review implemented; Quick Payment Recording implemented
 
 ## Completed Phases
@@ -72,7 +72,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 | Monthly Review | done |
 | Quick Payment Recording | done |
 | Plan Assumptions | done |
-| Scenario Comparison | queued |
+| Scenario Comparison | service done; UI queued |
 | Backup / Restore / Import | queued |
 | v1.1 localization polish | queued |
 | Dashboard/Plan clarity polish | done |
@@ -93,7 +93,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 - Main tab scroll views include bottom padding for iOS floating tab bar.
 
 ## Verification
-- `swift test`: 62 tests in 10 suites passing.
+- `swift test`: 66 tests in 11 suites passing.
 - `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet`: passing.
 - Concrete simulator build/install/launch verified on iOS 26.5 iPhone 17.
 - Screenshots captured:
@@ -114,10 +114,10 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-V1.1-010 added display-only Plan Assumptions with localized estimate/safety copy and no algorithm changes.
+V1.1-011 added Scenario Comparison domain service and tests for current, conservative, aggressive, and custom scenarios.
 
 ## Last Human Feedback Summary
-Human approved continuing yellow and red tasks today. V1.1-010 proceeded as a green display-only implementation task and passed tests/build.
+Human approved continuing yellow and red tasks today. V1.1-011 proceeded as a yellow domain logic task and passed tests/build.
 
 ## Next Recommended Action
-Next recommended action is V1.1-011 Scenario Comparison service.
+Next recommended action is V1.1-012 Scenario Comparison UI.

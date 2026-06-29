@@ -231,3 +231,11 @@ What changed: Added display-only Plan Assumptions card with available payment, m
 Verification: `swift test` passed with 62 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
 Decision: V1.1-010 passes gate; no planner algorithm changes.  
 Next: V1.1-011 Scenario Comparison service.
+
+Date: 2026-06-29  
+Phase: Phase 23 implementation  
+Task: V1.1-011  
+What changed: Added Scenario Comparison result model and service for current, conservative, aggressive, and custom scenarios, plus domain tests.  
+Verification: `swift test` passed with 66 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
+Decision: V1.1-011 passes Manager gate.  
+Next: V1.1-012 Scenario Comparison UI.
