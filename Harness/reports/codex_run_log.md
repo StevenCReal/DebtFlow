@@ -755,3 +755,31 @@ Risks: UI must not bypass service-layer duplicate checks
 Token/cost: Estimated; acceptable  
 Can continue automatically: Yes under today's approval, subject to per-task gates  
 Next: V1.1-008
+
+## 2026-06-29 - V1.1-008
+
+Agent Run Report  
+Phase: Phase 20 implementation  
+Task ID: V1.1-008  
+Owner: UI Engineer Agent  
+Risk: Yellow  
+Files changed: MonthlyReviewView, Dashboard, Plan, RootTabView, DashboardViewModel, localizations, app-shell test, Xcode project, and harness records  
+Implemented: Monthly Review sheet flow, Dashboard/Plan entry points, completion routing, and Dashboard recent review activity  
+Verification: `swift test` passed with 59 tests; generic iOS Simulator Xcode build passed  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Manual simulator walkthrough and screenshots remain pending  
+Human review: User approved continuing yellow/red tasks today  
+Next: V1.1-009 Quick Payment Recording
+
+Manager Report  
+Phase: Phase 20 implementation  
+Task: V1.1-008  
+Work board: V1.1-008 complete; V1.1-009 queued  
+Subagents: UI Engineer responsibility applied  
+Blocked: None for V1.1-009; visual QA remains recommended  
+Decisions: Monthly Review is an episodic sheet opened from Dashboard/Plan, not a sixth tab  
+Risks: UI should be manually reviewed on phone-sized simulator for spacing and button density  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes under today's approval, subject to per-task gates  
+Next: V1.1-009

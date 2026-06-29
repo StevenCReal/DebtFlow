@@ -33,6 +33,7 @@ public enum DebtFlowTab: String, CaseIterable, Identifiable {
 public struct RootTabView: View {
     @State private var selection: DebtFlowTab
     @State private var appState: AppStateViewModel
+    @State private var isShowingMonthlyReview = false
 
     public init(selection: DebtFlowTab = .dashboard, appState: AppStateViewModel = AppStateViewModel()) {
         self.selection = selection
@@ -55,6 +56,19 @@ public struct RootTabView: View {
         .task {
             appState.load()
         }
+        .sheet(isPresented: $isShowingMonthlyReview) {
+            MonthlyReviewView(
+                viewModel: MonthlyReviewViewModel(
+                    debts: appState.debts,
+                    cashFlow: appState.cashFlow,
+                    payments: appState.payments,
+                    selectedStrategy: appState.preferences.selectedStrategy
+                ),
+                currencyCode: appState.preferences.currencyCode
+            ) { result in
+                appState.completeMonthlyReview(result)
+            }
+        }
     }
 }
 
@@ -68,6 +82,7 @@ private extension RootTabView {
                     debts: appState.debts,
                     cashFlow: appState.cashFlow,
                     payments: appState.payments,
+                    monthlyReviews: appState.monthlyReviews,
                     selectedStrategy: appState.preferences.selectedStrategy
                 ),
                 currencyCode: appState.preferences.currencyCode
@@ -75,6 +90,8 @@ private extension RootTabView {
                 appState.saveCashFlow(cashFlow)
             } onViewPlan: {
                 selection = .plan
+            } onMonthlyReview: {
+                isShowingMonthlyReview = true
             }
             .id(appState.revision)
         case .plan:
@@ -95,6 +112,9 @@ private extension RootTabView {
                 },
                 onSimulationScenarioChanged: { scenario in
                     appState.updateLastSimulationScenario(scenario)
+                },
+                onMonthlyReview: {
+                    isShowingMonthlyReview = true
                 }
             )
             .id(appState.revision)

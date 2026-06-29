@@ -149,6 +149,7 @@ public final class DashboardViewModel {
     public private(set) var debts: [Debt]
     public private(set) var cashFlow: CashFlow
     public private(set) var payments: [Payment]
+    public private(set) var monthlyReviews: [MonthlyReview]
     public private(set) var selectedStrategy: RepaymentStrategy
     public private(set) var plan: RepaymentPlan
 
@@ -172,19 +173,22 @@ public final class DashboardViewModel {
         debts: [Debt] = SampleData.debts,
         cashFlow: CashFlow = SampleData.cashFlow,
         payments: [Payment] = [],
+        monthlyReviews: [MonthlyReview] = [],
         selectedStrategy: RepaymentStrategy = .avalanche
     ) {
         self.debts = debts
         self.cashFlow = cashFlow
         self.payments = payments
+        self.monthlyReviews = monthlyReviews.sorted { $0.completedAt > $1.completedAt }
         self.selectedStrategy = selectedStrategy
         self.plan = RepaymentPlanner.createPlan(debts: debts, cashFlow: cashFlow, strategy: selectedStrategy)
     }
 
-    public func refresh(debts: [Debt], cashFlow: CashFlow, payments: [Payment], selectedStrategy: RepaymentStrategy) {
+    public func refresh(debts: [Debt], cashFlow: CashFlow, payments: [Payment], monthlyReviews: [MonthlyReview], selectedStrategy: RepaymentStrategy) {
         self.debts = debts
         self.cashFlow = cashFlow
         self.payments = payments
+        self.monthlyReviews = monthlyReviews.sorted { $0.completedAt > $1.completedAt }
         self.selectedStrategy = selectedStrategy
         self.plan = RepaymentPlanner.createPlan(debts: debts, cashFlow: cashFlow, strategy: selectedStrategy)
     }

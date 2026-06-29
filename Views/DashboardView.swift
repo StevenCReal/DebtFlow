@@ -6,17 +6,20 @@ public struct DashboardView: View {
     private let currencyCode: String
     private let onCashFlowSaved: (CashFlow) -> Void
     private let onViewPlan: () -> Void
+    private let onMonthlyReview: () -> Void
 
     public init(
         viewModel: DashboardViewModel = DashboardViewModel(),
         currencyCode: String = "USD",
         onCashFlowSaved: @escaping (CashFlow) -> Void = { _ in },
-        onViewPlan: @escaping () -> Void = {}
+        onViewPlan: @escaping () -> Void = {},
+        onMonthlyReview: @escaping () -> Void = {}
     ) {
         self.viewModel = viewModel
         self.currencyCode = currencyCode
         self.onCashFlowSaved = onCashFlowSaved
         self.onViewPlan = onViewPlan
+        self.onMonthlyReview = onMonthlyReview
     }
 
     public var body: some View {
@@ -26,6 +29,7 @@ public struct DashboardView: View {
                 summaryCard
                 metricsGrid
                 motivationCard
+                monthlyReviewCard
                 cashFlowSnapshot
                 recentActivity
             }
@@ -151,11 +155,28 @@ public struct DashboardView: View {
         .clipShape(RoundedRectangle(cornerRadius: DebtFlowSpacing.cardRadius, style: .continuous))
     }
 
+    private var monthlyReviewCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader("monthlyReview.dashboard.title", subtitle: "monthlyReview.dashboard.subtitle")
+            PrimaryButton("monthlyReview.dashboard.start", iconName: "arrow.triangle.2.circlepath") {
+                onMonthlyReview()
+            }
+        }
+        .padding(DebtFlowSpacing.cardPadding)
+        .background(DebtFlowColors.cardBackground)
+        .clipShape(RoundedRectangle(cornerRadius: DebtFlowSpacing.cardRadius, style: .continuous))
+    }
+
     private var recentActivity: some View {
         VStack(alignment: .leading, spacing: 14) {
             SectionHeader("dashboard.activity.title")
 
-            if viewModel.payments.isEmpty {
+            if let latestReview = viewModel.monthlyReviews.first {
+                reviewActivityRow(latestReview)
+                ForEach(viewModel.payments.sorted { $0.date > $1.date }.prefix(2)) { payment in
+                    paymentActivityRow(payment)
+                }
+            } else if viewModel.payments.isEmpty {
                 activityRow(iconName: "checkmark.circle.fill", title: "dashboard.activity.empty", tint: DebtFlowColors.mint)
                 activityRow(iconName: "arrow.triangle.2.circlepath", title: "dashboard.activity.strategy", tint: DebtFlowColors.primaryPurple)
                 activityRow(iconName: "trophy.fill", title: "dashboard.activity.milestone", tint: DebtFlowColors.coral)
@@ -194,6 +215,27 @@ public struct DashboardView: View {
                 Text(currency(payment.amount))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(DebtFlowColors.mutedText)
+            }
+            Spacer()
+        }
+    }
+
+    private func reviewActivityRow(_ review: MonthlyReview) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: "arrow.triangle.2.circlepath.circle.fill")
+                .foregroundStyle(DebtFlowColors.primaryPurple)
+                .frame(width: 24, height: 24)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("monthlyReview.activity.completed")
+                    .font(.subheadline)
+                    .foregroundStyle(DebtFlowColors.deepNavy)
+                Text(String.localizedStringWithFormat(
+                    String(localized: "monthlyReview.activity.detail"),
+                    review.summary.paymentsRecordedCount,
+                    review.summary.debtsUpdatedCount
+                ))
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(DebtFlowColors.mutedText)
             }
             Spacer()
         }

@@ -1,11 +1,11 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: V1.1-007 complete  
-Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review logic implemented; Monthly Review UI still queued  
+Current task: V1.1-008 complete  
+Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review flow, logic, and UI complete; Quick Payment Recording queued  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 59 tests passing  
-Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.1 UX polish complete; Monthly Review logic implemented; Monthly Review UI not started
+Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.1 UX polish complete; Monthly Review implemented; Quick Payment Recording not started
 
 ## Completed Phases
 - Phase 0 harness setup
@@ -69,7 +69,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 | User guide | initial v1.0 guide created |
 | v1.1 planning | done |
 | v1.1 risk register | done |
-| Monthly Review | logic done; UI queued |
+| Monthly Review | done |
 | Quick Payment Recording | queued |
 | Plan Assumptions | queued |
 | Scenario Comparison | queued |
@@ -80,6 +80,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 | Monthly Review user flow | done, proposal only |
 | Monthly Review architecture | done, proposal only |
 | Monthly Review models/viewmodels/services | done |
+| Monthly Review UI | done |
 
 ## Post-P18 Local Polish Completed
 - Shared local app state wired through Dashboard, Plan, Accounts, Milestones, and Profile.
@@ -112,10 +113,10 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-V1.1-007 implemented Monthly Review models, local JSON store, service logic, ViewModel draft state, AppState integration, and non-UI tests. UI remains queued for V1.1-008.
+V1.1-008 implemented Monthly Review UI, Dashboard/Plan entry points, localized copy, and Dashboard recent activity integration.
 
 ## Last Human Feedback Summary
-Human approved continuing yellow and red tasks today. V1.1-007 proceeded as a yellow implementation task and passed tests/build.
+Human approved continuing yellow and red tasks today. V1.1-008 proceeded as a yellow UI implementation task and passed tests/build.
 
 ## Next Recommended Action
-Next recommended action is V1.1-008 Monthly Review UI implementation and localization.
+Next recommended action is V1.1-009 Quick Payment Recording.

@@ -25,6 +25,12 @@ struct AppShellTests {
         _ = PlanView()
         _ = SimulationView()
         _ = PaymentEntryView()
+        _ = MonthlyReviewView(viewModel: MonthlyReviewViewModel(
+            debts: SampleData.debts,
+            cashFlow: SampleData.cashFlow,
+            payments: [],
+            selectedStrategy: .avalanche
+        ))
         _ = MilestonesView()
         _ = ProfileView()
         _ = ProfileInfoDetailView(sheet: .privacy)

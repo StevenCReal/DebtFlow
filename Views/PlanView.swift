@@ -10,6 +10,7 @@ public struct PlanView: View {
     private let onStrategyChanged: (RepaymentStrategy) -> Void
     private let onPaymentRecorded: ([Debt], [Payment]) -> Void
     private let onSimulationScenarioChanged: (SimulationScenario) -> Void
+    private let onMonthlyReview: () -> Void
 
     public init(
         viewModel: PlanViewModel = PlanViewModel(),
@@ -18,7 +19,8 @@ public struct PlanView: View {
         simulationScenario: SimulationScenario? = nil,
         onStrategyChanged: @escaping (RepaymentStrategy) -> Void = { _ in },
         onPaymentRecorded: @escaping ([Debt], [Payment]) -> Void = { _, _ in },
-        onSimulationScenarioChanged: @escaping (SimulationScenario) -> Void = { _ in }
+        onSimulationScenarioChanged: @escaping (SimulationScenario) -> Void = { _ in },
+        onMonthlyReview: @escaping () -> Void = {}
     ) {
         self._viewModel = State(initialValue: viewModel)
         self.currencyCode = currencyCode
@@ -27,6 +29,7 @@ public struct PlanView: View {
         self.onStrategyChanged = onStrategyChanged
         self.onPaymentRecorded = onPaymentRecorded
         self.onSimulationScenarioChanged = onSimulationScenarioChanged
+        self.onMonthlyReview = onMonthlyReview
     }
 
     public var body: some View {
@@ -203,6 +206,9 @@ public struct PlanView: View {
                 }
                 actionButton("plan.actions.record", iconName: "plus.circle") {
                     isRecordingPayment = true
+                }
+                actionButton("monthlyReview.plan.action", iconName: "arrow.triangle.2.circlepath") {
+                    onMonthlyReview()
                 }
             }
         }

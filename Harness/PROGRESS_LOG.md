@@ -207,3 +207,11 @@ What changed: Added Monthly Review models, local JSON store, service, ViewModel,
 Verification: `swift test` passed with 59 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
 Decision: V1.1-007 passes Manager gate.  
 Next: V1.1-008 Monthly Review UI implementation and localization.
+
+Date: 2026-06-29  
+Phase: Phase 20 implementation  
+Task: V1.1-008  
+What changed: Added Monthly Review SwiftUI sheet, Dashboard/Plan entry points, localized English and Simplified Chinese copy, Dashboard recent review activity, and shell instantiation coverage.  
+Verification: `swift test` passed with 59 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
+Decision: V1.1-008 passes Manager gate.  
+Next: V1.1-009 Quick Payment Recording.
