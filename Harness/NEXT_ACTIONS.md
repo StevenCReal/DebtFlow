@@ -1,7 +1,10 @@
 # Next Actions
 
-1. Review `Harness/reports/final_v1_report.md`.
-2. Open `DebtFlow.xcodeproj`, run the `DebtFlow` scheme on a local iPhone simulator, and capture visual/device verification.
-3. If simulator devices do not appear, update macOS/Xcode components to resolve the CoreSimulator mismatch previously reported by `xcodebuild`.
-4. Decide whether to create a separate TestFlight/App Store packaging track.
-5. If continuing product work, open a post-v1 backlog for SwiftData migration, shared app state, and share-sheet export.
+1. Finish P19-001 planning gate and commit Phase 19 documentation.
+2. Review `Harness/reports/v1_0_user_guide.md`.
+3. Start P19-002 manual simulator walkthrough and screenshot pack.
+4. Capture missing screenshots for Accounts, Plan, Simulation, Payment Entry, Milestones, Profile export, privacy, and disclaimer.
+5. Update the user guide with the new screenshots.
+6. Decide whether v1.1 should start with QA hardening only or include distribution readiness planning.
+7. Keep TestFlight/App Store work blocked until explicit red-task approval.
+8. Keep SwiftData migration or destructive data reset/import features blocked until a migration/data safety plan is approved.

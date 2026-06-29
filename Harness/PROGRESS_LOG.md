@@ -159,3 +159,11 @@ What changed: Completed final v1.0 release readiness review, final report, relea
 Verification: `swift test` passed with 44 tests; generic iOS Simulator `xcodebuild` passed.  
 Decision: Phase 18 passes review gate for local development readiness; external distribution remains a separate decision.  
 Next: Review final report and run visual/device verification from Xcode on a healthy simulator.
+
+Date: 2026-06-29  
+Phase: Phase 19  
+Task: P19-001  
+What changed: Created v1.0 user guide, v1.0 postmortem, v1.1 scope proposal, v1.1 context pack, and Phase 19 work-board/roadmap/status updates.  
+Verification: Planning quality gate documented; no app feature implementation performed; `swift test` passed with 50 tests; generic iOS Simulator Xcode build passed.  
+Decision: Phase 19 planning passes gate; v1.1 implementation remains queued and gated.  
+Next: Start P19-002 manual simulator walkthrough and screenshot pack only after Phase 19 closure.

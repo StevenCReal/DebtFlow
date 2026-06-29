@@ -15,3 +15,11 @@ Options considered: Archive-only; archive plus explicit permanent delete.
 Final decision: Implement permanent delete with an explicit confirmation affordance and keep archive as the safer non-destructive alternative.  
 Human approval status: Approved by user on 2026-06-28.  
 Follow-up tasks: Implement and test delete in P8; keep migrations/reset behavior out of scope.
+
+Date: 2026-06-29  
+Decision: Start Phase 19 as planning-only after v1.0 completion.  
+Context: User explicitly instructed "Start Phase 19 only: v1.0 Postmortem and v1.1 Planning" and said not to implement new app features yet.  
+Options considered: Begin v1.1 implementation immediately; complete planning and documentation first.  
+Final decision: Complete Phase 19 documentation, user guide, postmortem, scope proposal, and harness updates before any v1.1 implementation.  
+Human approval status: Approved by user on 2026-06-29.  
+Follow-up tasks: Start P19-002 manual simulator walkthrough and screenshot pack after Phase 19 closure.

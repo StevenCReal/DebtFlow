@@ -1,11 +1,11 @@
 # Project Status
 
-Current phase: Phase 18 - Final v1.0 Release Review  
-Current task: P18-001 complete  
-Work board status: Phase 0 through Phase 18 done  
-Build status: Swift Package builds with `swift test`; Xcode app target builds for generic iOS Simulator  
-Test status: 44 tests passing  
-Completeness: 100% implementation complete; release readiness reviewed
+Current phase: Phase 19 - v1.0 Postmortem and v1.1 Planning  
+Current task: P19-001 complete  
+Work board status: Phase 0 through Phase 19 done; v1.1 tasks queued but not started  
+Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
+Test status: 50 tests passing  
+Completeness: v1.0 implementation complete; v1.0 postmortem and v1.1 planning complete
 
 ## Completed Phases
 - Phase 0 harness setup
@@ -29,7 +29,7 @@ Completeness: 100% implementation complete; release readiness reviewed
 - Phase 18 Final v1.0 Release Review
 
 ## Pending Phases
-- None in the current v1.0 harness
+- v1.1 implementation phases are proposed but not started.
 
 ## Feature Completion
 | Feature | Status |
@@ -41,38 +41,62 @@ Completeness: 100% implementation complete; release readiness reviewed
 | Planner logic | done |
 | UI | done |
 | Persistence | done |
+| Shared app state | done |
 | ViewModels | done |
 | Design system/components | done |
 | App shell/navigation | done |
-| Onboarding | done |
+| Onboarding | done, completion persisted |
 | Dashboard | done |
 | Accounts + debt CRUD | done |
 | Cash Flow | done |
 | Plan + Strategy | done |
-| Simulation | done |
+| Simulation | done, last scenario remembered |
 | Payment Tracking | done |
-| Milestones | done |
+| Milestones | done, local-progress derived |
 | Profile + Settings | done |
-| Local Notifications | done |
-| CSV Export | done |
+| Local Notifications | done, Profile-triggered local scheduling wired |
+| CSV Export | done, local ShareLink exports wired |
 | Privacy / Disclaimer | done |
 | Localization | done for implemented surfaces |
 | Xcode app target | done |
 | Release review | done |
+| User guide | initial v1.0 guide created |
+| v1.1 planning | done |
+
+## Post-P18 Local Polish Completed
+- Shared local app state wired through Dashboard, Plan, Accounts, Milestones, and Profile.
+- Onboarding completion saved in local preferences.
+- Local reminder scheduling connected to Profile notification settings.
+- Last simulation scenario persisted in preferences.
+- Milestones now derive from local debt/payment progress.
+- Profile exposes local CSV share exports for debts and payments.
+- Main tab scroll views include bottom padding for iOS floating tab bar.
+
+## Verification
+- `swift test`: 50 tests in 8 suites passing.
+- `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet`: passing.
+- Concrete simulator build/install/launch verified on iOS 26.5 iPhone 17.
+- Screenshots captured:
+  - `/tmp/debtflow-screenshots/debtflow-launch-app.png`
+  - `/tmp/debtflow-screenshots/debtflow-dashboard-padding-wait.png`
 
 ## Known Issues
-- Visual/device verification still needs to be run from Xcode on a healthy local simulator.
+- Full manual walkthrough screenshots are not complete for every screen.
 - SwiftData integration remains unevaluated; current persistence uses local Codable JSON stores.
-- App Store/TestFlight packaging, signing, provisioning, and store metadata are out of scope for this harness.
+- App Store/TestFlight packaging, signing, provisioning, and store metadata are out of scope until a separate red approval.
+- Notification delivery needs deeper real-device verification.
+- `Harness/reports/final_v1_report.md` reflects the P18 release-review moment; P19 documents capture post-P18 polish.
 
 ## Blocked Tasks
-- None.
+- No active implementation tasks are blocked.
+- External distribution remains blocked pending explicit human approval.
+- Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-Phase 18 completed final v1.0 release readiness review; `swift test` and generic iOS Simulator Xcode build pass.
+Phase 19 completed v1.0 postmortem, v1.0 user guide, v1.1 scope proposal, roadmap/work-board updates, and planning gate. No app features were implemented in Phase 19.
 
 ## Last Human Feedback Summary
-Human asked to follow the attached md prompt and approved automatic continuation for today's yellow tasks.
+Human requested a complete usage tutorial with image/operation guidance, approved updating harness status documents, and instructed Phase 19 only: v1.0 Postmortem and v1.1 Planning with no new app features.
 
 ## Next Recommended Action
-Review `Harness/reports/final_v1_report.md` before any external distribution decision.
+Start P19-002 manual simulator walkthrough and screenshot pack before any v1.1 implementation.
