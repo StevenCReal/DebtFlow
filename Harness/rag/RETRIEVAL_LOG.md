@@ -179,3 +179,23 @@ Key context extracted: Profile already contains local-first summary; P17 needs e
 Missing context: Device visual verification remains pending until installable app target.  
 Confidence: high  
 Next action: Stop before P18-001 until explicit human approval because P18 is red.
+
+Date: 2026-06-29  
+Task ID: ADHOC-OPEN-APP  
+Agent: Codex  
+Retrieved files: `Package.swift`, root file listing, `Harness/rag/RETRIEVAL_LOG.md`, harness reports mentioning app target status.  
+Reason for retrieval: Answer how to open or run the app locally.  
+Key context extracted: The repository is currently a Swift Package with SwiftUI app-shell sources and tests; no installable Xcode app project or target exists yet.  
+Missing context: Xcode project/app target creation remains pending.  
+Confidence: high  
+Next action: Tell the user to open the Swift Package in Xcode for browsing/tests, or create an Xcode app target before simulator/device running.
+
+Date: 2026-06-29  
+Task ID: ADHOC-XCODE-APP-TARGET  
+Agent: Codex / iOS Architect Agent / QA Eval Agent  
+Retrieved files: `Package.swift`, `App/DebtFlowApp.swift`, `App/AppRootView.swift`, `Views/RootTabView.swift`, app-target status records, tests, README, harness status files.  
+Reason for retrieval: Create an installable local Xcode iOS app target for DebtFlow.  
+Key context extracted: Existing SwiftUI app/root views already compile through Swift Package; app target should reuse local sources, resources, and tests without adding backend/auth/bank sync.  
+Missing context: Full visual device verification requires a simulator runtime that loads successfully in the user's Xcode environment.  
+Confidence: high  
+Next action: Open `DebtFlow.xcodeproj` in Xcode and run the `DebtFlow` scheme on an iPhone simulator.

@@ -18,7 +18,10 @@ let package = Package(
             exclude: [
                 "AGENTS.md",
                 "README.md",
+                "AppTarget",
+                "DebtFlow.xcodeproj",
                 "Harness",
+                "project.yml",
                 "Resources",
                 "Tests",
             ],

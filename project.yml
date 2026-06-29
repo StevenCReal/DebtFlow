@@ -1,0 +1,67 @@
+name: DebtFlow
+options:
+  minimumXcodeGenVersion: 2.43.0
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+targets:
+  DebtFlow:
+    type: application
+    platform: iOS
+    sources:
+      - path: AppTarget
+      - path: App
+      - path: Models
+      - path: Services
+      - path: Persistence
+      - path: ViewModels
+      - path: Views
+    resources:
+      - path: Resources
+    info:
+      path: AppTarget/Info.plist
+      properties:
+        CFBundleDisplayName: DebtFlow
+        CFBundleDevelopmentRegion: en
+        UILaunchScreen:
+          UIColorName: ""
+          UIImageName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.DebtFlow
+        PRODUCT_NAME: DebtFlow
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        CODE_SIGN_STYLE: Automatic
+  DebtFlowTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: DebtFlow
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.DebtFlowTests
+schemes:
+  DebtFlow:
+    build:
+      targets:
+        DebtFlow: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - DebtFlowTests

@@ -143,3 +143,11 @@ What changed: Added explicit Profile links and detail sheets for privacy details
 Verification: `swift test` passed with 44 tests.  
 Decision: Phase 17 passes gate; privacy/disclaimer copy is explicit and local-first.  
 Next: P18-001 final v1.0 release review requires explicit human approval because it is red.
+
+Date: 2026-06-29  
+Phase: Ad hoc app-target setup  
+Task: ADHOC-XCODE-APP-TARGET  
+What changed: Added an XcodeGen `project.yml`, generated `DebtFlow.xcodeproj`, added the iOS `@main` app target entry point, and documented how to open/run the app.  
+Verification: `swift test` passed with 44 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
+Decision: App target setup passes gate; keep existing package tests and local-only architecture intact.  
+Next: Run the app visually in Xcode on a local simulator; P18 remains red and requires explicit approval.

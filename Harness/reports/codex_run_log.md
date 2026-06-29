@@ -503,3 +503,31 @@ Risks: Final release audit must document lack of installable app target/device v
 Token/cost: Estimated; acceptable  
 Can continue automatically: No, next task is red  
 Next: Wait for explicit approval for P18-001 final release review
+
+## 2026-06-29 - ADHOC-XCODE-APP-TARGET
+
+Agent Run Report  
+Phase: Ad hoc app-target setup  
+Task ID: ADHOC-XCODE-APP-TARGET  
+Owner: Codex / iOS Architect Agent / QA Eval Agent  
+Risk: Yellow  
+Files changed: `project.yml`, `DebtFlow.xcodeproj`, `AppTarget/`, `Package.swift`, `README.md`, harness records  
+Implemented: XcodeGen-managed iOS app target and thin `@main` entry point that launches existing `AppRootView`  
+Verification: `swift test` passed with 44 tests; generic iOS Simulator `xcodebuild` passed  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Local CoreSimulator version mismatch may prevent selecting/running concrete simulator devices until system/Xcode components are updated  
+Human review: User requested creation after learning no installable app target existed  
+Next: Open `DebtFlow.xcodeproj` and run `DebtFlow` scheme for visual verification; P18 remains red approval required
+
+Manager Report  
+Phase: Ad hoc app-target setup  
+Task: ADHOC-XCODE-APP-TARGET  
+Work board: Phase 0-17 remain done; P18 remains queued as red  
+Subagents: iOS Architect and QA Eval responsibilities applied; QA gate via `swift test` and Xcode build  
+Blocked: None for project creation; visual simulator run depends on local CoreSimulator health  
+Decisions: `project.yml` is source of truth for generated Xcode project  
+Risks: Regenerate project with XcodeGen after future target changes  
+Token/cost: Estimated; acceptable  
+Can continue automatically: No, next formal task is P18 red  
+Next: Wait for explicit approval for P18-001 final release review or run visual verification on request

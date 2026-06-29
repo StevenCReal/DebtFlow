@@ -3,7 +3,7 @@
 Current phase: Phase 17 - Privacy, Disclaimer, and Polish  
 Current task: P17-001 complete  
 Work board status: Phase 0 through Phase 17 done; Phase 18 red release review pending  
-Build status: Swift Package builds with `swift test`  
+Build status: Swift Package builds with `swift test`; Xcode app target builds for generic iOS Simulator  
 Test status: 44 tests passing  
 Completeness: 98%
 
@@ -38,7 +38,7 @@ Completeness: 98%
 | LLMOps policy | done |
 | App models | done |
 | Planner logic | done |
-| UI | pending |
+| UI | done |
 | Persistence | done |
 | ViewModels | done |
 | Design system/components | done |
@@ -56,16 +56,17 @@ Completeness: 98%
 | CSV Export | done |
 | Privacy / Disclaimer | done |
 | Localization | partial |
+| Xcode app target | done |
 
 ## Known Issues
-- No Xcode app target has been created yet.
-- SwiftData integration has not been evaluated because no app target exists yet.
+- Visual/device verification still needs to be run from Xcode on a healthy local simulator.
+- SwiftData integration remains unevaluated; current persistence uses local Codable JSON stores.
 
 ## Blocked Tasks
 - None.
 
 ## Last Manager Report
-Phase 17 added explicit privacy and planning disclaimer surfaces in Profile; full suite has 44 passing tests.
+Ad hoc app-target setup created `DebtFlow.xcodeproj`; `swift test` and generic iOS Simulator app build pass.
 
 ## Last Human Feedback Summary
 Human asked to follow the attached md prompt and approved automatic continuation for today's yellow tasks.
