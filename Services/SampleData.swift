@@ -60,10 +60,10 @@ public enum SampleData {
     ]
 
     public static let milestones: [Milestone] = [
-        Milestone(title: "First Payment Made", subtitle: "Completed", dateText: "Jan 15, 2024", status: .completed),
-        Milestone(title: "Paid Off 25%", subtitle: "Completed", dateText: "Apr 10, 2024", status: .completed),
-        Milestone(title: "Halfway There! 🎉", subtitle: "50% of debt paid off", dateText: "Est. Aug 2024", status: .current),
-        Milestone(title: "75% Paid Off", subtitle: "", dateText: "Est. Dec 2024", status: .locked),
-        Milestone(title: "Debt Free! 🎊", subtitle: "", dateText: "Est. Feb 2026", status: .locked)
+        Milestone(title: "milestones.firstPayment.title", subtitle: "milestones.firstPayment.subtitle", dateText: "milestones.status.completed", status: .completed),
+        Milestone(title: "milestones.paid25.title", subtitle: "milestones.paid25.subtitle", dateText: "milestones.status.completed", status: .completed),
+        Milestone(title: "milestones.paid50.title", subtitle: "milestones.paid50.subtitle", dateText: "milestones.status.current", status: .current),
+        Milestone(title: "milestones.paid75.title", subtitle: "milestones.paid75.subtitle", dateText: "milestones.status.locked", status: .locked),
+        Milestone(title: "milestones.debtFree.title", subtitle: "milestones.debtFree.subtitle", dateText: "milestones.status.locked", status: .locked)
     ]
 }

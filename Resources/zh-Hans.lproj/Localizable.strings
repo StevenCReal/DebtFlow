@@ -194,6 +194,19 @@
 "milestones.current.subtitle" = "DebtFlow 正在关注的下一个里程碑。";
 "milestones.timeline.title" = "时间线";
 "milestones.timeline.subtitle" = "已完成、当前和未解锁的里程碑。";
+"milestones.firstPayment.title" = "已记录首笔还款";
+"milestones.firstPayment.subtitle" = "记录一笔还款后，进度历史就会开始。";
+"milestones.paid25.title" = "已还清 25%";
+"milestones.paid25.subtitle" = "原始余额的四分之一已经还清。";
+"milestones.paid50.title" = "已还清 50%";
+"milestones.paid50.subtitle" = "原始余额的一半已经还清。";
+"milestones.paid75.title" = "已还清 75%";
+"milestones.paid75.subtitle" = "原始余额的四分之三已经还清。";
+"milestones.debtFree.title" = "债务清零";
+"milestones.debtFree.subtitle" = "所有已跟踪余额都已还清。";
+"milestones.status.completed" = "已完成";
+"milestones.status.current" = "当前";
+"milestones.status.locked" = "未解锁";
 
 "profile.title" = "我的";
 "profile.subtitle" = "DebtFlow 用于规划和提醒的本地设置。";

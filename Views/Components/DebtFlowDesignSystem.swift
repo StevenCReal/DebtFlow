@@ -172,15 +172,15 @@ public struct MilestoneTimelineView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(milestone.title)
+                        Text(LocalizedStringKey(milestone.title))
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(DebtFlowColors.deepNavy)
                         if !milestone.subtitle.isEmpty {
-                            Text(milestone.subtitle)
+                            Text(LocalizedStringKey(milestone.subtitle))
                                 .font(.caption)
                                 .foregroundStyle(DebtFlowColors.mutedText)
                         }
-                        Text(milestone.dateText)
+                        Text(LocalizedStringKey(milestone.dateText))
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(DebtFlowColors.mutedText)
                     }

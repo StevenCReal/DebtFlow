@@ -194,6 +194,19 @@
 "milestones.current.subtitle" = "The next milestone DebtFlow is watching.";
 "milestones.timeline.title" = "Timeline";
 "milestones.timeline.subtitle" = "Completed, current, and locked milestones.";
+"milestones.firstPayment.title" = "First payment made";
+"milestones.firstPayment.subtitle" = "A recorded payment starts your progress history.";
+"milestones.paid25.title" = "25% paid off";
+"milestones.paid25.subtitle" = "A quarter of the original balance is behind you.";
+"milestones.paid50.title" = "50% paid off";
+"milestones.paid50.subtitle" = "Half of the original balance is paid down.";
+"milestones.paid75.title" = "75% paid off";
+"milestones.paid75.subtitle" = "Three quarters of the original balance is paid down.";
+"milestones.debtFree.title" = "Debt-free";
+"milestones.debtFree.subtitle" = "All tracked balances are paid off.";
+"milestones.status.completed" = "Completed";
+"milestones.status.current" = "Current";
+"milestones.status.locked" = "Locked";
 
 "profile.title" = "Profile";
 "profile.subtitle" = "Local settings for how DebtFlow plans and reminds you.";

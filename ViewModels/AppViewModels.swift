@@ -323,6 +323,10 @@ public final class MilestonesViewModel {
         self.milestones = milestones
     }
 
+    public convenience init(debts: [Debt], payments: [Payment]) {
+        self.init(milestones: Self.makeMilestones(debts: debts, payments: payments))
+    }
+
     public var completedCount: Int {
         milestones.filter { $0.status == .completed }.count
     }
@@ -346,6 +350,52 @@ public final class MilestonesViewModel {
 
     public var nextLockedMilestone: Milestone? {
         milestones.first { $0.status == .locked }
+    }
+
+    private static func makeMilestones(debts: [Debt], payments: [Payment]) -> [Milestone] {
+        let totalOriginalBalance = debts.reduce(0) { $0 + max($1.originalBalance, $1.balance) }
+        let totalRemainingBalance = debts.reduce(0) { $0 + max(0, $1.balance) }
+        let paidProgress = totalOriginalBalance > 0
+            ? min(1, max(0, (totalOriginalBalance - totalRemainingBalance) / totalOriginalBalance))
+            : 0
+        let hasPayment = !payments.isEmpty
+        let isDebtFree = totalOriginalBalance > 0 && totalRemainingBalance <= 0.005
+
+        let milestoneInputs: [(title: String, subtitle: String, isComplete: Bool)] = [
+            ("milestones.firstPayment.title", "milestones.firstPayment.subtitle", hasPayment),
+            ("milestones.paid25.title", "milestones.paid25.subtitle", paidProgress >= 0.25),
+            ("milestones.paid50.title", "milestones.paid50.subtitle", paidProgress >= 0.50),
+            ("milestones.paid75.title", "milestones.paid75.subtitle", paidProgress >= 0.75),
+            ("milestones.debtFree.title", "milestones.debtFree.subtitle", isDebtFree)
+        ]
+
+        var didAssignCurrent = false
+        return milestoneInputs.map { input in
+            let status: MilestoneStatus
+            if input.isComplete {
+                status = .completed
+            } else if !didAssignCurrent {
+                didAssignCurrent = true
+                status = .current
+            } else {
+                status = .locked
+            }
+
+            return Milestone(
+                title: input.title,
+                subtitle: input.subtitle,
+                dateText: dateTextKey(for: status),
+                status: status
+            )
+        }
+    }
+
+    private static func dateTextKey(for status: MilestoneStatus) -> String {
+        switch status {
+        case .completed: "milestones.status.completed"
+        case .current: "milestones.status.current"
+        case .locked: "milestones.status.locked"
+        }
     }
 }
 

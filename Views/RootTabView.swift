@@ -105,7 +105,13 @@ private extension RootTabView {
             }
             .id(appState.revision)
         case .milestones:
-            MilestonesView()
+            MilestonesView(
+                viewModel: MilestonesViewModel(
+                    debts: appState.debts,
+                    payments: appState.payments
+                )
+            )
+            .id(appState.revision)
         case .profile:
             #if canImport(UserNotifications)
             let notificationScheduler: LocalNotificationScheduling? = UserNotificationsLocalScheduler()

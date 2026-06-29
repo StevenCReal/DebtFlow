@@ -270,8 +270,35 @@ struct ViewModelTests {
         #expect(viewModel.totalCount == 5)
         #expect(viewModel.lockedCount == 2)
         #expect(viewModel.completionProgress == 0.4)
-        #expect(viewModel.currentMilestone?.title == "Halfway There! 🎉")
-        #expect(viewModel.nextLockedMilestone?.title == "75% Paid Off")
+        #expect(viewModel.currentMilestone?.title == "milestones.paid50.title")
+        #expect(viewModel.nextLockedMilestone?.title == "milestones.paid75.title")
+    }
+
+    @Test
+    func milestonesDeriveProgressFromDebtsAndPayments() {
+        let debt = Debt(
+            name: "Card",
+            type: .creditCard,
+            balance: 400,
+            originalBalance: 1_000,
+            apr: 18,
+            minimumPayment: 50,
+            dueDay: 10
+        )
+        let payment = Payment(debtId: debt.id, amount: 100, date: Date(timeIntervalSince1970: 1_000), paymentType: .extra)
+
+        let viewModel = MilestonesViewModel(debts: [debt], payments: [payment])
+
+        #expect(viewModel.completedCount == 3)
+        #expect(viewModel.currentMilestone?.title == "milestones.paid75.title")
+        #expect(viewModel.nextLockedMilestone?.title == "milestones.debtFree.title")
+        #expect(viewModel.milestones.map(\.title) == [
+            "milestones.firstPayment.title",
+            "milestones.paid25.title",
+            "milestones.paid50.title",
+            "milestones.paid75.title",
+            "milestones.debtFree.title"
+        ])
     }
 }
 

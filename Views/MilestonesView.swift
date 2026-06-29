@@ -94,15 +94,15 @@ public struct MilestonesView: View {
                 .background(tint.opacity(0.12), in: Circle())
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(milestone.title)
+                Text(LocalizedStringKey(milestone.title))
                     .font(.headline)
                     .foregroundStyle(DebtFlowColors.deepNavy)
                 if !milestone.subtitle.isEmpty {
-                    Text(milestone.subtitle)
+                    Text(LocalizedStringKey(milestone.subtitle))
                         .font(.subheadline)
                         .foregroundStyle(DebtFlowColors.mutedText)
                 }
-                Text(milestone.dateText)
+                Text(LocalizedStringKey(milestone.dateText))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(DebtFlowColors.mutedText)
             }
