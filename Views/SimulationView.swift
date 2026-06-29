@@ -4,10 +4,16 @@ public struct SimulationView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var viewModel: SimulationViewModel
     private let currencyCode: String
+    private let onScenarioChanged: (SimulationScenario) -> Void
 
-    public init(viewModel: SimulationViewModel = SimulationViewModel(), currencyCode: String = "USD") {
+    public init(
+        viewModel: SimulationViewModel = SimulationViewModel(),
+        currencyCode: String = "USD",
+        onScenarioChanged: @escaping (SimulationScenario) -> Void = { _ in }
+    ) {
         self._viewModel = State(initialValue: viewModel)
         self.currencyCode = currencyCode
+        self.onScenarioChanged = onScenarioChanged
     }
 
     public var body: some View {
@@ -54,7 +60,10 @@ public struct SimulationView: View {
                 Slider(
                     value: Binding(
                         get: { viewModel.extraMonthlyPaymentAdjustment },
-                        set: { viewModel.update(extraMonthlyPaymentAdjustment: $0) }
+                        set: { value in
+                            viewModel.update(extraMonthlyPaymentAdjustment: value)
+                            persistScenario()
+                        }
                     ),
                     in: -2_000...3_000,
                     step: 100
@@ -66,7 +75,10 @@ public struct SimulationView: View {
                 Slider(
                     value: Binding(
                         get: { viewModel.emergencyReserveContribution },
-                        set: { viewModel.update(emergencyReserveContribution: $0) }
+                        set: { value in
+                            viewModel.update(emergencyReserveContribution: value)
+                            persistScenario()
+                        }
                     ),
                     in: 0...3_000,
                     step: 100
@@ -75,7 +87,10 @@ public struct SimulationView: View {
 
             Picker("simulation.strategy", selection: Binding(
                 get: { viewModel.strategy },
-                set: { viewModel.update(strategy: $0) }
+                set: { strategy in
+                    viewModel.update(strategy: strategy)
+                    persistScenario()
+                }
             )) {
                 ForEach(RepaymentStrategy.allCases, id: \.self) { strategy in
                     Text(strategy.localizedKey).tag(strategy)
@@ -128,5 +143,9 @@ public struct SimulationView: View {
 
     private func currency(_ amount: Double) -> String {
         DebtFlowFormatters.currency(amount, currencyCode: currencyCode)
+    }
+
+    private func persistScenario() {
+        onScenarioChanged(viewModel.scenario)
     }
 }

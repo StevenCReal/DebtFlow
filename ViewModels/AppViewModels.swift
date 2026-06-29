@@ -98,6 +98,12 @@ public final class AppStateViewModel {
         savePreferences(updatedPreferences)
     }
 
+    public func updateLastSimulationScenario(_ scenario: SimulationScenario) {
+        var updatedPreferences = preferences
+        updatedPreferences.lastSimulationScenario = scenario
+        savePreferences(updatedPreferences)
+    }
+
     private func markChanged() {
         revision += 1
         lastErrorMessage = nil
@@ -505,17 +511,25 @@ public final class SimulationViewModel {
         debts: [Debt] = SampleData.debts,
         cashFlow: CashFlow = SampleData.cashFlow,
         strategy: RepaymentStrategy = .avalanche,
-        extraMonthlyPaymentAdjustment: Double = 0
+        extraMonthlyPaymentAdjustment: Double = 0,
+        emergencyReserveContribution: Double? = nil
     ) {
         self.debts = debts
         self.baseCashFlow = cashFlow
         self.strategy = strategy
         self.extraMonthlyPaymentAdjustment = extraMonthlyPaymentAdjustment
-        self.emergencyReserveContribution = cashFlow.emergencyReserveContribution
+        self.emergencyReserveContribution = emergencyReserveContribution ?? cashFlow.emergencyReserveContribution
         self.basePlan = RepaymentPlanner.createPlan(debts: debts, cashFlow: cashFlow, strategy: strategy)
         self.simulatedPlan = RepaymentPlanner.createPlan(
             debts: debts,
-            cashFlow: cashFlow,
+            cashFlow: CashFlow(
+                id: cashFlow.id,
+                monthlyIncome: cashFlow.monthlyIncome,
+                fixedExpenses: cashFlow.fixedExpenses,
+                variableExpenses: cashFlow.variableExpenses,
+                emergencyReserveContribution: emergencyReserveContribution ?? cashFlow.emergencyReserveContribution,
+                updatedAt: cashFlow.updatedAt
+            ),
             strategy: strategy,
             extraMonthlyPaymentAdjustment: extraMonthlyPaymentAdjustment
         )
@@ -542,6 +556,14 @@ public final class SimulationViewModel {
 
     public var estimatedInterestDifference: Double {
         basePlan.estimatedInterest - simulatedPlan.estimatedInterest
+    }
+
+    public var scenario: SimulationScenario {
+        SimulationScenario(
+            strategy: strategy,
+            extraMonthlyPaymentAdjustment: extraMonthlyPaymentAdjustment,
+            emergencyReserveContribution: emergencyReserveContribution
+        )
     }
 
     private func recalculate() {

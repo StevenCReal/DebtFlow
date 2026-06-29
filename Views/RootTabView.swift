@@ -84,11 +84,15 @@ private extension RootTabView {
                 ),
                 currencyCode: appState.preferences.currencyCode,
                 payments: appState.payments,
+                simulationScenario: appState.preferences.lastSimulationScenario,
                 onStrategyChanged: { strategy in
                     appState.updateSelectedStrategy(strategy)
                 },
                 onPaymentRecorded: { debts, payments in
                     appState.savePayments(payments, debts: debts)
+                },
+                onSimulationScenarioChanged: { scenario in
+                    appState.updateLastSimulationScenario(scenario)
                 }
             )
             .id(appState.revision)

@@ -116,16 +116,26 @@ struct ViewModelTests {
             Payment(debtId: SampleData.debts[0].id, amount: 125, date: Date(timeIntervalSince1970: 500), paymentType: .custom)
         ], debts: SampleData.debts)
         appState.updateSelectedStrategy(.snowball)
+        appState.updateLastSimulationScenario(
+            SimulationScenario(
+                strategy: .customPriority,
+                extraMonthlyPaymentAdjustment: 250,
+                emergencyReserveContribution: 400
+            )
+        )
 
         #expect(appState.debts.count == SampleData.debts.count)
         #expect(appState.cashFlow.availableForDebtPayment == 3_250)
         #expect(appState.payments.first?.amount == 125)
         #expect(appState.preferences.selectedStrategy == .snowball)
+        #expect(appState.preferences.lastSimulationScenario?.strategy == .customPriority)
+        #expect(appState.preferences.lastSimulationScenario?.extraMonthlyPaymentAdjustment == 250)
         #expect(debtStore.savedDebts?.count == SampleData.debts.count)
         #expect(cashFlowStore.savedCashFlow?.availableForDebtPayment == 3_250)
         #expect(paymentStore.savedPayments?.first?.amount == 125)
         #expect(preferencesStore.savedPreferences?.selectedStrategy == .snowball)
-        #expect(appState.revision >= 5)
+        #expect(preferencesStore.savedPreferences?.lastSimulationScenario?.emergencyReserveContribution == 400)
+        #expect(appState.revision >= 6)
     }
 
     @Test
@@ -165,6 +175,26 @@ struct ViewModelTests {
         #expect(viewModel.strategy == .snowball)
         #expect(viewModel.emergencyReserveContribution == 1_000)
         #expect(viewModel.simulatedPlan.availableToPay == SampleData.cashFlow.availableForDebtPayment - 1_000)
+    }
+
+    @Test
+    func simulationViewModelRestoresSavedScenario() {
+        let viewModel = SimulationViewModel(
+            debts: SampleData.debts,
+            cashFlow: SampleData.cashFlow,
+            strategy: .snowball,
+            extraMonthlyPaymentAdjustment: 300,
+            emergencyReserveContribution: 600
+        )
+
+        #expect(viewModel.strategy == .snowball)
+        #expect(viewModel.extraMonthlyPaymentAdjustment == 300)
+        #expect(viewModel.emergencyReserveContribution == 600)
+        #expect(viewModel.scenario == SimulationScenario(
+            strategy: .snowball,
+            extraMonthlyPaymentAdjustment: 300,
+            emergencyReserveContribution: 600
+        ))
     }
 
     @Test

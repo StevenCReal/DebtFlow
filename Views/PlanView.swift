@@ -6,21 +6,27 @@ public struct PlanView: View {
     @State private var isRecordingPayment = false
     private let currencyCode: String
     private let payments: [Payment]
+    private let simulationScenario: SimulationScenario?
     private let onStrategyChanged: (RepaymentStrategy) -> Void
     private let onPaymentRecorded: ([Debt], [Payment]) -> Void
+    private let onSimulationScenarioChanged: (SimulationScenario) -> Void
 
     public init(
         viewModel: PlanViewModel = PlanViewModel(),
         currencyCode: String = "USD",
         payments: [Payment] = [],
+        simulationScenario: SimulationScenario? = nil,
         onStrategyChanged: @escaping (RepaymentStrategy) -> Void = { _ in },
-        onPaymentRecorded: @escaping ([Debt], [Payment]) -> Void = { _, _ in }
+        onPaymentRecorded: @escaping ([Debt], [Payment]) -> Void = { _, _ in },
+        onSimulationScenarioChanged: @escaping (SimulationScenario) -> Void = { _ in }
     ) {
         self._viewModel = State(initialValue: viewModel)
         self.currencyCode = currencyCode
         self.payments = payments
+        self.simulationScenario = simulationScenario
         self.onStrategyChanged = onStrategyChanged
         self.onPaymentRecorded = onPaymentRecorded
+        self.onSimulationScenarioChanged = onSimulationScenarioChanged
     }
 
     public var body: some View {
@@ -43,10 +49,14 @@ public struct PlanView: View {
                 viewModel: SimulationViewModel(
                     debts: viewModel.debts,
                     cashFlow: viewModel.cashFlow,
-                    strategy: viewModel.selectedStrategy
+                    strategy: simulationScenario?.strategy ?? viewModel.selectedStrategy,
+                    extraMonthlyPaymentAdjustment: simulationScenario?.extraMonthlyPaymentAdjustment ?? 0,
+                    emergencyReserveContribution: simulationScenario?.emergencyReserveContribution
                 ),
                 currencyCode: currencyCode
-            )
+            ) { scenario in
+                onSimulationScenarioChanged(scenario)
+            }
         }
         .sheet(isPresented: $isRecordingPayment) {
             PaymentEntryView(

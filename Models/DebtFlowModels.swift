@@ -145,6 +145,22 @@ public struct PaymentRecommendation: Identifiable, Codable, Equatable, Sendable 
     }
 }
 
+public struct SimulationScenario: Codable, Equatable, Sendable {
+    public var strategy: RepaymentStrategy
+    public var extraMonthlyPaymentAdjustment: Double
+    public var emergencyReserveContribution: Double
+
+    public init(
+        strategy: RepaymentStrategy,
+        extraMonthlyPaymentAdjustment: Double,
+        emergencyReserveContribution: Double
+    ) {
+        self.strategy = strategy
+        self.extraMonthlyPaymentAdjustment = extraMonthlyPaymentAdjustment
+        self.emergencyReserveContribution = emergencyReserveContribution
+    }
+}
+
 public struct Milestone: Identifiable, Codable, Equatable, Sendable {
     public var id: UUID
     public var title: String
@@ -177,6 +193,7 @@ public struct UserPreferences: Identifiable, Codable, Equatable, Sendable {
     public var paymentReminderEnabled: Bool
     public var languageCode: String?
     public var hasCompletedOnboarding: Bool
+    public var lastSimulationScenario: SimulationScenario?
 
     public init(
         id: UUID = UUID(),
@@ -187,7 +204,8 @@ public struct UserPreferences: Identifiable, Codable, Equatable, Sendable {
         monthlyReviewReminderEnabled: Bool,
         paymentReminderEnabled: Bool,
         languageCode: String? = nil,
-        hasCompletedOnboarding: Bool = false
+        hasCompletedOnboarding: Bool = false,
+        lastSimulationScenario: SimulationScenario? = nil
     ) {
         self.id = id
         self.currencyCode = currencyCode
@@ -198,6 +216,7 @@ public struct UserPreferences: Identifiable, Codable, Equatable, Sendable {
         self.paymentReminderEnabled = paymentReminderEnabled
         self.languageCode = languageCode
         self.hasCompletedOnboarding = hasCompletedOnboarding
+        self.lastSimulationScenario = lastSimulationScenario
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -210,6 +229,7 @@ public struct UserPreferences: Identifiable, Codable, Equatable, Sendable {
         case paymentReminderEnabled
         case languageCode
         case hasCompletedOnboarding
+        case lastSimulationScenario
     }
 
     public init(from decoder: Decoder) throws {
@@ -223,5 +243,6 @@ public struct UserPreferences: Identifiable, Codable, Equatable, Sendable {
         paymentReminderEnabled = try container.decode(Bool.self, forKey: .paymentReminderEnabled)
         languageCode = try container.decodeIfPresent(String.self, forKey: .languageCode)
         hasCompletedOnboarding = try container.decodeIfPresent(Bool.self, forKey: .hasCompletedOnboarding) ?? false
+        lastSimulationScenario = try container.decodeIfPresent(SimulationScenario.self, forKey: .lastSimulationScenario)
     }
 }
