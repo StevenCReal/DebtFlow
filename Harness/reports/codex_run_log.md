@@ -1007,3 +1007,31 @@ Risks: Compact Chinese UI wrapping still needs manual simulator QA
 Token/cost: Estimated; acceptable  
 Can continue automatically: Yes  
 Next: V1.1-017
+
+## 2026-06-29 - V1.1-017
+
+Agent Run Report  
+Phase: Phase 26 regression  
+Task ID: V1.1-017  
+Owner: QA Eval Agent  
+Risk: Yellow  
+Files changed: Regression gate report, context pack, eval, status, next actions, progress, retrieval, run log, and token records  
+Implemented: Regression gate only  
+Verification: `swift test` passed with 68 tests; generic iOS Simulator Xcode build passed  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Manual visual walkthrough remains pending  
+Human review: User approved continuing yellow/red tasks today  
+Next: V1.1-018 final v1.1 report
+
+Manager Report  
+Phase: Phase 26 regression  
+Task: V1.1-017  
+Work board: V1.1-017 complete; V1.1-018 queued  
+Subagents: QA Eval responsibility applied  
+Blocked: External release and restore implementation remain separately gated  
+Decisions: Automated regression passes; do not claim App Store/TestFlight readiness  
+Risks: Manual device/screenshot QA remains residual  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes for report generation under today's approval  
+Next: V1.1-018

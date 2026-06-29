@@ -369,3 +369,13 @@ Key context extracted: Core v1.1 terminology is consistent; no shame-based or gu
 Missing context: Manual visual text wrapping remains pending.  
 Confidence: high  
 Next action: Run v1.1 regression gate.
+
+Date: 2026-06-29  
+Task ID: V1.1-017  
+Agent: QA Eval Agent  
+Retrieved files: Work board, project status, completed v1.1 evals/reports, and current test/build output.  
+Reason for retrieval: Run final v1.1 regression gate before release report.  
+Key context extracted: Implemented v1.1 tasks pass automated tests/build; manual visual QA and restore implementation remain residual/blocked.  
+Missing context: Full manual simulator walkthrough screenshots.  
+Confidence: high  
+Next action: Prepare final v1.1 report.

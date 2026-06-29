@@ -1,7 +1,7 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: V1.1-016 complete  
+Current task: V1.1-017 complete  
 Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review complete; Quick Payment Recording complete; Plan Assumptions complete; Scenario Comparison complete; Backup Export complete; Restore proposal complete  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 68 tests passing  
@@ -114,10 +114,10 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-V1.1-016 completed Chinese UX copy review against localization terminology memory.
+V1.1-017 regression gate passed with 68 tests and generic iOS Simulator build.
 
 ## Last Human Feedback Summary
-Human approved continuing yellow and red tasks today. V1.1-016 proceeded as a green localization review task.
+Human approved continuing yellow and red tasks today. V1.1-017 proceeded as a yellow QA gate and passed.
 
 ## Next Recommended Action
-Next recommended action is V1.1-017 v1.1 regression gate.
+Next recommended action is V1.1-018 final v1.1 release report.

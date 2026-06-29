@@ -279,3 +279,11 @@ What changed: Reviewed Simplified Chinese UX copy against terminology memory and
 Verification: Documentation review completed; no sensitive copy changed.  
 Decision: V1.1-016 passes.  
 Next: V1.1-017 v1.1 regression gate.
+
+Date: 2026-06-29  
+Phase: Phase 26 regression  
+Task: V1.1-017  
+What changed: Ran v1.1 regression gate covering tests, build, product safety, data safety, localization, and residual risks.  
+Verification: `swift test` passed with 68 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
+Decision: V1.1-017 passes.  
+Next: V1.1-018 final v1.1 release report.
