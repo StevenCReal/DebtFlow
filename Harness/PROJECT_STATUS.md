@@ -1,7 +1,7 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: P19-002 complete; P19-003 next  
+Current task: P19-003 complete  
 Work board status: v1.1 local development milestone complete; external release not approved  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 68 tests passing  
@@ -36,7 +36,6 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Phase 26 v1.1 Regression and Release Review
 
 ## Pending Post-v1.1 Tasks
-- Screenshot-backed user guide update
 - Localization and Dynamic Type visual audit
 - Notification delivery verification
 - Persistence strategy evaluation
@@ -72,6 +71,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 | Xcode app target | done |
 | Release review | done |
 | User guide | initial v1.0 guide created |
+| v1.1 illustrated user guide | done |
 | v1.1 planning | done |
 | v1.1 risk register | done |
 | Monthly Review | done |
@@ -104,6 +104,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet`: passing.
 - Concrete simulator build/install/launch verified on iOS 26.5 iPhone 17.
 - P19-002 UI screenshot harness passed on iPhone 17 iOS 26.5 and generated 16 screenshots under `/tmp/debtflow-screenshots/v1_1_ui_tests`.
+- P19-003 v1.1 illustrated user guide created with persistent screenshots under `Harness/assets/v1_1_screenshots`.
 - Screenshots captured:
   - `/tmp/debtflow-screenshots/debtflow-launch-app.png`
   - `/tmp/debtflow-screenshots/debtflow-dashboard-padding-wait.png`
@@ -122,10 +123,10 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-P19-002 simulator walkthrough and screenshot pack completed through a repeatable UI test harness. 16 screenshots cover Dashboard, Plan strategies/actions, Quick Payment, Scenario Comparison, Monthly Review, tabs, and Profile export.
+P19-003 illustrated user guide completed. The guide covers v1.1 workflows with persistent screenshots and operation hints.
 
 ## Last Human Feedback Summary
 Human approved continuing yellow and red tasks today. V1.1-018 proceeded as a red report task; no external release was performed.
 
 ## Next Recommended Action
-Next recommended action is P19-003: update the illustrated user guide with the v1.1 screenshot pack and operation hints.
+Next recommended action is P19-004 localization and Dynamic Type visual audit.

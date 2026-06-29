@@ -1111,3 +1111,27 @@ Blocked: None for simulator screenshot coverage
 Decisions: Use UI test harness as repeatable screenshot path instead of fragile local GUI coordinate automation  
 Risks: Guide still needs to be updated with screenshots  
 Next: Illustrated user guide update
+
+## 2026-06-29 - P19-003
+
+Agent Run Report  
+Phase: Post-v1.1 documentation  
+Task ID: P19-003  
+Owner: Product Architect Agent / QA Eval Agent  
+Risk: Yellow  
+Files changed: v1.1 user guide, persistent screenshot assets, status, next actions, progress, retrieval, run log, and token records  
+Implemented: Screenshot-backed usage tutorial with operation hints and product boundaries  
+Verification: Documentation review completed; screenshots exist under `Harness/assets/v1_1_screenshots`  
+Gate: Pass  
+Issues: Real-device screenshots remain separate  
+Next: P19-004 localization and Dynamic Type visual audit
+
+Manager Report  
+Phase: Post-v1.1 documentation  
+Task: P19-003  
+Work board: P19-003 done; P19-004 queued  
+Subagents: Product/QA responsibility applied  
+Blocked: None  
+Decisions: Keep v1.0 guide as historical; add v1.1 guide as current usage doc  
+Risks: Future UI changes require regenerating screenshot pack and refreshing guide  
+Next: Localization and Dynamic Type visual audit

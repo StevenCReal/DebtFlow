@@ -311,3 +311,11 @@ What changed: Added a repeatable Xcode UI screenshot harness and completed the v
 Verification: `xcodebuild test -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'platform=iOS Simulator,id=9A37B991-51F1-40DF-8F1F-7CFDB42B79FB' -derivedDataPath /tmp/DebtFlowUITestDerivedData -only-testing:DebtFlowUITests/DebtFlowScreenshotUITests/testV11ScreenshotWalkthrough -quiet` passed; `swift test` passed with 68 tests.  
 Decision: P19-002 passes and is complete for simulator screenshot coverage.  
 Next: P19-003 illustrated user guide update.
+
+Date: 2026-06-29  
+Phase: Post-v1.1 documentation  
+Task: P19-003  
+What changed: Created `Harness/reports/v1_1_user_guide.md` and copied 16 persistent screenshots into `Harness/assets/v1_1_screenshots`.  
+Verification: Documentation review completed; screenshot paths exist.  
+Decision: P19-003 passes and is complete.  
+Next: P19-004 localization and Dynamic Type visual audit.

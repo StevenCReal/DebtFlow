@@ -1,7 +1,7 @@
 # Next Actions
 
-1. Start P19-003 and update the user guide with the v1.1 UI screenshot pack.
-2. Add concise operation hints for Dashboard, Plan strategies, Quick Payment, Scenario Comparison, Monthly Review, Accounts, Milestones, Profile, and Backup Export.
+1. Start P19-004 localization and Dynamic Type visual audit.
+2. Review English and zh-Hans screens on compact and standard simulator sizes.
 3. Keep the UI screenshot harness as the repeatable capture path for future guide updates.
 4. Keep external release/TestFlight/App Store approval separate.
 5. Keep destructive restore implementation blocked until a separate implementation gate.
