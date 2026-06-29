@@ -587,3 +587,31 @@ Risks: Planning must be revalidated before implementing persistence migrations, 
 Token/cost: Estimated; acceptable  
 Can continue automatically: Only green documentation tasks; yellow/red v1.1 tasks need their listed review/approval  
 Next: P19-002 manual simulator walkthrough and screenshot pack
+
+## 2026-06-29 - P19-001-FULL-BRIEF-ALIGNMENT
+
+Agent Run Report  
+Phase: Phase 19 alignment  
+Task ID: P19-001-FULL-BRIEF-ALIGNMENT  
+Owner: Manager Agent  
+Risk: Green  
+Files changed: Phase 19 harness planning records and `Harness/reports/v1_1_risk_register.md`  
+Implemented: Aligned Phase 19 records to the complete v1.1 brief and preserved the instruction to stop after Phase 19  
+Verification: `swift test` passed with 50 tests; no app source files changed  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Earlier incomplete brief caused a premature uncommitted Phase 20 draft, which was removed before commit  
+Human review: User supplied the complete v1.1 brief and identified it as the second-stage source  
+Next: Stop after Phase 19; Phase 20 requires explicit continuation and Manager review
+
+Manager Report  
+Phase: Phase 19 alignment  
+Task: P19-001-FULL-BRIEF-ALIGNMENT  
+Work board: v1.1 tasks queued; implementation not started  
+Subagents: Manager responsibility applied  
+Blocked: Phase 20 implementation is blocked until continuation after Phase 19; red restore/distribution tasks remain blocked  
+Decisions: Complete v1.1 brief is the source of truth; stop-after-Phase-19 rule controls  
+Risks: Do not revive incomplete-brief assumptions  
+Token/cost: Estimated; acceptable  
+Can continue automatically: No implementation; only green documentation if needed  
+Next: Await user continuation for Phase 20

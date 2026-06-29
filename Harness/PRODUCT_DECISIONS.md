@@ -23,3 +23,11 @@ Options considered: Begin v1.1 implementation immediately; complete planning and
 Final decision: Complete Phase 19 documentation, user guide, postmortem, scope proposal, and harness updates before any v1.1 implementation.  
 Human approval status: Approved by user on 2026-06-29.  
 Follow-up tasks: Start P19-002 manual simulator walkthrough and screenshot pack after Phase 19 closure.
+
+Date: 2026-06-29  
+Decision: Treat the complete v1.1 brief as the second-stage source of truth and stop after Phase 19.  
+Context: User clarified that the earlier pasted v1.1 brief was incomplete and provided `/Users/stevenchen/Downloads/DebtFlow_iOS_v1_1_Development_Plan_and_Agent_Execution_Brief.md`. The complete brief says to begin with Phase 19 only and stop after Phase 19.  
+Options considered: Continue the premature Phase 20 Monthly Review draft; realign to the complete brief and stop after Phase 19.  
+Final decision: Realign harness records to the complete brief, remove premature Phase 20 implementation drafts, and wait for explicit continuation before Phase 20.  
+Human approval status: Complete brief supplied by user on 2026-06-29.  
+Follow-up tasks: When the user says continue, start Phase 20 Monthly Review with Manager review and context pack.

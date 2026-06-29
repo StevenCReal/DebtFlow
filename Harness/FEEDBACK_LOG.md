@@ -17,3 +17,12 @@ Severity: medium
 Requested change: Produce planning documents and guide without implementing new app features.  
 Manager Agent response: Created user guide, context pack, postmortem, v1.1 proposal, and updated harness planning records.  
 Status: resolved
+
+Date: 2026-06-29  
+Phase: Phase 19  
+Task ID: P19-001-FULL-BRIEF-ALIGNMENT  
+Feedback: User clarified the previous v1.1 brief was incomplete and supplied the complete `DebtFlow_iOS_v1_1_Development_Plan_and_Agent_Execution_Brief.md`.  
+Severity: high  
+Requested change: Use the complete brief as the second-stage source of truth.  
+Manager Agent response: Read the full brief, aligned Phase 19 records, removed premature Phase 20 implementation drafts from the uncommitted changes, and preserved the stop-after-Phase-19 rule.  
+Status: resolved

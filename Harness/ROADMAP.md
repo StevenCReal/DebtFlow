@@ -9,6 +9,13 @@
 7. Phase 6-17: Product screens, localization, notifications, export, polish.
 8. Phase 18: Final v1.0 review. Release approval is red.
 9. Phase 19: v1.0 postmortem, user guide, and v1.1 planning. No new app features.
+10. Phase 20: Monthly Review Flow.
+11. Phase 21: Quick Payment Recording.
+12. Phase 22: Plan Assumptions and Confidence.
+13. Phase 23: Scenario Comparison.
+14. Phase 24: Backup, Restore, and Import.
+15. Phase 25: Localization and Copy Polish.
+16. Phase 26: v1.1 Regression and Release Review.
 
 ## Proposed v1.1 Tracks
 
@@ -22,4 +29,4 @@
 
 ## Current Recommendation
 
-Finish Phase 19 planning, then start P19-002 manual simulator walkthrough and screenshot pack. Do not implement v1.1 app features until the planning gate and human direction are complete.
+Phase 19 is complete. Per the complete v1.1 brief, stop after Phase 19 until the user directs continuation. The next implementation phase is Phase 20 Monthly Review Flow with a Manager-reviewed execution plan. Do not implement restore/overwrite, external distribution, bank sync, credit scoring, loan recommendations, backend/auth, subscriptions, or user-facing AI advisor features.

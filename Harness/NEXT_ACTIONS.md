@@ -1,10 +1,11 @@
 # Next Actions
 
-1. Finish P19-001 planning gate and commit Phase 19 documentation.
-2. Review `Harness/reports/v1_0_user_guide.md`.
-3. Start P19-002 manual simulator walkthrough and screenshot pack.
-4. Capture missing screenshots for Accounts, Plan, Simulation, Payment Entry, Milestones, Profile export, privacy, and disclaimer.
-5. Update the user guide with the new screenshots.
-6. Decide whether v1.1 should start with QA hardening only or include distribution readiness planning.
-7. Keep TestFlight/App Store work blocked until explicit red-task approval.
-8. Keep SwiftData migration or destructive data reset/import features blocked until a migration/data safety plan is approved.
+1. Stop after Phase 19 per the complete v1.1 brief.
+2. If the user says to continue, start Phase 20 Monthly Review Flow with Manager review and an execution plan.
+3. Create Phase 20 context pack before implementation.
+4. Implement Monthly Review using existing cash flow, debt, payment, and shared app state patterns only after the Yellow-task gate is satisfied.
+5. Add localized English and Simplified Chinese copy for Monthly Review during Phase 20.
+6. Add tests for non-UI Monthly Review logic during Phase 20.
+7. Keep JSON restore/overwrite blocked until explicit red-task approval.
+8. Keep TestFlight/App Store work blocked until explicit red-task approval.
+9. Capture missing screenshots for the usage guide during or after Phase 20 simulator review.

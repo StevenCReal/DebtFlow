@@ -5,7 +5,7 @@ Current task: P19-001 complete
 Work board status: Phase 0 through Phase 19 done; v1.1 tasks queued but not started  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 50 tests passing  
-Completeness: v1.0 implementation complete; v1.0 postmortem and v1.1 planning complete
+Completeness: v1.0 implementation complete; v1.1 planning complete; v1.1 implementation not started
 
 ## Completed Phases
 - Phase 0 harness setup
@@ -29,7 +29,13 @@ Completeness: v1.0 implementation complete; v1.0 postmortem and v1.1 planning co
 - Phase 18 Final v1.0 Release Review
 
 ## Pending Phases
-- v1.1 implementation phases are proposed but not started.
+- Phase 20 Monthly Review Flow
+- Phase 21 Quick Payment Recording
+- Phase 22 Plan Assumptions and Confidence
+- Phase 23 Scenario Comparison
+- Phase 24 Backup, Restore, and Import
+- Phase 25 Localization and Copy Polish
+- Phase 26 v1.1 Regression and Release Review
 
 ## Feature Completion
 | Feature | Status |
@@ -62,6 +68,13 @@ Completeness: v1.0 implementation complete; v1.0 postmortem and v1.1 planning co
 | Release review | done |
 | User guide | initial v1.0 guide created |
 | v1.1 planning | done |
+| v1.1 risk register | done |
+| Monthly Review | queued |
+| Quick Payment Recording | queued |
+| Plan Assumptions | queued |
+| Scenario Comparison | queued |
+| Backup / Restore / Import | queued |
+| v1.1 localization polish | queued |
 
 ## Post-P18 Local Polish Completed
 - Shared local app state wired through Dashboard, Plan, Accounts, Milestones, and Profile.
@@ -93,10 +106,10 @@ Completeness: v1.0 implementation complete; v1.0 postmortem and v1.1 planning co
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-Phase 19 completed v1.0 postmortem, v1.0 user guide, v1.1 scope proposal, roadmap/work-board updates, and planning gate. No app features were implemented in Phase 19.
+Phase 19 completed v1.0 postmortem, v1.0 user guide, v1.1 scope proposal, risk register, roadmap/work-board updates, and planning gate. v1.1 development brief has been accepted as second-stage direction.
 
 ## Last Human Feedback Summary
-Human requested a complete usage tutorial with image/operation guidance, approved updating harness status documents, and instructed Phase 19 only: v1.0 Postmortem and v1.1 Planning with no new app features.
+Human provided the complete DebtFlow v1.1 Development Brief and identified it as the second-stage task set. The brief says to begin with Phase 19 only and stop after Phase 19.
 
 ## Next Recommended Action
-Start P19-002 manual simulator walkthrough and screenshot pack before any v1.1 implementation.
+If the user explicitly continues beyond Phase 19, create the Phase 20 Monthly Review context pack and Manager execution plan before implementation.
