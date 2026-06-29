@@ -21,6 +21,13 @@ public enum DebtFlowSpacing {
     public static let cardRadius: CGFloat = 8
     public static let cardPadding: CGFloat = 16
     public static let sectionSpacing: CGFloat = 20
+    public static let tabBarScrollBottomPadding: CGFloat = 96
+}
+
+public extension View {
+    func debtFlowTabScrollPadding() -> some View {
+        safeAreaPadding(.bottom, DebtFlowSpacing.tabBarScrollBottomPadding)
+    }
 }
 
 public struct GradientSummaryCard: View {

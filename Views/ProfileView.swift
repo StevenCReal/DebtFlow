@@ -43,6 +43,7 @@ public struct ProfileView: View {
             }
             .padding(20)
         }
+        .debtFlowTabScrollPadding()
         .background(DebtFlowColors.appBackground.ignoresSafeArea())
         .navigationTitle("tab.profile")
         .debtFlowNavigationTitleDisplayMode()

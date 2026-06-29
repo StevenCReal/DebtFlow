@@ -28,6 +28,7 @@ public struct DashboardView: View {
             }
             .padding(20)
         }
+        .debtFlowTabScrollPadding()
         .background(DebtFlowColors.appBackground.ignoresSafeArea())
         .navigationTitle("tab.dashboard")
         .debtFlowNavigationTitleDisplayMode()

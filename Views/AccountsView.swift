@@ -36,6 +36,7 @@ public struct AccountsView: View {
             }
             .padding(20)
         }
+        .debtFlowTabScrollPadding()
         .background(DebtFlowColors.appBackground.ignoresSafeArea())
         .navigationTitle("tab.accounts")
         .debtFlowNavigationTitleDisplayMode()
