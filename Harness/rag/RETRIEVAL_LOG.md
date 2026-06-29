@@ -379,3 +379,13 @@ Key context extracted: Implemented v1.1 tasks pass automated tests/build; manual
 Missing context: Full manual simulator walkthrough screenshots.  
 Confidence: high  
 Next action: Prepare final v1.1 report.
+
+Date: 2026-06-29  
+Task ID: V1.1-018  
+Agent: Release Agent  
+Retrieved files: Work board, project status, v1.1 regression gate, v1.1 reports/evals/logs, and product boundary records.  
+Reason for retrieval: Prepare final v1.1 report without external release action.  
+Key context extracted: v1.1 local development milestone is complete; external distribution, restore implementation, manual screenshot pack, and multi-currency implementation remain separate.  
+Missing context: Manual simulator screenshot pack.  
+Confidence: high  
+Next action: Manual simulator walkthrough and screenshot-backed guide update.

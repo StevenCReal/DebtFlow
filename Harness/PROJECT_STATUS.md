@@ -1,11 +1,11 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: V1.1-017 complete  
-Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review complete; Quick Payment Recording complete; Plan Assumptions complete; Scenario Comparison complete; Backup Export complete; Restore proposal complete  
+Current task: V1.1-018 complete  
+Work board status: v1.1 local development milestone complete; external release not approved  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 68 tests passing  
-Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.1 UX polish complete; Monthly Review implemented; Quick Payment Recording implemented
+Completeness: v1.0 implementation complete; v1.1 local development milestone complete
 
 ## Completed Phases
 - Phase 0 harness setup
@@ -27,8 +27,6 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 - Phase 16 CSV Export
 - Phase 17 Privacy, Disclaimer, and Polish
 - Phase 18 Final v1.0 Release Review
-
-## Pending Phases
 - Phase 20 Monthly Review Flow
 - Phase 21 Quick Payment Recording
 - Phase 22 Plan Assumptions and Confidence
@@ -36,6 +34,14 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 - Phase 24 Backup, Restore, and Import
 - Phase 25 Localization and Copy Polish
 - Phase 26 v1.1 Regression and Release Review
+
+## Pending Post-v1.1 Tasks
+- Manual simulator walkthrough and screenshot pack
+- Screenshot-backed user guide update
+- Localization and Dynamic Type visual audit
+- Notification delivery verification
+- Persistence strategy evaluation
+- Internal beta release checklist
 
 ## Feature Completion
 | Feature | Status |
@@ -74,7 +80,9 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 | Plan Assumptions | done |
 | Scenario Comparison | done |
 | Backup / Restore / Import | backup export done; restore proposal done; restore implementation blocked |
-| v1.1 localization polish | queued |
+| v1.1 localization polish | done |
+| v1.1 regression gate | done |
+| v1.1 final report | done |
 | Dashboard/Plan clarity polish | done |
 | Multi-currency planning model | done, proposal only |
 | Monthly Review user flow | done, proposal only |
@@ -114,10 +122,10 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-V1.1-017 regression gate passed with 68 tests and generic iOS Simulator build.
+V1.1-018 final v1.1 report completed. v1.1 passes local development readiness, not external distribution approval.
 
 ## Last Human Feedback Summary
-Human approved continuing yellow and red tasks today. V1.1-017 proceeded as a yellow QA gate and passed.
+Human approved continuing yellow and red tasks today. V1.1-018 proceeded as a red report task; no external release was performed.
 
 ## Next Recommended Action
-Next recommended action is V1.1-018 final v1.1 release report.
+Next recommended action is manual simulator walkthrough, screenshot pack, and user guide image update.

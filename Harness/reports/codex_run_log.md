@@ -1035,3 +1035,31 @@ Risks: Manual device/screenshot QA remains residual
 Token/cost: Estimated; acceptable  
 Can continue automatically: Yes for report generation under today's approval  
 Next: V1.1-018
+
+## 2026-06-29 - V1.1-018
+
+Agent Run Report  
+Phase: Phase 26 final report  
+Task ID: V1.1-018  
+Owner: Release Agent  
+Risk: Red  
+Files changed: Final v1.1 report, context pack, eval, status, next actions, progress, retrieval, run log, and token records  
+Implemented: Report only; no external release  
+Verification: Report review completed; latest regression gate passed with 68 tests and Xcode build  
+Gate: Pass for local development readiness  
+Tokens: Estimated, within max  
+Issues: Manual simulator walkthrough/screenshots remain pending  
+Human review: User approved red tasks today  
+Next: Manual simulator walkthrough and screenshot-backed user guide update
+
+Manager Report  
+Phase: Phase 26 final report  
+Task: V1.1-018  
+Work board: v1.1 implementation/report tasks complete  
+Subagents: Release responsibility applied  
+Blocked: External release, restore implementation, and multi-currency implementation remain separately gated  
+Decisions: v1.1 is locally ready but not externally released  
+Risks: Visual QA and screenshot documentation still pending  
+Token/cost: Estimated; acceptable  
+Can continue automatically: QA documentation can continue; external release cannot  
+Next: Manual simulator walkthrough
