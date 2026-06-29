@@ -699,3 +699,31 @@ Risks: Payment duplication and partial review resume require architecture treatm
 Token/cost: Estimated; acceptable  
 Can continue automatically: Yes under today's yellow/red approval, subject to per-task gates  
 Next: V1.1-006
+
+## 2026-06-29 - V1.1-006
+
+Agent Run Report  
+Phase: Phase 20 architecture  
+Task ID: V1.1-006  
+Owner: iOS Architect Agent  
+Risk: Yellow  
+Files changed: Monthly Review architecture report, context pack, Manager review, eval, status, next actions, progress, retrieval, run log, and token records  
+Implemented: Architecture proposal only; no app implementation  
+Verification: Architecture review completed against current local persistence, app state, planner, and navigation patterns  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Implementation must handle sequential JSON save failures and duplicate-payment prevention carefully  
+Human review: User approved continuing yellow/red tasks today  
+Next: V1.1-007 Monthly Review models/viewmodels/services implementation
+
+Manager Report  
+Phase: Phase 20 architecture  
+Task: V1.1-006  
+Work board: V1.1-006 complete; V1.1-007 queued  
+Subagents: iOS Architect responsibility applied  
+Blocked: UI remains blocked until logic layer and tests pass  
+Decisions: Persist a lightweight `MonthlyReview` record in local JSON; keep the UI as a Dashboard/Plan sheet; prevent duplicates in service logic  
+Risks: Multi-write persistence is not transactional; expose errors and do not claim completion on failure  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes under today's yellow/red approval, subject to per-task gates  
+Next: V1.1-007

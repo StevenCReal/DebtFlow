@@ -191,3 +191,11 @@ What changed: Defined the Monthly Review user flow, including Dashboard/Plan ent
 Verification: Documentation review completed; no app implementation code changed.  
 Decision: V1.1-005 passes Manager gate as flow-definition work.  
 Next: V1.1-006 Monthly Review architecture design.
+
+Date: 2026-06-29  
+Phase: Phase 20 architecture  
+Task: V1.1-006  
+What changed: Designed Monthly Review model, store, service, ViewModel, AppState integration, navigation entry, Dashboard recent activity, duplicate-payment prevention, and test plan.  
+Verification: Architecture review completed; no app implementation code changed.  
+Decision: V1.1-006 passes Manager gate.  
+Next: V1.1-007 Monthly Review models/viewmodels/services implementation with tests.

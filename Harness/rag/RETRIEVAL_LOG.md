@@ -259,3 +259,13 @@ Key context extracted: Monthly Review must guide cash-flow review, payment confi
 Missing context: Architecture persistence choice is intentionally deferred to V1.1-006.  
 Confidence: high  
 Next action: Design Monthly Review architecture.
+
+Date: 2026-06-29  
+Task ID: V1.1-006  
+Agent: iOS Architect Agent  
+Retrieved files: V1.1-005 flow report, complete v1.1 brief, `Persistence/LocalStores.swift`, `Persistence/JSONFileStore.swift`, `Models/DebtFlowModels.swift`, `ViewModels/AppViewModels.swift`, `Services/RepaymentPlanner.swift`, `Services/SampleData.swift`, and `Views/RootTabView.swift`.  
+Reason for retrieval: Design Monthly Review architecture using existing app state, JSON persistence, and planner patterns.  
+Key context extracted: Monthly Review should persist a local record, keep duplicate-payment logic in service/view model code, integrate with AppState, and present as an episodic sheet from Dashboard/Plan.  
+Missing context: UI layout and localized copy are deferred to V1.1-008.  
+Confidence: high  
+Next action: Implement Monthly Review models, stores, service, ViewModel, and tests.

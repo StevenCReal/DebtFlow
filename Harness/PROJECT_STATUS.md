@@ -1,8 +1,8 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: V1.1-005 complete  
-Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review flow defined; v1.1 feature implementation still queued  
+Current task: V1.1-006 complete  
+Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review flow and architecture defined; v1.1 feature implementation still queued  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 51 tests passing  
 Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.1 UX polish started; v1.1 feature implementation not started
@@ -78,6 +78,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 | Dashboard/Plan clarity polish | done |
 | Multi-currency planning model | done, proposal only |
 | Monthly Review user flow | done, proposal only |
+| Monthly Review architecture | done, proposal only |
 
 ## Post-P18 Local Polish Completed
 - Shared local app state wired through Dashboard, Plan, Accounts, Milestones, and Profile.
@@ -110,10 +111,10 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-V1.1-005 completed the Monthly Review user-flow proposal. The flow covers start, cash-flow review, payment confirmation, balance update, plan generation, summary, save boundaries, and supportive copy rules.
+V1.1-006 completed Monthly Review architecture. The design adds a local `MonthlyReview` record, monthly review JSON store, service-layer duplicate-payment prevention, AppState integration, and Dashboard recent activity path.
 
 ## Last Human Feedback Summary
-Human approved continuing yellow and red tasks today. V1.1-005 proceeded as a yellow planning task; no app implementation was performed.
+Human approved continuing yellow and red tasks today. V1.1-006 proceeded as a yellow architecture task; no app implementation was performed.
 
 ## Next Recommended Action
-Next recommended action is V1.1-006 Monthly Review architecture design, followed by implementation only after architecture review.
+Next recommended action is V1.1-007 Monthly Review models/viewmodels/services implementation with tests.
