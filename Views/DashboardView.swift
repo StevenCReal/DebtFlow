@@ -5,15 +5,18 @@ public struct DashboardView: View {
     private let viewModel: DashboardViewModel
     private let currencyCode: String
     private let onCashFlowSaved: (CashFlow) -> Void
+    private let onViewPlan: () -> Void
 
     public init(
         viewModel: DashboardViewModel = DashboardViewModel(),
         currencyCode: String = "USD",
-        onCashFlowSaved: @escaping (CashFlow) -> Void = { _ in }
+        onCashFlowSaved: @escaping (CashFlow) -> Void = { _ in },
+        onViewPlan: @escaping () -> Void = {}
     ) {
         self.viewModel = viewModel
         self.currencyCode = currencyCode
         self.onCashFlowSaved = onCashFlowSaved
+        self.onViewPlan = onViewPlan
     }
 
     public var body: some View {
@@ -42,7 +45,7 @@ public struct DashboardView: View {
     private var header: some View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("dashboard.greeting")
+                Text(LocalizedStringKey(GreetingService.dashboardGreetingKey()))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(DebtFlowColors.mutedText)
 
@@ -113,13 +116,16 @@ public struct DashboardView: View {
                 .font(.body)
                 .foregroundStyle(DebtFlowColors.mutedText)
                 .fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: 6) {
-                Text("dashboard.viewPlan")
-                    .font(.subheadline.weight(.semibold))
-                Image(systemName: "arrow.right")
-                    .font(.caption.weight(.bold))
+            Button(action: onViewPlan) {
+                HStack(spacing: 6) {
+                    Text("dashboard.viewPlan")
+                        .font(.subheadline.weight(.semibold))
+                    Image(systemName: "arrow.right")
+                        .font(.caption.weight(.bold))
+                }
+                .foregroundStyle(DebtFlowColors.primaryPurple)
             }
-            .foregroundStyle(DebtFlowColors.primaryPurple)
+            .buttonStyle(.plain)
         }
         .padding(DebtFlowSpacing.cardPadding)
         .background(DebtFlowColors.cardBackground)

@@ -73,6 +73,8 @@ private extension RootTabView {
                 currencyCode: appState.preferences.currencyCode
             ) { cashFlow in
                 appState.saveCashFlow(cashFlow)
+            } onViewPlan: {
+                selection = .plan
             }
             .id(appState.revision)
         case .plan:

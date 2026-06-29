@@ -229,3 +229,13 @@ Key context extracted: Full brief still requires Phase 19 first and explicitly s
 Missing context: None for Phase 19 alignment.  
 Confidence: high  
 Next action: Remove premature Phase 20 implementation drafts, keep Phase 19 planning/risk/board updates, and stop.
+
+Date: 2026-06-29  
+Task ID: V1.1-020  
+Agent: UI Engineer Agent / Product Architect Agent  
+Retrieved files: `Views/DashboardView.swift`, `Views/RootTabView.swift`, `Views/PlanView.swift`, localization resources, `project.yml`, Xcode project files, status/work-board records, and v1.1 risk register.  
+Reason for retrieval: Fix user-reported local app polish issues without starting unsupported multi-currency calculations.  
+Key context extracted: Dashboard CTA can switch tabs through RootTabView; strategy behavior already exists in planner logic but lacks user-facing explanation; launch white screen can be improved with an app launch storyboard.  
+Missing context: Exact multi-currency exchange-rate policy and aggregation behavior remain undefined.  
+Confidence: high  
+Next action: Complete V1.1-020 after tests/build; plan multi-currency separately as V1.1-019.

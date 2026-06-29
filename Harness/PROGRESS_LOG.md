@@ -167,3 +167,11 @@ What changed: Created v1.0 user guide, v1.0 postmortem, v1.1 scope proposal, v1.
 Verification: Planning quality gate documented; no app feature implementation performed; `swift test` passed with 50 tests; generic iOS Simulator Xcode build passed.  
 Decision: Phase 19 planning passes gate; v1.1 implementation remains queued and gated.  
 Next: Start P19-002 manual simulator walkthrough and screenshot pack only after Phase 19 closure.
+
+Date: 2026-06-29  
+Phase: v1.1 local polish  
+Task: V1.1-020  
+What changed: Added a branded launch screen, time-aware Dashboard greeting, working Dashboard "View plan" navigation, and Plan strategy explanation/focus copy. Recorded multi-currency as a separate planning task instead of changing calculations prematurely.  
+Verification: `swift test` passed with 51 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
+Decision: V1.1-020 passes Manager gate; multi-currency remains queued for V1.1-019 design before implementation.  
+Next: Simulator visual review, then choose either V1.1-019 multi-currency planning or Phase 20 Monthly Review.

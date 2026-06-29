@@ -83,7 +83,9 @@
 "onboarding.finish" = "开始规划";
 "onboarding.progress" = "引导进度";
 
-"dashboard.greeting" = "早上好";
+"dashboard.greeting.morning" = "早上好";
+"dashboard.greeting.afternoon" = "下午好";
+"dashboard.greeting.evening" = "晚上好";
 "dashboard.headline" = "你正在按计划前进";
 "dashboard.subtitle" = "你的还款计划正在发挥作用，继续保持。";
 "dashboard.notifications" = "通知";
@@ -129,6 +131,12 @@
 "strategy.avalanche" = "雪崩法";
 "strategy.snowball" = "雪球法";
 "strategy.customPriority" = "自定义";
+"plan.strategy.explanation.title" = "这个策略如何工作";
+"strategy.avalanche.description" = "雪崩法会在满足最低还款后，把额外金额优先给年利率最高的债务。";
+"strategy.snowball.description" = "雪球法会在满足最低还款后，把额外金额优先给余额最小的债务。";
+"strategy.customPriority.description" = "自定义会按照你在债务账户里设置的优先级顺序执行。";
+"plan.strategy.focus" = "当前重点";
+"plan.strategy.sameFocusNote" = "如果两个策略指向同一笔债务，可能是因为它目前既是影响最大的目标，也是余额较小的目标。";
 "plan.underfunded.title" = "最低还款超过可用现金流";
 "plan.underfunded.message" = "根据你的输入，这个计划目前资金不足。可以考虑调整现金流或重新查看最低还款义务。";
 "plan.recommendations.title" = "本月建议操作";

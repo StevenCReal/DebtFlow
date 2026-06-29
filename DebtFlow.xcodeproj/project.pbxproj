@@ -14,6 +14,7 @@
 		1F0C8F5C43F7DCF73FAED5C4 /* PaymentEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 157788D65788D61B62CCEE3E /* PaymentEntryView.swift */; };
 		30AA9ACAF46BD44201B3726E /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9B46DBC73EBB03E80B8316F5 /* Localizable.strings */; };
 		325762075594176172A63FC4 /* DebtFlowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1543DE3FCC90AFB139C5ED0C /* DebtFlowApp.swift */; };
+		3BEE7EF00A9F1FEAEA81E9CA /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C66EFE5E9E5F480A51170914 /* LaunchScreen.storyboard */; };
 		3E25DDB15DDE8D3C1017E9D7 /* JSONFileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5141D4E2AFD6739E0C5BC6B7 /* JSONFileStore.swift */; };
 		4220FB0AFB45298B76C55095 /* FormatterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E362431479DB733D6994E3B2 /* FormatterTests.swift */; };
 		49AE51BF1117D9698571B56D /* LocalNotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C92E0AEC8935B3F9B312A09D /* LocalNotificationScheduler.swift */; };
@@ -23,6 +24,7 @@
 		62B7ED13799539CB349BC21B /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D63CF9B777B325C2230C80BE /* DashboardView.swift */; };
 		62FDA46888721C5A830473CF /* AppShellTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 515D174900B06121F1FA0E02 /* AppShellTests.swift */; };
 		662040C354912299D91797B3 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C35810B7B98E1DE6F291D93 /* OnboardingView.swift */; };
+		67CA94F70E514E5138DD0875 /* GreetingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B266A99EBB3430DF1C7D130A /* GreetingService.swift */; };
 		75FA173D48E18F827FEC9532 /* PlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCD6CEF1EBEF86DB2F6FA17B /* PlanView.swift */; };
 		7CC1EA2AE44833A2B3C89865 /* DebtFlowModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 180ABC125944ADAF5F0FB6EF /* DebtFlowModels.swift */; };
 		8D4BEFE11EC815A6BE3C3B01 /* RepaymentPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD8F27F4C62E304E9B1B9B43 /* RepaymentPlanner.swift */; };
@@ -73,8 +75,10 @@
 		96314B221B3B2EC6B46A9928 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A48E14706171A35EDF24E9CA /* NotificationSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSchedulerTests.swift; sourceTree = "<group>"; };
 		B07D8A2406AB12EFAFDA6C2A /* CSVExporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVExporterTests.swift; sourceTree = "<group>"; };
+		B266A99EBB3430DF1C7D130A /* GreetingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GreetingService.swift; sourceTree = "<group>"; };
 		C3D4CB05E486A3104673948D /* LocalStores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalStores.swift; sourceTree = "<group>"; };
 		C58CE4915563F0F94AC48688 /* DebtFlow.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DebtFlow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C66EFE5E9E5F480A51170914 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		C92E0AEC8935B3F9B312A09D /* LocalNotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalNotificationScheduler.swift; sourceTree = "<group>"; };
 		D33C6792BCB64891AA9CB653 /* AppRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRootView.swift; sourceTree = "<group>"; };
 		D63CF9B777B325C2230C80BE /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
@@ -111,6 +115,7 @@
 			children = (
 				83366E98AB7F917E6B930AD7 /* DebtFlowIOSApp.swift */,
 				D92B5D1E5BA36EFC308EB218 /* Info.plist */,
+				C66EFE5E9E5F480A51170914 /* LaunchScreen.storyboard */,
 			);
 			path = AppTarget;
 			sourceTree = "<group>";
@@ -205,6 +210,7 @@
 			children = (
 				68D856996783400C65C86E52 /* CSVExporter.swift */,
 				275738D72F5B949C9602A516 /* Formatters.swift */,
+				B266A99EBB3430DF1C7D130A /* GreetingService.swift */,
 				C92E0AEC8935B3F9B312A09D /* LocalNotificationScheduler.swift */,
 				FD8F27F4C62E304E9B1B9B43 /* RepaymentPlanner.swift */,
 				804712A06B1C0B50DCFF5CC2 /* SampleData.swift */,
@@ -303,6 +309,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3BEE7EF00A9F1FEAEA81E9CA /* LaunchScreen.storyboard in Resources */,
 				30AA9ACAF46BD44201B3726E /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -325,6 +332,7 @@
 				51608618C0E68C8276DFDEB5 /* DebtFlowIOSApp.swift in Sources */,
 				7CC1EA2AE44833A2B3C89865 /* DebtFlowModels.swift in Sources */,
 				8D818B2222FFD2A1E69758FF /* Formatters.swift in Sources */,
+				67CA94F70E514E5138DD0875 /* GreetingService.swift in Sources */,
 				3E25DDB15DDE8D3C1017E9D7 /* JSONFileStore.swift in Sources */,
 				49AE51BF1117D9698571B56D /* LocalNotificationScheduler.swift in Sources */,
 				B6F6942CC0CACBA8892992D1 /* LocalStores.swift in Sources */,

@@ -83,7 +83,9 @@
 "onboarding.finish" = "Start planning";
 "onboarding.progress" = "Onboarding progress";
 
-"dashboard.greeting" = "Good morning";
+"dashboard.greeting.morning" = "Good morning";
+"dashboard.greeting.afternoon" = "Good afternoon";
+"dashboard.greeting.evening" = "Good evening";
 "dashboard.headline" = "You’re on track";
 "dashboard.subtitle" = "Your plan is working. Keep going.";
 "dashboard.notifications" = "Notifications";
@@ -129,6 +131,12 @@
 "strategy.avalanche" = "Avalanche";
 "strategy.snowball" = "Snowball";
 "strategy.customPriority" = "Custom";
+"plan.strategy.explanation.title" = "How this strategy works";
+"strategy.avalanche.description" = "Avalanche puts extra money toward the highest APR debt after minimum payments.";
+"strategy.snowball.description" = "Snowball puts extra money toward the smallest balance after minimum payments.";
+"strategy.customPriority.description" = "Custom follows the priority order you set on each debt account.";
+"plan.strategy.focus" = "Current focus";
+"plan.strategy.sameFocusNote" = "If two strategies point to the same debt, that debt may currently be both the highest-impact and smallest target.";
 "plan.underfunded.title" = "Minimum payments exceed available cash flow";
 "plan.underfunded.message" = "This plan is underfunded based on your inputs. Consider adjusting cash flow or reviewing minimum obligations.";
 "plan.recommendations.title" = "This Month’s Recommended Actions";

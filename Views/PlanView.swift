@@ -34,6 +34,7 @@ public struct PlanView: View {
             VStack(alignment: .leading, spacing: DebtFlowSpacing.sectionSpacing) {
                 header
                 strategyPicker
+                strategyExplanation
                 underfundedNotice
                 recommendations
                 summary
@@ -101,6 +102,39 @@ public struct PlanView: View {
         }
         .padding(DebtFlowSpacing.cardPadding)
         .background(DebtFlowColors.cardBackground)
+        .clipShape(RoundedRectangle(cornerRadius: DebtFlowSpacing.cardRadius, style: .continuous))
+    }
+
+    private var strategyExplanation: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader("plan.strategy.explanation.title", subtitle: strategyDescriptionKey)
+
+            if let focus = strategyFocusDebtName {
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: "scope")
+                        .foregroundStyle(DebtFlowColors.primaryPurple)
+                        .frame(width: 28, height: 28)
+                        .background(DebtFlowColors.softPurple.opacity(0.18), in: Circle())
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("plan.strategy.focus")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(DebtFlowColors.mutedText)
+                        Text(focus)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(DebtFlowColors.deepNavy)
+                    }
+                    Spacer(minLength: 0)
+                }
+            }
+
+            Text("plan.strategy.sameFocusNote")
+                .font(.footnote)
+                .foregroundStyle(DebtFlowColors.mutedText)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(DebtFlowSpacing.cardPadding)
+        .background(DebtFlowColors.softPurple.opacity(0.12))
         .clipShape(RoundedRectangle(cornerRadius: DebtFlowSpacing.cardRadius, style: .continuous))
     }
 
@@ -201,6 +235,21 @@ public struct PlanView: View {
 
     private func currency(_ amount: Double) -> String {
         DebtFlowFormatters.currency(amount, currencyCode: currencyCode)
+    }
+
+    private var strategyDescriptionKey: LocalizedStringKey {
+        switch viewModel.selectedStrategy {
+        case .avalanche:
+            "strategy.avalanche.description"
+        case .snowball:
+            "strategy.snowball.description"
+        case .customPriority:
+            "strategy.customPriority.description"
+        }
+    }
+
+    private var strategyFocusDebtName: String? {
+        viewModel.plan.recommendations.max { $0.extraPayment < $1.extraPayment }?.debtName
     }
 }
 

@@ -615,3 +615,31 @@ Risks: Do not revive incomplete-brief assumptions
 Token/cost: Estimated; acceptable  
 Can continue automatically: No implementation; only green documentation if needed  
 Next: Await user continuation for Phase 20
+
+## 2026-06-29 - V1.1-020
+
+Agent Run Report  
+Phase: v1.1 local polish  
+Task ID: V1.1-020  
+Owner: UI Engineer Agent / Product Architect Agent  
+Risk: Yellow  
+Files changed: Dashboard, RootTabView, PlanView, greeting service, launch storyboard, localizations, formatter tests, XcodeGen project files, and harness records  
+Implemented: Branded launch screen, time-aware greeting, working Dashboard plan CTA, and Plan strategy explanations with current focus label  
+Verification: `swift test` passed with 51 tests; generic iOS Simulator Xcode build passed  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Multi-currency is recorded as V1.1-019 design work and is not implemented in calculations  
+Human review: User reported the issues and approved local fixes  
+Next: Simulator visual review, then V1.1-019 multi-currency planning or Phase 20 Monthly Review
+
+Manager Report  
+Phase: v1.1 local polish  
+Task: V1.1-020  
+Work board: V1.1-020 complete; V1.1-019 queued; Phase 20 feature work still queued  
+Subagents: UI and Product responsibilities applied  
+Blocked: Multi-currency implementation blocked until currency model and exchange policy are designed  
+Decisions: Fix obvious UX defects now; avoid misleading partial multi-currency support  
+Risks: Launch screen and copy need visual confirmation on the user's simulator/device  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes for yellow local polish/planning already approved; red release/restore tasks remain blocked  
+Next: Confirm visually in simulator and proceed with selected v1.1 planning/feature task

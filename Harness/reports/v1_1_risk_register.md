@@ -24,6 +24,7 @@ DebtFlow v1.1 is a retention and reliability release. The main risk is expanding
 | R10 | Distribution | TestFlight/App Store work may imply release approval. | Red | Treat distribution as separate release track requiring explicit approval. | Human release approval |
 | R11 | Persistence Migration | SwiftData or schema changes may break local data. | Yellow/Red | Evaluate before implementation; add migration plan and backup strategy. | Data safety gate |
 | R12 | Scope Creep | v1.1 may become a broad finance app. | Yellow | Follow brief: retention/reliability only; reject bank sync, credit scoring, loan recommendation, backend/auth, paywall, AI advisor. | Manager gate every task |
+| R13 | Multi-Currency Planning | Users may hold debts in CNY, HKD, USD, or other currencies at the same time, but v1.0 assumes one global currency for all amounts. Incorrect aggregation would make plans misleading. | Yellow/Red | Do not change calculations until a base-currency and exchange-rate policy is designed. Start with a proposal covering per-debt currency, cash-flow currency, manual exchange rates, and disclosure copy. | Product/data safety review |
 
 ## Current Highest-Risk Items
 
@@ -31,6 +32,7 @@ DebtFlow v1.1 is a retention and reliability release. The main risk is expanding
 2. Distribution readiness: red, not part of automatic implementation.
 3. Monthly Review: yellow, first implementation phase and must stay aligned to existing models.
 4. Payment quick actions: yellow, must prevent accidental duplicate/wrong payment recording.
+5. Multi-currency planning: yellow/red, must not be implemented as a display-only formatter change.
 
 ## Gate Decision
 

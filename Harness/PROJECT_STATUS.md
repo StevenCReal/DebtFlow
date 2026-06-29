@@ -1,11 +1,11 @@
 # Project Status
 
-Current phase: Phase 19 - v1.0 Postmortem and v1.1 Planning  
-Current task: P19-001 complete  
-Work board status: Phase 0 through Phase 19 done; v1.1 tasks queued but not started  
+Current phase: v1.1 local polish after Phase 19  
+Current task: V1.1-020 complete  
+Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; first user-feedback polish task complete; v1.1 feature work still queued  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
-Test status: 50 tests passing  
-Completeness: v1.0 implementation complete; v1.1 planning complete; v1.1 implementation not started
+Test status: 51 tests passing  
+Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.1 UX polish started; v1.1 feature implementation not started
 
 ## Completed Phases
 - Phase 0 harness setup
@@ -75,6 +75,8 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; v1.1 impleme
 | Scenario Comparison | queued |
 | Backup / Restore / Import | queued |
 | v1.1 localization polish | queued |
+| Dashboard/Plan clarity polish | done |
+| Multi-currency planning model | queued |
 
 ## Post-P18 Local Polish Completed
 - Shared local app state wired through Dashboard, Plan, Accounts, Milestones, and Profile.
@@ -86,7 +88,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; v1.1 impleme
 - Main tab scroll views include bottom padding for iOS floating tab bar.
 
 ## Verification
-- `swift test`: 50 tests in 8 suites passing.
+- `swift test`: 51 tests in 8 suites passing.
 - `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet`: passing.
 - Concrete simulator build/install/launch verified on iOS 26.5 iPhone 17.
 - Screenshots captured:
@@ -95,6 +97,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; v1.1 impleme
 
 ## Known Issues
 - Full manual walkthrough screenshots are not complete for every screen.
+- Multi-currency debt planning is not implemented; v1.1 now tracks a separate design task before any calculation changes.
 - SwiftData integration remains unevaluated; current persistence uses local Codable JSON stores.
 - App Store/TestFlight packaging, signing, provisioning, and store metadata are out of scope until a separate red approval.
 - Notification delivery needs deeper real-device verification.
@@ -106,10 +109,10 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; v1.1 impleme
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-Phase 19 completed v1.0 postmortem, v1.0 user guide, v1.1 scope proposal, risk register, roadmap/work-board updates, and planning gate. v1.1 development brief has been accepted as second-stage direction.
+V1.1-020 completed a targeted local UX polish pass for user-reported issues: branded launch screen, time-aware Dashboard greeting, working Dashboard plan CTA, and clearer Plan strategy explanations. Multi-currency was recorded as a design task, not partially implemented.
 
 ## Last Human Feedback Summary
-Human provided the complete DebtFlow v1.1 Development Brief and identified it as the second-stage task set. The brief says to begin with Phase 19 only and stop after Phase 19.
+Human reported five product issues after running the app: launch white screen, incorrect afternoon greeting, multi-currency need, inert Dashboard plan CTA, and unclear strategy behavior. Human approved proceeding with local polish.
 
 ## Next Recommended Action
-If the user explicitly continues beyond Phase 19, create the Phase 20 Monthly Review context pack and Manager execution plan before implementation.
+Next recommended action is either V1.1-019 multi-currency planning design, or return to the planned Phase 20 Monthly Review context pack before feature implementation.

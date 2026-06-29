@@ -31,9 +31,7 @@ targets:
       properties:
         CFBundleDisplayName: DebtFlow
         CFBundleDevelopmentRegion: en
-        UILaunchScreen:
-          UIColorName: ""
-          UIImageName: ""
+        UILaunchStoryboardName: LaunchScreen
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UISupportedInterfaceOrientations~ipad:
