@@ -121,6 +121,7 @@ private extension RootTabView {
             ProfileView(
                 viewModel: SettingsViewModel(preferences: appState.preferences),
                 debts: appState.debts,
+                payments: appState.payments,
                 notificationScheduler: notificationScheduler
             ) { preferences in
                 appState.savePreferences(preferences)

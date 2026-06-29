@@ -216,6 +216,10 @@
 "profile.planning.subtitle" = "Choose defaults used across planning views.";
 "profile.strategy" = "Strategy";
 "profile.currency" = "Currency";
+"profile.export.title" = "Export";
+"profile.export.subtitle" = "Create local CSV files for your own records.";
+"profile.export.debts" = "Export debts CSV";
+"profile.export.payments" = "Export payments CSV";
 "profile.notifications.title" = "Notifications";
 "profile.notifications.subtitle" = "Reminder switches are stored locally.";
 "profile.notifications.master" = "Enable notifications";

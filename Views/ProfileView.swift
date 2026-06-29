@@ -4,9 +4,12 @@ public struct ProfileView: View {
     @State private var viewModel: SettingsViewModel
     @State private var errorMessage: String?
     @State private var infoSheet: ProfileInfoSheet?
+    @State private var debtExportURL: URL?
+    @State private var paymentExportURL: URL?
 
     private let currencyCodes = ["USD", "HKD", "CNY", "EUR", "GBP"]
     private let debts: [Debt]
+    private let payments: [Payment]
     private let notificationPlanner: LocalNotificationPlanning
     private let notificationScheduler: LocalNotificationScheduling?
     private let onPreferencesChanged: (UserPreferences) -> Void
@@ -14,12 +17,14 @@ public struct ProfileView: View {
     public init(
         viewModel: SettingsViewModel = SettingsViewModel(),
         debts: [Debt] = SampleData.debts,
+        payments: [Payment] = [],
         notificationPlanner: LocalNotificationPlanning = LocalNotificationPlanner(),
         notificationScheduler: LocalNotificationScheduling? = nil,
         onPreferencesChanged: @escaping (UserPreferences) -> Void = { _ in }
     ) {
         self._viewModel = State(initialValue: viewModel)
         self.debts = debts
+        self.payments = payments
         self.notificationPlanner = notificationPlanner
         self.notificationScheduler = notificationScheduler
         self.onPreferencesChanged = onPreferencesChanged
@@ -32,6 +37,7 @@ public struct ProfileView: View {
                 localSummary
                 planningPreferences
                 notificationPreferences
+                exportSection
                 privacyNotice
                 legalLinks
             }
@@ -49,6 +55,9 @@ public struct ProfileView: View {
         }
         .sheet(item: $infoSheet) { sheet in
             ProfileInfoDetailView(sheet: sheet)
+        }
+        .task(id: exportRefreshID) {
+            prepareExportFiles()
         }
     }
 
@@ -154,6 +163,46 @@ public struct ProfileView: View {
         .clipShape(RoundedRectangle(cornerRadius: DebtFlowSpacing.cardRadius, style: .continuous))
     }
 
+    private var exportSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader("profile.export.title", subtitle: "profile.export.subtitle")
+
+            if let debtExportURL {
+                ShareLink(item: debtExportURL) {
+                    exportButtonLabel("profile.export.debts", iconName: "creditcard.fill")
+                }
+                .buttonStyle(.plain)
+            }
+
+            if let paymentExportURL {
+                ShareLink(item: paymentExportURL) {
+                    exportButtonLabel("profile.export.payments", iconName: "doc.text.fill")
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(DebtFlowSpacing.cardPadding)
+        .background(DebtFlowColors.cardBackground)
+        .clipShape(RoundedRectangle(cornerRadius: DebtFlowSpacing.cardRadius, style: .continuous))
+    }
+
+    private func exportButtonLabel(_ title: LocalizedStringKey, iconName: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: iconName)
+                .foregroundStyle(DebtFlowColors.primaryPurple)
+                .frame(width: 30, height: 30)
+                .background(DebtFlowColors.softPurple.opacity(0.18), in: Circle())
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(DebtFlowColors.deepNavy)
+            Spacer()
+            Image(systemName: "square.and.arrow.up")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(DebtFlowColors.mutedText)
+        }
+        .contentShape(Rectangle())
+    }
+
     private var legalLinks: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader("profile.legal.title", subtitle: "profile.legal.subtitle")
@@ -203,6 +252,19 @@ public struct ProfileView: View {
                     errorMessage = error.localizedDescription
                 }
             }
+        }
+    }
+
+    private var exportRefreshID: String {
+        "\(debts.map(\.updatedAt).map(\.timeIntervalSince1970))-\(payments.map(\.id))"
+    }
+
+    private func prepareExportFiles() {
+        do {
+            debtExportURL = try CSVExportFileWriter.writeDebtExport(debts)
+            paymentExportURL = try CSVExportFileWriter.writePaymentExport(payments, debts: debts)
+        } catch {
+            errorMessage = error.localizedDescription
         }
     }
 

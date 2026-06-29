@@ -216,6 +216,10 @@
 "profile.planning.subtitle" = "选择计划页面使用的默认设置。";
 "profile.strategy" = "策略";
 "profile.currency" = "货币";
+"profile.export.title" = "导出";
+"profile.export.subtitle" = "生成本地 CSV 文件，方便你自行保存。";
+"profile.export.debts" = "导出债务 CSV";
+"profile.export.payments" = "导出还款 CSV";
 "profile.notifications.title" = "通知";
 "profile.notifications.subtitle" = "提醒开关会保存在本地。";
 "profile.notifications.master" = "启用通知";

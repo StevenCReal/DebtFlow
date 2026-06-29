@@ -65,6 +65,35 @@ public enum CSVExporter {
     }
 }
 
+public enum CSVExportFileWriter {
+    public static func writeDebtExport(_ debts: [Debt], directoryURL: URL = FileManager.default.temporaryDirectory) throws -> URL {
+        try write(
+            CSVExporter.exportDebts(debts),
+            fileName: "debtflow-debts.csv",
+            directoryURL: directoryURL
+        )
+    }
+
+    public static func writePaymentExport(
+        _ payments: [Payment],
+        debts: [Debt],
+        directoryURL: URL = FileManager.default.temporaryDirectory
+    ) throws -> URL {
+        try write(
+            CSVExporter.exportPayments(payments, debts: debts),
+            fileName: "debtflow-payments.csv",
+            directoryURL: directoryURL
+        )
+    }
+
+    private static func write(_ csv: String, fileName: String, directoryURL: URL) throws -> URL {
+        try FileManager.default.createDirectory(at: directoryURL, withIntermediateDirectories: true)
+        let fileURL = directoryURL.appendingPathComponent(fileName)
+        try csv.data(using: .utf8)?.write(to: fileURL, options: [.atomic])
+        return fileURL
+    }
+}
+
 private extension Double {
     var formattedForCSV: String {
         formatted(.number.precision(.fractionLength(0...2)).grouping(.never))

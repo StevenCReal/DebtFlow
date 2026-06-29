@@ -67,4 +67,25 @@ struct CSVExporterTests {
         #expect(debtCSV.contains("\"Card, \"\"Travel\"\"\""))
         #expect(paymentCSV.contains("\"line one\nline, \"\"two\"\"\""))
     }
+
+    @Test
+    func fileWriterCreatesDebtAndPaymentCSVFiles() throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("DebtFlowCSVTests")
+            .appendingPathComponent(UUID().uuidString)
+        let payment = Payment(
+            debtId: SampleData.debts[0].id,
+            amount: 125,
+            date: Date(timeIntervalSince1970: 500),
+            paymentType: .extra
+        )
+
+        let debtURL = try CSVExportFileWriter.writeDebtExport(SampleData.debts, directoryURL: directory)
+        let paymentURL = try CSVExportFileWriter.writePaymentExport([payment], debts: SampleData.debts, directoryURL: directory)
+
+        #expect(debtURL.lastPathComponent == "debtflow-debts.csv")
+        #expect(paymentURL.lastPathComponent == "debtflow-payments.csv")
+        #expect(try String(contentsOf: debtURL, encoding: .utf8).contains("Chase Card"))
+        #expect(try String(contentsOf: paymentURL, encoding: .utf8).contains("125"))
+    }
 }
