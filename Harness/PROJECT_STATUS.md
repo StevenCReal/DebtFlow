@@ -1,8 +1,8 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: V1.1-011 complete  
-Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review complete; Quick Payment Recording complete; Plan Assumptions complete; Scenario Comparison service complete; Scenario Comparison UI queued  
+Current task: V1.1-012 complete  
+Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review complete; Quick Payment Recording complete; Plan Assumptions complete; Scenario Comparison complete; Backup Export queued  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 66 tests passing  
 Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.1 UX polish complete; Monthly Review implemented; Quick Payment Recording implemented
@@ -72,7 +72,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 | Monthly Review | done |
 | Quick Payment Recording | done |
 | Plan Assumptions | done |
-| Scenario Comparison | service done; UI queued |
+| Scenario Comparison | done |
 | Backup / Restore / Import | queued |
 | v1.1 localization polish | queued |
 | Dashboard/Plan clarity polish | done |
@@ -114,10 +114,10 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-V1.1-011 added Scenario Comparison domain service and tests for current, conservative, aggressive, and custom scenarios.
+V1.1-012 added Scenario Comparison UI, Plan Compare action, localized copy, and estimate disclaimer.
 
 ## Last Human Feedback Summary
-Human approved continuing yellow and red tasks today. V1.1-011 proceeded as a yellow domain logic task and passed tests/build.
+Human approved continuing yellow and red tasks today. V1.1-012 proceeded as a yellow UI implementation task and passed tests/build.
 
 ## Next Recommended Action
-Next recommended action is V1.1-012 Scenario Comparison UI.
+Next recommended action is V1.1-013 JSON Backup Export.

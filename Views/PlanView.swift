@@ -5,6 +5,7 @@ public struct PlanView: View {
     @State private var isShowingSimulation = false
     @State private var isRecordingPayment = false
     @State private var isShowingQuickPayment = false
+    @State private var isShowingScenarioComparison = false
     private let currencyCode: String
     private let payments: [Payment]
     private let simulationScenario: SimulationScenario?
@@ -83,6 +84,17 @@ public struct PlanView: View {
                 viewModel.updateDebts(debts)
                 onPaymentRecorded(debts, payments)
             }
+        }
+        .sheet(isPresented: $isShowingScenarioComparison) {
+            ScenarioComparisonView(
+                results: ScenarioComparisonService.compare(
+                    debts: viewModel.debts,
+                    cashFlow: viewModel.cashFlow,
+                    strategy: viewModel.selectedStrategy,
+                    customScenario: simulationScenario
+                ),
+                currencyCode: currencyCode
+            )
         }
     }
 
@@ -241,6 +253,9 @@ public struct PlanView: View {
                 }
                 actionButton("quickPayment.plan.action", iconName: "bolt.circle") {
                     isShowingQuickPayment = true
+                }
+                actionButton("scenario.plan.action", iconName: "rectangle.3.group") {
+                    isShowingScenarioComparison = true
                 }
                 actionButton("plan.actions.record", iconName: "plus.circle") {
                     isRecordingPayment = true

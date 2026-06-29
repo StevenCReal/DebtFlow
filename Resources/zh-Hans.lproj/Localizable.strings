@@ -265,6 +265,27 @@
 "quickPayment.payCustom" = "保存自定义";
 "quickPayment.plan.action" = "快速还款";
 
+"scenario.navTitle" = "场景";
+"scenario.done" = "完成";
+"scenario.title" = "场景对比";
+"scenario.subtitle" = "基于同一组本地输入，对比预计还清结果。";
+"scenario.plan.action" = "对比";
+"scenario.current" = "当前";
+"scenario.current.subtitle" = "基于已保存输入的当前计划。";
+"scenario.conservative" = "保守";
+"scenario.conservative.subtitle" = "在还款前保留更多现金储备。";
+"scenario.aggressive" = "积极";
+"scenario.aggressive.subtitle" = "本月投入更多金额还债。";
+"scenario.custom" = "自定义";
+"scenario.custom.subtitle" = "如果有最近的模拟设置，会使用该设置。";
+"scenario.months" = "月数";
+"scenario.available" = "可用";
+"scenario.interest" = "利息";
+"scenario.extra" = "额外";
+"scenario.reserve" = "储备";
+"scenario.minimum" = "最低";
+"scenario.disclaimer" = "场景结果只是规划估算。实际还清时间和利息可能会变化。";
+
 "milestones.title" = "里程碑";
 "milestones.subtitle" = "跟踪有意义的进展，但不把估算当成承诺。";
 "milestones.summary.title" = "进度里程碑";

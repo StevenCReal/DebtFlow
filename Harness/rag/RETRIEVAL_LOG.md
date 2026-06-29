@@ -319,3 +319,13 @@ Key context extracted: `RepaymentPlanner.createPlan` already supports strategy, 
 Missing context: UI presentation is deferred to V1.1-012.  
 Confidence: high  
 Next action: Start Scenario Comparison UI.
+
+Date: 2026-06-29  
+Task ID: V1.1-012  
+Agent: UI Engineer Agent  
+Retrieved files: Scenario Comparison service/tests, `PlanView.swift`, `SimulationView.swift`, design system, localization resources, and app-shell tests.  
+Reason for retrieval: Add UI for tested scenario comparison outputs.  
+Key context extracted: Plan can present scenario comparison as a sheet; scenario logic should remain in `ScenarioComparisonService`; copy must stay estimate-oriented.  
+Missing context: Manual visual review remains pending.  
+Confidence: high  
+Next action: Start JSON Backup Export.

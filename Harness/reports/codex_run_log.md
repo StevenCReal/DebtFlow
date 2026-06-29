@@ -867,3 +867,31 @@ Risks: UI must label outputs as estimates and avoid certainty claims
 Token/cost: Estimated; acceptable  
 Can continue automatically: Yes under today's approval, subject to per-task gates  
 Next: V1.1-012
+
+## 2026-06-29 - V1.1-012
+
+Agent Run Report  
+Phase: Phase 23 implementation  
+Task ID: V1.1-012  
+Owner: UI Engineer Agent  
+Risk: Yellow  
+Files changed: ScenarioComparisonView, PlanView, localization, app-shell test, Xcode project, and harness records  
+Implemented: Scenario Comparison UI and Plan Compare action  
+Verification: `swift test` passed with 66 tests; generic iOS Simulator Xcode build passed  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Manual visual review remains recommended  
+Human review: User approved continuing yellow/red tasks today  
+Next: V1.1-013 JSON Backup Export
+
+Manager Report  
+Phase: Phase 23 implementation  
+Task: V1.1-012  
+Work board: V1.1-012 complete; V1.1-013 queued  
+Subagents: UI Engineer responsibility applied  
+Blocked: Restore remains proposal-only/red in V1.1-014  
+Decisions: Use Plan sheet for comparison; keep all comparison math in tested service  
+Risks: Backup export must warn about sensitive local data  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes under today's approval, subject to per-task gates  
+Next: V1.1-013

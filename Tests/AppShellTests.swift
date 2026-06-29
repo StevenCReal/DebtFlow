@@ -30,6 +30,11 @@ struct AppShellTests {
             viewModel: PaymentRecordingViewModel(debts: SampleData.debts, payments: []),
             recommendations: RepaymentPlanner.createPlan(debts: SampleData.debts, cashFlow: SampleData.cashFlow, strategy: .avalanche).recommendations
         )
+        _ = ScenarioComparisonView(results: ScenarioComparisonService.compare(
+            debts: SampleData.debts,
+            cashFlow: SampleData.cashFlow,
+            strategy: .avalanche
+        ))
         _ = MonthlyReviewView(viewModel: MonthlyReviewViewModel(
             debts: SampleData.debts,
             cashFlow: SampleData.cashFlow,

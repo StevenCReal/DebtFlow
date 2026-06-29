@@ -265,6 +265,27 @@
 "quickPayment.payCustom" = "Save custom";
 "quickPayment.plan.action" = "Quick pay";
 
+"scenario.navTitle" = "Scenarios";
+"scenario.done" = "Done";
+"scenario.title" = "Scenario Comparison";
+"scenario.subtitle" = "Compare estimated payoff outcomes from the same local inputs.";
+"scenario.plan.action" = "Compare";
+"scenario.current" = "Current";
+"scenario.current.subtitle" = "Your current plan based on saved inputs.";
+"scenario.conservative" = "Conservative";
+"scenario.conservative.subtitle" = "Keeps more cash in reserve before debt payments.";
+"scenario.aggressive" = "Aggressive";
+"scenario.aggressive.subtitle" = "Adds more money toward debt this month.";
+"scenario.custom" = "Custom";
+"scenario.custom.subtitle" = "Uses the last simulation settings when available.";
+"scenario.months" = "Months";
+"scenario.available" = "Available";
+"scenario.interest" = "Interest";
+"scenario.extra" = "Extra";
+"scenario.reserve" = "Reserve";
+"scenario.minimum" = "Minimum";
+"scenario.disclaimer" = "Scenario results are estimates for planning. Actual payoff timing and interest may vary.";
+
 "milestones.title" = "Milestones";
 "milestones.subtitle" = "Track meaningful progress without turning estimates into promises.";
 "milestones.summary.title" = "Progress Milestones";

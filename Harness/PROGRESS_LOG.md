@@ -239,3 +239,11 @@ What changed: Added Scenario Comparison result model and service for current, co
 Verification: `swift test` passed with 66 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
 Decision: V1.1-011 passes Manager gate.  
 Next: V1.1-012 Scenario Comparison UI.
+
+Date: 2026-06-29  
+Phase: Phase 23 implementation  
+Task: V1.1-012  
+What changed: Added Scenario Comparison SwiftUI sheet, Plan Compare action, localized copy, shell coverage, and estimate disclaimer.  
+Verification: `swift test` passed with 66 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
+Decision: V1.1-012 passes Manager gate.  
+Next: V1.1-013 JSON Backup Export.
