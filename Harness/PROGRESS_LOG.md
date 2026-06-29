@@ -263,3 +263,11 @@ What changed: Created JSON Restore proposal with preview flow, validation rules,
 Verification: Documentation review completed; no restore implementation added.  
 Decision: V1.1-014 passes as proposal-only red task.  
 Next: V1.1-015 localization terminology memory.
+
+Date: 2026-06-29  
+Phase: Phase 25 localization  
+Task: V1.1-015  
+What changed: Created localization terminology memory for core product terms, v1.1 features, strategy terms, and tone rules.  
+Verification: Documentation review completed.  
+Decision: V1.1-015 passes.  
+Next: V1.1-016 Chinese UX copy review.
