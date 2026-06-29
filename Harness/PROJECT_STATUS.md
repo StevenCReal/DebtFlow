@@ -1,7 +1,7 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: P19-002 partial simulator walkthrough  
+Current task: P19-002 complete; P19-003 next  
 Work board status: v1.1 local development milestone complete; external release not approved  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 68 tests passing  
@@ -36,7 +36,6 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Phase 26 v1.1 Regression and Release Review
 
 ## Pending Post-v1.1 Tasks
-- Manual simulator walkthrough and screenshot pack
 - Screenshot-backed user guide update
 - Localization and Dynamic Type visual audit
 - Notification delivery verification
@@ -104,13 +103,13 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - `swift test`: 68 tests in 12 suites passing.
 - `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet`: passing.
 - Concrete simulator build/install/launch verified on iOS 26.5 iPhone 17.
+- P19-002 UI screenshot harness passed on iPhone 17 iOS 26.5 and generated 16 screenshots under `/tmp/debtflow-screenshots/v1_1_ui_tests`.
 - Screenshots captured:
   - `/tmp/debtflow-screenshots/debtflow-launch-app.png`
   - `/tmp/debtflow-screenshots/debtflow-dashboard-padding-wait.png`
 
 ## Known Issues
-- Full manual walkthrough screenshots are not complete for every screen.
-- P19-002 partial simulator walkthrough verified onboarding, Dashboard, Plan CTA/strategy explanation, and Monthly Review. Quick Payment, Scenario Comparison, Backup Export, and full tab coverage remain pending.
+- Real-device walkthrough screenshots are not complete.
 - Multi-currency debt planning is not implemented; V1.1-019 defines the required model and gates before calculation changes.
 - SwiftData integration remains unevaluated; current persistence uses local Codable JSON stores.
 - App Store/TestFlight packaging, signing, provisioning, and store metadata are out of scope until a separate red approval.
@@ -123,10 +122,10 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-P19-002 partial simulator walkthrough completed for launch/onboarding, Dashboard, Plan CTA/strategy explanation, and Monthly Review. The task remains open for missing tab/sheet coverage.
+P19-002 simulator walkthrough and screenshot pack completed through a repeatable UI test harness. 16 screenshots cover Dashboard, Plan strategies/actions, Quick Payment, Scenario Comparison, Monthly Review, tabs, and Profile export.
 
 ## Last Human Feedback Summary
 Human approved continuing yellow and red tasks today. V1.1-018 proceeded as a red report task; no external release was performed.
 
 ## Next Recommended Action
-Next recommended action is either grant GUI click access for full manual screenshots or add a dedicated UI screenshot harness, then finish P19-002.
+Next recommended action is P19-003: update the illustrated user guide with the v1.1 screenshot pack and operation hints.

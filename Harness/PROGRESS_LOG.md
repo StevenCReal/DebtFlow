@@ -303,3 +303,11 @@ What changed: Ran a partial iPhone 17 iOS 26.5 simulator walkthrough and capture
 Verification: Xcode build succeeded; app installed/launched on simulator; 10 screenshots captured under `/tmp/debtflow-screenshots/v1_1_walkthrough`.  
 Decision: Partial pass. Keep P19-002 open because Quick Payment, Scenario Comparison, Backup Export, and full-tab coverage are still missing.  
 Next: Use GUI click access or a dedicated UI screenshot harness to complete remaining screenshots.
+
+Date: 2026-06-29  
+Phase: Post-v1.1 QA  
+Task: P19-002  
+What changed: Added a repeatable Xcode UI screenshot harness and completed the v1.1 simulator screenshot pack with 16 screenshots.  
+Verification: `xcodebuild test -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'platform=iOS Simulator,id=9A37B991-51F1-40DF-8F1F-7CFDB42B79FB' -derivedDataPath /tmp/DebtFlowUITestDerivedData -only-testing:DebtFlowUITests/DebtFlowScreenshotUITests/testV11ScreenshotWalkthrough -quiet` passed; `swift test` passed with 68 tests.  
+Decision: P19-002 passes and is complete for simulator screenshot coverage.  
+Next: P19-003 illustrated user guide update.

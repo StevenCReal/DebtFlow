@@ -27,6 +27,7 @@
 		4F3E78FF20C195F592C6BB04 /* MonthlyReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAAEA1436A232A726E35F055 /* MonthlyReview.swift */; };
 		51608618C0E68C8276DFDEB5 /* DebtFlowIOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83366E98AB7F917E6B930AD7 /* DebtFlowIOSApp.swift */; };
 		51642C23A6A0AB11101C2D34 /* CSVExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B07D8A2406AB12EFAFDA6C2A /* CSVExporterTests.swift */; };
+		5195102D8F16FC6E8748852F /* DebtFlowScreenshotUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96607F44CC3096F44F759EC6 /* DebtFlowScreenshotUITests.swift */; };
 		62B7ED13799539CB349BC21B /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D63CF9B777B325C2230C80BE /* DashboardView.swift */; };
 		62FDA46888721C5A830473CF /* AppShellTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 515D174900B06121F1FA0E02 /* AppShellTests.swift */; };
 		662040C354912299D91797B3 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C35810B7B98E1DE6F291D93 /* OnboardingView.swift */; };
@@ -68,6 +69,13 @@
 			remoteGlobalIDString = E3A26479B36FE25D97D9FB6F;
 			remoteInfo = DebtFlow;
 		};
+		B24F04311E1D942ED0CAF2A3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A4D36C82006EC8280362994 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E3A26479B36FE25D97D9FB6F;
+			remoteInfo = DebtFlow;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
@@ -98,6 +106,7 @@
 		8B16A9D610576D7C2A95E425 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		94232DA65606F305FF658517 /* PaymentStatusService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentStatusService.swift; sourceTree = "<group>"; };
 		96314B221B3B2EC6B46A9928 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		96607F44CC3096F44F759EC6 /* DebtFlowScreenshotUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtFlowScreenshotUITests.swift; sourceTree = "<group>"; };
 		9AA02C67522AE5E6B4A0E5EE /* DebtPaymentStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtPaymentStatus.swift; sourceTree = "<group>"; };
 		A48E14706171A35EDF24E9CA /* NotificationSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSchedulerTests.swift; sourceTree = "<group>"; };
 		B07D8A2406AB12EFAFDA6C2A /* CSVExporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVExporterTests.swift; sourceTree = "<group>"; };
@@ -115,6 +124,7 @@
 		DCD6CEF1EBEF86DB2F6FA17B /* PlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanView.swift; sourceTree = "<group>"; };
 		DD134BD562B168DAB476C008 /* ScenarioComparisonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioComparisonTests.swift; sourceTree = "<group>"; };
 		E362431479DB733D6994E3B2 /* FormatterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormatterTests.swift; sourceTree = "<group>"; };
+		E669B6CBD99290E63DBDFAEB /* DebtFlowUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DebtFlowUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E8ED33F33458250682374E71 /* ViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelTests.swift; sourceTree = "<group>"; };
 		EA39D160CB3B4EE23ED892C7 /* BackupExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupExporter.swift; sourceTree = "<group>"; };
 		EB5581A789BA17825261C2D2 /* DebtFlowBackup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtFlowBackup.swift; sourceTree = "<group>"; };
@@ -184,6 +194,7 @@
 			children = (
 				C58CE4915563F0F94AC48688 /* DebtFlow.app */,
 				72F4FB4A6FE7807770E1F802 /* DebtFlowTests.xctest */,
+				E669B6CBD99290E63DBDFAEB /* DebtFlowUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -206,6 +217,7 @@
 				664478B5E42BB2D13905D860 /* Resources */,
 				C3420D9C100A93B724E566B2 /* Services */,
 				022590CAEC6091E6458B0517 /* Tests */,
+				671EF0C1DE56B79C32A7172A /* UITests */,
 				6A549F5D7E32C831B905D3E6 /* ViewModels */,
 				13DE64338213D6AD68F21879 /* Views */,
 				3100819BF1D665CD4D590C64 /* Products */,
@@ -218,6 +230,14 @@
 				9B46DBC73EBB03E80B8316F5 /* Localizable.strings */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		671EF0C1DE56B79C32A7172A /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				96607F44CC3096F44F759EC6 /* DebtFlowScreenshotUITests.swift */,
+			);
+			path = UITests;
 			sourceTree = "<group>";
 		};
 		6A549F5D7E32C831B905D3E6 /* ViewModels */ = {
@@ -306,6 +326,24 @@
 			productReference = 72F4FB4A6FE7807770E1F802 /* DebtFlowTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		68D4AF2909A16BD670434C91 /* DebtFlowUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6119151C5C8326405B9F826B /* Build configuration list for PBXNativeTarget "DebtFlowUITests" */;
+			buildPhases = (
+				6E3C55D139A4438F16FACA02 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A380E099854C287B3EF5679 /* PBXTargetDependency */,
+			);
+			name = DebtFlowUITests;
+			packageProductDependencies = (
+			);
+			productName = DebtFlowUITests;
+			productReference = E669B6CBD99290E63DBDFAEB /* DebtFlowUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		E3A26479B36FE25D97D9FB6F /* DebtFlow */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 59A88C576C1A1EFEE0173629 /* Build configuration list for PBXNativeTarget "DebtFlow" */;
@@ -336,6 +374,10 @@
 					0704341D26B79276D88CECBE = {
 						DevelopmentTeam = "";
 					};
+					68D4AF2909A16BD670434C91 = {
+						DevelopmentTeam = "";
+						TestTargetID = E3A26479B36FE25D97D9FB6F;
+					};
 					E3A26479B36FE25D97D9FB6F = {
 						DevelopmentTeam = 92ADYB9LJW;
 						ProvisioningStyle = Automatic;
@@ -359,6 +401,7 @@
 			targets = (
 				E3A26479B36FE25D97D9FB6F /* DebtFlow */,
 				0704341D26B79276D88CECBE /* DebtFlowTests */,
+				68D4AF2909A16BD670434C91 /* DebtFlowUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -420,6 +463,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		6E3C55D139A4438F16FACA02 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5195102D8F16FC6E8748852F /* DebtFlowScreenshotUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BC4BCBD2F6091DCB36F1BAB5 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -446,6 +497,11 @@
 			isa = PBXTargetDependency;
 			target = E3A26479B36FE25D97D9FB6F /* DebtFlow */;
 			targetProxy = 1402A2E8075CFA8941698B7F /* PBXContainerItemProxy */;
+		};
+		5A380E099854C287B3EF5679 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E3A26479B36FE25D97D9FB6F /* DebtFlow */;
+			targetProxy = B24F04311E1D942ED0CAF2A3 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -553,6 +609,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -569,6 +626,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -661,6 +719,40 @@
 			};
 			name = Release;
 		};
+		8535DF825B207B44D9407EDD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.DebtFlowUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DebtFlow;
+			};
+			name = Release;
+		};
+		D3D2AB036D99AC7955EBD435 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.DebtFlowUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DebtFlow;
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -669,6 +761,15 @@
 			buildConfigurations = (
 				3EDDDB9473D78DF8189BDA66 /* Debug */,
 				7C426D54DFC33C23CAB4BFA7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6119151C5C8326405B9F826B /* Build configuration list for PBXNativeTarget "DebtFlowUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D3D2AB036D99AC7955EBD435 /* Debug */,
+				8535DF825B207B44D9407EDD /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

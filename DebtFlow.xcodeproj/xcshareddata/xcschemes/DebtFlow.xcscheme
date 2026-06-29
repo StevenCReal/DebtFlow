@@ -50,6 +50,17 @@
                ReferencedContainer = "container:DebtFlow.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "68D4AF2909A16BD670434C91"
+               BuildableName = "DebtFlowUITests.xctest"
+               BlueprintName = "DebtFlowUITests"
+               ReferencedContainer = "container:DebtFlow.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

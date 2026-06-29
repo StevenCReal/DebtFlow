@@ -24,6 +24,7 @@ let package = Package(
                 "project.yml",
                 "Resources",
                 "Tests",
+                "UITests",
             ],
             sources: ["App", "Models", "Services", "Persistence", "ViewModels", "Views"],
             resources: [
