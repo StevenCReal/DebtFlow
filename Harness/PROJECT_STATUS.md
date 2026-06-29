@@ -1,8 +1,8 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: V1.1-020 complete  
-Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; first user-feedback polish task complete; v1.1 feature work still queued  
+Current task: V1.1-019 complete  
+Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; user-feedback polish and multi-currency design complete; v1.1 feature work still queued  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 51 tests passing  
 Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.1 UX polish started; v1.1 feature implementation not started
@@ -76,7 +76,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 | Backup / Restore / Import | queued |
 | v1.1 localization polish | queued |
 | Dashboard/Plan clarity polish | done |
-| Multi-currency planning model | queued |
+| Multi-currency planning model | done, proposal only |
 
 ## Post-P18 Local Polish Completed
 - Shared local app state wired through Dashboard, Plan, Accounts, Milestones, and Profile.
@@ -97,7 +97,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 
 ## Known Issues
 - Full manual walkthrough screenshots are not complete for every screen.
-- Multi-currency debt planning is not implemented; v1.1 now tracks a separate design task before any calculation changes.
+- Multi-currency debt planning is not implemented; V1.1-019 defines the required model and gates before calculation changes.
 - SwiftData integration remains unevaluated; current persistence uses local Codable JSON stores.
 - App Store/TestFlight packaging, signing, provisioning, and store metadata are out of scope until a separate red approval.
 - Notification delivery needs deeper real-device verification.
@@ -109,10 +109,10 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-V1.1-020 completed a targeted local UX polish pass for user-reported issues: branded launch screen, time-aware Dashboard greeting, working Dashboard plan CTA, and clearer Plan strategy explanations. Multi-currency was recorded as a design task, not partially implemented.
+V1.1-019 completed the multi-currency planning model proposal. The decision is to support per-debt currencies, one base planning currency, locally stored manual exchange rates, estimate-only conversion copy, and no live FX dependency in v1.1.
 
 ## Last Human Feedback Summary
-Human reported five product issues after running the app: launch white screen, incorrect afternoon greeting, multi-currency need, inert Dashboard plan CTA, and unclear strategy behavior. Human approved proceeding with local polish.
+Human approved continuing yellow and red tasks today. V1.1-019 proceeded as a yellow planning task; no app calculation implementation was performed.
 
 ## Next Recommended Action
-Next recommended action is either V1.1-019 multi-currency planning design, or return to the planned Phase 20 Monthly Review context pack before feature implementation.
+Next recommended action is to return to the planned Phase 20 Monthly Review context pack before feature implementation, or create a separate gated implementation task for multi-currency model changes.

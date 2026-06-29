@@ -175,3 +175,11 @@ What changed: Added a branded launch screen, time-aware Dashboard greeting, work
 Verification: `swift test` passed with 51 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
 Decision: V1.1-020 passes Manager gate; multi-currency remains queued for V1.1-019 design before implementation.  
 Next: Simulator visual review, then choose either V1.1-019 multi-currency planning or Phase 20 Monthly Review.
+
+Date: 2026-06-29  
+Phase: v1.1 planning  
+Task: V1.1-019  
+What changed: Created the multi-currency planning model proposal covering per-debt currency, base currency, manual exchange rates, missing-rate states, aggregation behavior, safety copy, migration defaults, and implementation sequencing.  
+Verification: Documentation review completed; no app calculation code changed.  
+Decision: V1.1-019 passes Manager gate as proposal-only work.  
+Next: Start Phase 20 Monthly Review context pack, or create a separate gated multi-currency implementation task from the proposal.

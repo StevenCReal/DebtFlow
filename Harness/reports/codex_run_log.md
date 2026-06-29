@@ -643,3 +643,31 @@ Risks: Launch screen and copy need visual confirmation on the user's simulator/d
 Token/cost: Estimated; acceptable  
 Can continue automatically: Yes for yellow local polish/planning already approved; red release/restore tasks remain blocked  
 Next: Confirm visually in simulator and proceed with selected v1.1 planning/feature task
+
+## 2026-06-29 - V1.1-019
+
+Agent Run Report  
+Phase: v1.1 planning  
+Task ID: V1.1-019  
+Owner: Product Architect Agent / Domain Logic Agent  
+Risk: Yellow  
+Files changed: Multi-currency proposal, context pack, Manager review, eval, status, roadmap, risk register, product decisions, feedback, logs, and token records  
+Implemented: Proposal only; no app calculation or persistence implementation  
+Verification: Documentation review completed against current models, planner, view models, and formatter usage  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Implementation will require separate tests and migration handling  
+Human review: User approved continuing yellow/red tasks today  
+Next: Phase 20 Monthly Review context pack or a new gated multi-currency implementation task
+
+Manager Report  
+Phase: v1.1 planning  
+Task: V1.1-019  
+Work board: V1.1-019 complete; Phase 20 feature work still queued  
+Subagents: Product Architect and Domain Logic responsibilities applied  
+Blocked: Multi-currency implementation remains blocked until a separate implementation task is opened and tested  
+Decisions: Multi-currency is manual-assumption, local-first, base-currency planning; no live FX in v1.1  
+Risks: Persistence migration and planner conversion are yellow; destructive restore/import behavior remains red  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes for approved yellow/red tasks today, while still honoring per-task gates  
+Next: Start Phase 20 Monthly Review or multi-currency implementation planning

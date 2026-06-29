@@ -239,3 +239,13 @@ Key context extracted: Dashboard CTA can switch tabs through RootTabView; strate
 Missing context: Exact multi-currency exchange-rate policy and aggregation behavior remain undefined.  
 Confidence: high  
 Next action: Complete V1.1-020 after tests/build; plan multi-currency separately as V1.1-019.
+
+Date: 2026-06-29  
+Task ID: V1.1-019  
+Agent: Product Architect Agent / Domain Logic Agent  
+Retrieved files: `AGENTS.md`, project status, work board, v1.1 risk register, `Models/DebtFlowModels.swift`, `Services/RepaymentPlanner.swift`, `ViewModels/AppViewModels.swift`, currency formatter usages, v1.1 scope proposal, product decisions, and feedback log.  
+Reason for retrieval: Design multi-currency support around the real single-currency model and planner boundaries.  
+Key context extracted: Existing `currencyCode` is display/base preference only; debts, cash flow, payments, planner inputs, and aggregates lack per-record currency. Mixed-currency support must add model fields, conversion rules, missing-rate states, migration defaults, and tests.  
+Missing context: No user-specific preferred base currency policy beyond the current profile setting.  
+Confidence: high  
+Next action: Use the proposal to create a separate implementation task if multi-currency is prioritized.

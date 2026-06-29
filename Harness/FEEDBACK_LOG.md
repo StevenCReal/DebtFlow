@@ -26,3 +26,12 @@ Severity: high
 Requested change: Use the complete brief as the second-stage source of truth.  
 Manager Agent response: Read the full brief, aligned Phase 19 records, removed premature Phase 20 implementation drafts from the uncommitted changes, and preserved the stop-after-Phase-19 rule.  
 Status: resolved
+
+Date: 2026-06-29  
+Phase: v1.1 local polish/planning  
+Task ID: V1.1-019  
+Feedback: User approved continuing yellow and red tasks today after the app feedback pass.  
+Severity: medium  
+Requested change: Continue queued v1.1 work.  
+Manager Agent response: Started with V1.1-019 multi-currency planning because mixed-currency support was a user-reported correctness risk.  
+Status: resolved

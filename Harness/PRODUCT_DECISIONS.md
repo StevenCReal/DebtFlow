@@ -31,3 +31,11 @@ Options considered: Continue the premature Phase 20 Monthly Review draft; realig
 Final decision: Realign harness records to the complete brief, remove premature Phase 20 implementation drafts, and wait for explicit continuation before Phase 20.  
 Human approval status: Complete brief supplied by user on 2026-06-29.  
 Follow-up tasks: When the user says continue, start Phase 20 Monthly Review with Manager review and context pack.
+
+Date: 2026-06-29  
+Decision: Treat multi-currency as a modeled planning feature, not a display-only formatter change.  
+Context: User reported that CNY and HKD may be used at the same time. Existing app data has one global display currency and raw amount fields with no per-record currency.  
+Options considered: Change only the displayed currency symbol; add per-debt currency with manual exchange-rate assumptions; add live exchange-rate fetching.  
+Final decision: Use per-debt currency, one base planning currency, locally stored manual exchange rates, and estimate-only copy. Do not fetch live rates in v1.1.  
+Human approval status: User approved continuing yellow/red tasks on 2026-06-29.  
+Follow-up tasks: Create a separate gated implementation task if multi-currency is prioritized before Phase 20.

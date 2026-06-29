@@ -16,6 +16,7 @@
 14. Phase 24: Backup, Restore, and Import.
 15. Phase 25: Localization and Copy Polish.
 16. Phase 26: v1.1 Regression and Release Review.
+17. V1.1-019: Multi-currency planning model proposal, completed as a prerequisite for any mixed-currency implementation.
 
 ## Proposed v1.1 Tracks
 
@@ -26,7 +27,8 @@
 5. Persistence strategy evaluation, including SwiftData versus Codable JSON.
 6. Notification delivery verification.
 7. Beta feedback capture and prioritization.
+8. Multi-currency planning design and later gated implementation.
 
 ## Current Recommendation
 
-Phase 19 is complete. Per the complete v1.1 brief, stop after Phase 19 until the user directs continuation. The next implementation phase is Phase 20 Monthly Review Flow with a Manager-reviewed execution plan. Do not implement restore/overwrite, external distribution, bank sync, credit scoring, loan recommendations, backend/auth, subscriptions, or user-facing AI advisor features.
+Phase 19, V1.1-020 local polish, and V1.1-019 multi-currency planning are complete. The next implementation phase from the original roadmap is Phase 20 Monthly Review Flow with a Manager-reviewed execution plan. Multi-currency implementation should only begin as a separate gated task based on `Harness/reports/v1_1_multi_currency_planning_model.md`. Do not implement restore/overwrite, external distribution, bank sync, credit scoring, loan recommendations, backend/auth, subscriptions, or user-facing AI advisor features without the relevant gate.
