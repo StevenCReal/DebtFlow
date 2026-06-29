@@ -237,6 +237,24 @@
 "payment.unknownDebt" = "Unknown debt";
 "payment.error.title" = "Could not save payment";
 "payment.error.dismiss" = "OK";
+"payment.status.notDueYet" = "Not due yet";
+"payment.status.dueSoon" = "Due soon";
+"payment.status.minimumPaid" = "Minimum paid";
+"payment.status.extraPaid" = "Extra paid";
+"payment.status.partiallyRecorded" = "Partially recorded";
+"payment.status.notRecorded" = "Not recorded";
+
+"quickPayment.navTitle" = "Quick Payment";
+"quickPayment.title" = "Quick Payment Recording";
+"quickPayment.subtitle" = "Record minimum, recommended, or custom payments without leaving your plan.";
+"quickPayment.empty.title" = "No active debts";
+"quickPayment.empty.message" = "Add an active debt before recording a payment.";
+"quickPayment.minimum" = "Minimum %@";
+"quickPayment.payMinimum" = "Paid minimum";
+"quickPayment.payRecommended" = "Paid recommended";
+"quickPayment.customAmount" = "Custom amount";
+"quickPayment.payCustom" = "Save custom";
+"quickPayment.plan.action" = "Quick pay";
 
 "milestones.title" = "Milestones";
 "milestones.subtitle" = "Track meaningful progress without turning estimates into promises.";

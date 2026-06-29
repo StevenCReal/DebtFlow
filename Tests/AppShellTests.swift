@@ -25,6 +25,11 @@ struct AppShellTests {
         _ = PlanView()
         _ = SimulationView()
         _ = PaymentEntryView()
+        _ = PaymentStatusBadge(status: .dueSoon)
+        _ = QuickPaymentSheet(
+            viewModel: PaymentRecordingViewModel(debts: SampleData.debts, payments: []),
+            recommendations: RepaymentPlanner.createPlan(debts: SampleData.debts, cashFlow: SampleData.cashFlow, strategy: .avalanche).recommendations
+        )
         _ = MonthlyReviewView(viewModel: MonthlyReviewViewModel(
             debts: SampleData.debts,
             cashFlow: SampleData.cashFlow,

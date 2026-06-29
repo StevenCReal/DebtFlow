@@ -4,6 +4,7 @@ public struct PlanView: View {
     @State private var viewModel: PlanViewModel
     @State private var isShowingSimulation = false
     @State private var isRecordingPayment = false
+    @State private var isShowingQuickPayment = false
     private let currencyCode: String
     private let payments: [Payment]
     private let simulationScenario: SimulationScenario?
@@ -66,6 +67,16 @@ public struct PlanView: View {
         .sheet(isPresented: $isRecordingPayment) {
             PaymentEntryView(
                 viewModel: PaymentRecordingViewModel(debts: viewModel.debts, payments: payments),
+                currencyCode: currencyCode
+            ) { debts, payments in
+                viewModel.updateDebts(debts)
+                onPaymentRecorded(debts, payments)
+            }
+        }
+        .sheet(isPresented: $isShowingQuickPayment) {
+            QuickPaymentSheet(
+                viewModel: PaymentRecordingViewModel(debts: viewModel.debts, payments: payments),
+                recommendations: viewModel.plan.recommendations,
                 currencyCode: currencyCode
             ) { debts, payments in
                 viewModel.updateDebts(debts)
@@ -200,9 +211,12 @@ public struct PlanView: View {
     private var actions: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader("plan.actions.title")
-            HStack(spacing: 10) {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                 actionButton("plan.actions.simulate", iconName: "slider.horizontal.3") {
                     isShowingSimulation = true
+                }
+                actionButton("quickPayment.plan.action", iconName: "bolt.circle") {
+                    isShowingQuickPayment = true
                 }
                 actionButton("plan.actions.record", iconName: "plus.circle") {
                     isRecordingPayment = true

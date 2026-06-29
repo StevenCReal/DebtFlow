@@ -783,3 +783,31 @@ Risks: UI should be manually reviewed on phone-sized simulator for spacing and b
 Token/cost: Estimated; acceptable  
 Can continue automatically: Yes under today's approval, subject to per-task gates  
 Next: V1.1-009
+
+## 2026-06-29 - V1.1-009
+
+Agent Run Report  
+Phase: Phase 21 implementation  
+Task ID: V1.1-009  
+Owner: UI Engineer Agent / Persistence Agent  
+Risk: Yellow  
+Files changed: Debt payment status model, payment status service, Quick Payment sheet, status badge, Plan actions, localization, tests, Xcode project, and harness records  
+Implemented: Quick Payment Recording and monthly payment status badges  
+Verification: `swift test` passed with 62 tests; generic iOS Simulator Xcode build passed  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Manual UI review remains recommended for compact button layout  
+Human review: User approved continuing yellow/red tasks today  
+Next: V1.1-010 Plan Assumptions UI
+
+Manager Report  
+Phase: Phase 21 implementation  
+Task: V1.1-009  
+Work board: V1.1-009 complete; V1.1-010 queued  
+Subagents: UI Engineer and Persistence responsibilities applied  
+Blocked: None for V1.1-010  
+Decisions: Reuse `PaymentRecordingViewModel` for persistence; keep status calculation in `PaymentStatusService`  
+Risks: Payment duplication hardening should be revisited during regression  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes under today's approval, subject to per-task gates  
+Next: V1.1-010

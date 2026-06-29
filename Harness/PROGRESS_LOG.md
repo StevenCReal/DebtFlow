@@ -215,3 +215,11 @@ What changed: Added Monthly Review SwiftUI sheet, Dashboard/Plan entry points, l
 Verification: `swift test` passed with 59 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
 Decision: V1.1-008 passes Manager gate.  
 Next: V1.1-009 Quick Payment Recording.
+
+Date: 2026-06-29  
+Phase: Phase 21 implementation  
+Task: V1.1-009  
+What changed: Added payment status model/service, status badge UI, Quick Payment sheet, Plan Quick Pay entry point, localized copy, shell coverage, and status tests.  
+Verification: `swift test` passed with 62 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
+Decision: V1.1-009 passes Manager gate.  
+Next: V1.1-010 Plan Assumptions UI.

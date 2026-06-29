@@ -237,6 +237,24 @@
 "payment.unknownDebt" = "未知债务";
 "payment.error.title" = "无法保存还款";
 "payment.error.dismiss" = "好的";
+"payment.status.notDueYet" = "尚未到期";
+"payment.status.dueSoon" = "即将到期";
+"payment.status.minimumPaid" = "已还最低";
+"payment.status.extraPaid" = "已额外还款";
+"payment.status.partiallyRecorded" = "已部分记录";
+"payment.status.notRecorded" = "未记录";
+
+"quickPayment.navTitle" = "快速还款";
+"quickPayment.title" = "快速记录还款";
+"quickPayment.subtitle" = "不用离开计划页，就能记录最低、建议或自定义还款。";
+"quickPayment.empty.title" = "暂无活跃债务";
+"quickPayment.empty.message" = "添加活跃债务后即可记录还款。";
+"quickPayment.minimum" = "最低 %@";
+"quickPayment.payMinimum" = "已还最低";
+"quickPayment.payRecommended" = "已还建议";
+"quickPayment.customAmount" = "自定义金额";
+"quickPayment.payCustom" = "保存自定义";
+"quickPayment.plan.action" = "快速还款";
 
 "milestones.title" = "里程碑";
 "milestones.subtitle" = "跟踪有意义的进展，但不把估算当成承诺。";
