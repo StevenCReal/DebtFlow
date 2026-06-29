@@ -322,6 +322,8 @@
 "profile.export.subtitle" = "生成本地 CSV 文件，方便你自行保存。";
 "profile.export.debts" = "导出债务 CSV";
 "profile.export.payments" = "导出还款 CSV";
+"profile.export.backup" = "导出 JSON 备份";
+"profile.export.backupWarning" = "备份文件可能包含敏感财务信息。请只保存或分享至你信任的位置。";
 "profile.notifications.title" = "通知";
 "profile.notifications.subtitle" = "提醒开关会保存在本地。";
 "profile.notifications.master" = "启用通知";

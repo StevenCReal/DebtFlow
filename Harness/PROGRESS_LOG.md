@@ -247,3 +247,11 @@ What changed: Added Scenario Comparison SwiftUI sheet, Plan Compare action, loca
 Verification: `swift test` passed with 66 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
 Decision: V1.1-012 passes Manager gate.  
 Next: V1.1-013 JSON Backup Export.
+
+Date: 2026-06-29  
+Phase: Phase 24 implementation  
+Task: V1.1-013  
+What changed: Added local JSON backup model/exporter/file writer, Profile backup ShareLink, sensitive-data warning copy, and backup export tests.  
+Verification: `swift test` passed with 68 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
+Decision: V1.1-013 passes Manager gate; restore/overwrite remains unimplemented.  
+Next: V1.1-014 JSON Restore Proposal only.

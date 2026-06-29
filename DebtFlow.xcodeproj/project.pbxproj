@@ -19,6 +19,7 @@
 		325762075594176172A63FC4 /* DebtFlowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1543DE3FCC90AFB139C5ED0C /* DebtFlowApp.swift */; };
 		3BEE7EF00A9F1FEAEA81E9CA /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C66EFE5E9E5F480A51170914 /* LaunchScreen.storyboard */; };
 		3E25DDB15DDE8D3C1017E9D7 /* JSONFileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5141D4E2AFD6739E0C5BC6B7 /* JSONFileStore.swift */; };
+		3E9264E22950607F6B410F31 /* DebtFlowBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB5581A789BA17825261C2D2 /* DebtFlowBackup.swift */; };
 		4220FB0AFB45298B76C55095 /* FormatterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E362431479DB733D6994E3B2 /* FormatterTests.swift */; };
 		48E4169D6A978482DEB32224 /* QuickPaymentSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B0B2EDEC42FDA2C35D8CD8D /* QuickPaymentSheet.swift */; };
 		49AE51BF1117D9698571B56D /* LocalNotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C92E0AEC8935B3F9B312A09D /* LocalNotificationScheduler.swift */; };
@@ -46,11 +47,13 @@
 		BDF477FB7099EF8CD8015A6B /* ScenarioComparisonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD134BD562B168DAB476C008 /* ScenarioComparisonTests.swift */; };
 		D325756FD42CAF66F458E182 /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 804712A06B1C0B50DCFF5CC2 /* SampleData.swift */; };
 		D5EE2F5665B2F823B6EEE0D4 /* ScenarioComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44742862F59F88F57831F18F /* ScenarioComparison.swift */; };
+		D6E75D6980A74794D0F35204 /* BackupExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA39D160CB3B4EE23ED892C7 /* BackupExporter.swift */; };
 		D96016F58CA0ADE69E9ED986 /* RepaymentPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F91EF0361072B4CDA610DF9B /* RepaymentPlannerTests.swift */; };
 		DA3EF1470E8B5A7145152AB4 /* CSVExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68D856996783400C65C86E52 /* CSVExporter.swift */; };
 		E56ABFC6726A70020400D70C /* CashFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0A62D2A6747E194450EA670 /* CashFlowView.swift */; };
 		E6D08CF58A539E8FA4C17905 /* ViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8ED33F33458250682374E71 /* ViewModelTests.swift */; };
 		E951852544473E14565DE11B /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B16A9D610576D7C2A95E425 /* RootTabView.swift */; };
+		EA52E75163344755BF6FEEE9 /* BackupExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8454C11F68C7EADEB33F061E /* BackupExporterTests.swift */; };
 		F2C8BF47DB2BA4EEB182F163 /* AccountsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E6BF7C900E2FD6F00C0CD9F /* AccountsView.swift */; };
 		F86AA8EB83D745C1D8602FA9 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF39D4A1BF9A87B90DE56706 /* ProfileView.swift */; };
 		FA3901AD472BC6B78E7C9B5E /* MilestonesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D863D87370B89FBE50A019B /* MilestonesView.swift */; };
@@ -90,6 +93,7 @@
 		7EE968EB87AC5EAF400A2F31 /* PersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTests.swift; sourceTree = "<group>"; };
 		804712A06B1C0B50DCFF5CC2 /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
 		83366E98AB7F917E6B930AD7 /* DebtFlowIOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtFlowIOSApp.swift; sourceTree = "<group>"; };
+		8454C11F68C7EADEB33F061E /* BackupExporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupExporterTests.swift; sourceTree = "<group>"; };
 		8B13E37B10D5BF5781CD9D12 /* MonthlyReviewService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthlyReviewService.swift; sourceTree = "<group>"; };
 		8B16A9D610576D7C2A95E425 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		94232DA65606F305FF658517 /* PaymentStatusService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentStatusService.swift; sourceTree = "<group>"; };
@@ -112,6 +116,8 @@
 		DD134BD562B168DAB476C008 /* ScenarioComparisonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioComparisonTests.swift; sourceTree = "<group>"; };
 		E362431479DB733D6994E3B2 /* FormatterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormatterTests.swift; sourceTree = "<group>"; };
 		E8ED33F33458250682374E71 /* ViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModelTests.swift; sourceTree = "<group>"; };
+		EA39D160CB3B4EE23ED892C7 /* BackupExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupExporter.swift; sourceTree = "<group>"; };
+		EB5581A789BA17825261C2D2 /* DebtFlowBackup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtFlowBackup.swift; sourceTree = "<group>"; };
 		EC9500216E6F810E4C5AFC2A /* MonthlyReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthlyReviewView.swift; sourceTree = "<group>"; };
 		F0A62D2A6747E194450EA670 /* CashFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CashFlowView.swift; sourceTree = "<group>"; };
 		F29E9907EDBDCD0ED625B9CC /* MonthlyReviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthlyReviewTests.swift; sourceTree = "<group>"; };
@@ -127,6 +133,7 @@
 			isa = PBXGroup;
 			children = (
 				515D174900B06121F1FA0E02 /* AppShellTests.swift */,
+				8454C11F68C7EADEB33F061E /* BackupExporterTests.swift */,
 				B07D8A2406AB12EFAFDA6C2A /* CSVExporterTests.swift */,
 				3A34AD7E57990E8A6F1E1FFE /* DesignSystemTests.swift */,
 				E362431479DB733D6994E3B2 /* FormatterTests.swift */,
@@ -252,6 +259,7 @@
 		C3420D9C100A93B724E566B2 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				EA39D160CB3B4EE23ED892C7 /* BackupExporter.swift */,
 				68D856996783400C65C86E52 /* CSVExporter.swift */,
 				275738D72F5B949C9602A516 /* Formatters.swift */,
 				B266A99EBB3430DF1C7D130A /* GreetingService.swift */,
@@ -268,6 +276,7 @@
 		C91D7CC9FB17A9D358E09E38 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				EB5581A789BA17825261C2D2 /* DebtFlowBackup.swift */,
 				180ABC125944ADAF5F0FB6EF /* DebtFlowModels.swift */,
 				9AA02C67522AE5E6B4A0E5EE /* DebtPaymentStatus.swift */,
 				BAAEA1436A232A726E35F055 /* MonthlyReview.swift */,
@@ -374,10 +383,12 @@
 				F2C8BF47DB2BA4EEB182F163 /* AccountsView.swift in Sources */,
 				1730403C0DA38D844F5058A2 /* AppRootView.swift in Sources */,
 				918929F93229956B4897D799 /* AppViewModels.swift in Sources */,
+				D6E75D6980A74794D0F35204 /* BackupExporter.swift in Sources */,
 				DA3EF1470E8B5A7145152AB4 /* CSVExporter.swift in Sources */,
 				E56ABFC6726A70020400D70C /* CashFlowView.swift in Sources */,
 				62B7ED13799539CB349BC21B /* DashboardView.swift in Sources */,
 				325762075594176172A63FC4 /* DebtFlowApp.swift in Sources */,
+				3E9264E22950607F6B410F31 /* DebtFlowBackup.swift in Sources */,
 				4E96312F878360132B124DBA /* DebtFlowDesignSystem.swift in Sources */,
 				51608618C0E68C8276DFDEB5 /* DebtFlowIOSApp.swift in Sources */,
 				7CC1EA2AE44833A2B3C89865 /* DebtFlowModels.swift in Sources */,
@@ -414,6 +425,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				62FDA46888721C5A830473CF /* AppShellTests.swift in Sources */,
+				EA52E75163344755BF6FEEE9 /* BackupExporterTests.swift in Sources */,
 				51642C23A6A0AB11101C2D34 /* CSVExporterTests.swift in Sources */,
 				B2506A9AABB5FB9F6E3C3020 /* DesignSystemTests.swift in Sources */,
 				4220FB0AFB45298B76C55095 /* FormatterTests.swift in Sources */,

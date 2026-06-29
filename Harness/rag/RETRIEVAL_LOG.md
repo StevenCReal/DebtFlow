@@ -329,3 +329,13 @@ Key context extracted: Plan can present scenario comparison as a sheet; scenario
 Missing context: Manual visual review remains pending.  
 Confidence: high  
 Next action: Start JSON Backup Export.
+
+Date: 2026-06-29  
+Task ID: V1.1-013  
+Agent: Persistence Agent  
+Retrieved files: v1.1 brief Backup/Restore section, CSV export service, Profile export UI, RootTabView app-state wiring, local models, and export tests.  
+Reason for retrieval: Add local JSON backup export without restore/overwrite behavior.  
+Key context extracted: Existing Profile export uses local ShareLink files; JSON backup can follow that pattern and include debts, cash flow, payments, preferences, and monthly reviews.  
+Missing context: Restore behavior intentionally deferred to proposal-only V1.1-014.  
+Confidence: high  
+Next action: Create restore proposal only.

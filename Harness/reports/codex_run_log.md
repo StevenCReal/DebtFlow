@@ -895,3 +895,31 @@ Risks: Backup export must warn about sensitive local data
 Token/cost: Estimated; acceptable  
 Can continue automatically: Yes under today's approval, subject to per-task gates  
 Next: V1.1-013
+
+## 2026-06-29 - V1.1-013
+
+Agent Run Report  
+Phase: Phase 24 implementation  
+Task ID: V1.1-013  
+Owner: Persistence Agent  
+Risk: Yellow  
+Files changed: Backup model, backup exporter, Profile export UI, RootTabView profile wiring, localization, backup tests, Xcode project, and harness records  
+Implemented: User-triggered local JSON backup export  
+Verification: `swift test` passed with 68 tests; generic iOS Simulator Xcode build passed  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Restore/overwrite is intentionally not implemented  
+Human review: User approved continuing yellow/red tasks today  
+Next: V1.1-014 JSON Restore Proposal only
+
+Manager Report  
+Phase: Phase 24 implementation  
+Task: V1.1-013  
+Work board: V1.1-013 complete; V1.1-014 queued  
+Subagents: Persistence responsibility applied  
+Blocked: Restore implementation remains blocked; proposal only next  
+Decisions: Backup export includes all current local user data and warns about sensitive contents  
+Risks: Backup files can expose financial data if shared carelessly  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes for proposal work; destructive restore implementation remains separately gated  
+Next: V1.1-014

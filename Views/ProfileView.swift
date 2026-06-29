@@ -6,10 +6,13 @@ public struct ProfileView: View {
     @State private var infoSheet: ProfileInfoSheet?
     @State private var debtExportURL: URL?
     @State private var paymentExportURL: URL?
+    @State private var backupExportURL: URL?
 
     private let currencyCodes = ["USD", "HKD", "CNY", "EUR", "GBP"]
     private let debts: [Debt]
+    private let cashFlow: CashFlow
     private let payments: [Payment]
+    private let monthlyReviews: [MonthlyReview]
     private let notificationPlanner: LocalNotificationPlanning
     private let notificationScheduler: LocalNotificationScheduling?
     private let onPreferencesChanged: (UserPreferences) -> Void
@@ -17,14 +20,18 @@ public struct ProfileView: View {
     public init(
         viewModel: SettingsViewModel = SettingsViewModel(),
         debts: [Debt] = SampleData.debts,
+        cashFlow: CashFlow = SampleData.cashFlow,
         payments: [Payment] = [],
+        monthlyReviews: [MonthlyReview] = [],
         notificationPlanner: LocalNotificationPlanning = LocalNotificationPlanner(),
         notificationScheduler: LocalNotificationScheduling? = nil,
         onPreferencesChanged: @escaping (UserPreferences) -> Void = { _ in }
     ) {
         self._viewModel = State(initialValue: viewModel)
         self.debts = debts
+        self.cashFlow = cashFlow
         self.payments = payments
+        self.monthlyReviews = monthlyReviews
         self.notificationPlanner = notificationPlanner
         self.notificationScheduler = notificationScheduler
         self.onPreferencesChanged = onPreferencesChanged
@@ -181,6 +188,18 @@ public struct ProfileView: View {
                 }
                 .buttonStyle(.plain)
             }
+
+            if let backupExportURL {
+                ShareLink(item: backupExportURL) {
+                    exportButtonLabel("profile.export.backup", iconName: "externaldrive.fill")
+                }
+                .buttonStyle(.plain)
+            }
+
+            Text("profile.export.backupWarning")
+                .font(.footnote)
+                .foregroundStyle(DebtFlowColors.mutedText)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(DebtFlowSpacing.cardPadding)
         .background(DebtFlowColors.cardBackground)
@@ -257,13 +276,20 @@ public struct ProfileView: View {
     }
 
     private var exportRefreshID: String {
-        "\(debts.map(\.updatedAt).map(\.timeIntervalSince1970))-\(payments.map(\.id))"
+        "\(debts.map(\.updatedAt).map(\.timeIntervalSince1970))-\(payments.map(\.id))-\(monthlyReviews.map(\.id))-\(cashFlow.updatedAt.timeIntervalSince1970)-\(viewModel.preferences.updatedExportKey)"
     }
 
     private func prepareExportFiles() {
         do {
             debtExportURL = try CSVExportFileWriter.writeDebtExport(debts)
             paymentExportURL = try CSVExportFileWriter.writePaymentExport(payments, debts: debts)
+            backupExportURL = try BackupExportFileWriter.writeBackup(
+                debts: debts,
+                cashFlow: cashFlow,
+                payments: payments,
+                preferences: viewModel.preferences,
+                monthlyReviews: monthlyReviews
+            )
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -287,6 +313,12 @@ public struct ProfileView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+    }
+}
+
+private extension UserPreferences {
+    var updatedExportKey: String {
+        "\(currencyCode)-\(selectedStrategy.rawValue)-\(notificationsEnabled)-\(dueDateReminderEnabled)-\(monthlyReviewReminderEnabled)-\(paymentReminderEnabled)-\(languageCode ?? "")-\(hasCompletedOnboarding)"
     }
 }
 

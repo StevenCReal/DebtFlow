@@ -1,10 +1,10 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: V1.1-012 complete  
-Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review complete; Quick Payment Recording complete; Plan Assumptions complete; Scenario Comparison complete; Backup Export queued  
+Current task: V1.1-013 complete  
+Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review complete; Quick Payment Recording complete; Plan Assumptions complete; Scenario Comparison complete; Backup Export complete; Restore proposal queued  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
-Test status: 66 tests passing  
+Test status: 68 tests passing  
 Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.1 UX polish complete; Monthly Review implemented; Quick Payment Recording implemented
 
 ## Completed Phases
@@ -73,7 +73,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 | Quick Payment Recording | done |
 | Plan Assumptions | done |
 | Scenario Comparison | done |
-| Backup / Restore / Import | queued |
+| Backup / Restore / Import | backup export done; restore proposal queued |
 | v1.1 localization polish | queued |
 | Dashboard/Plan clarity polish | done |
 | Multi-currency planning model | done, proposal only |
@@ -93,7 +93,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 - Main tab scroll views include bottom padding for iOS floating tab bar.
 
 ## Verification
-- `swift test`: 66 tests in 11 suites passing.
+- `swift test`: 68 tests in 12 suites passing.
 - `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet`: passing.
 - Concrete simulator build/install/launch verified on iOS 26.5 iPhone 17.
 - Screenshots captured:
@@ -114,10 +114,10 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-V1.1-012 added Scenario Comparison UI, Plan Compare action, localized copy, and estimate disclaimer.
+V1.1-013 added local JSON backup export from Profile with sensitive-data warning copy and no restore implementation.
 
 ## Last Human Feedback Summary
-Human approved continuing yellow and red tasks today. V1.1-012 proceeded as a yellow UI implementation task and passed tests/build.
+Human approved continuing yellow and red tasks today. V1.1-013 proceeded as a yellow persistence/export task and passed tests/build.
 
 ## Next Recommended Action
-Next recommended action is V1.1-013 JSON Backup Export.
+Next recommended action is V1.1-014 JSON Restore Proposal only.

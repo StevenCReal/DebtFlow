@@ -322,6 +322,8 @@
 "profile.export.subtitle" = "Create local CSV files for your own records.";
 "profile.export.debts" = "Export debts CSV";
 "profile.export.payments" = "Export payments CSV";
+"profile.export.backup" = "Export JSON backup";
+"profile.export.backupWarning" = "Backup files may contain sensitive financial details. Save or share them only where you trust.";
 "profile.notifications.title" = "Notifications";
 "profile.notifications.subtitle" = "Reminder switches are stored locally.";
 "profile.notifications.master" = "Enable notifications";
