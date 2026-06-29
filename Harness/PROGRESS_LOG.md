@@ -295,3 +295,11 @@ What changed: Created final v1.1 report summarizing completed scope, verificatio
 Verification: Report review completed; latest regression gate passed with 68 tests and Xcode build.  
 Decision: v1.1 passes local development readiness; external release remains unapproved.  
 Next: Manual simulator walkthrough and screenshot-backed user guide update.
+
+Date: 2026-06-29  
+Phase: Post-v1.1 QA  
+Task: P19-002  
+What changed: Ran a partial iPhone 17 iOS 26.5 simulator walkthrough and captured screenshots for onboarding, Dashboard, Dashboard-to-Plan navigation, Plan strategy explanation, and Monthly Review through completion.  
+Verification: Xcode build succeeded; app installed/launched on simulator; 10 screenshots captured under `/tmp/debtflow-screenshots/v1_1_walkthrough`.  
+Decision: Partial pass. Keep P19-002 open because Quick Payment, Scenario Comparison, Backup Export, and full-tab coverage are still missing.  
+Next: Use GUI click access or a dedicated UI screenshot harness to complete remaining screenshots.

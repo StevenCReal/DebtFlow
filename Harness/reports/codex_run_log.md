@@ -1063,3 +1063,27 @@ Risks: Visual QA and screenshot documentation still pending
 Token/cost: Estimated; acceptable  
 Can continue automatically: QA documentation can continue; external release cannot  
 Next: Manual simulator walkthrough
+
+## 2026-06-29 - P19-002 Partial
+
+Agent Run Report  
+Phase: Post-v1.1 QA  
+Task ID: P19-002  
+Owner: QA Eval Agent / UI Engineer Agent  
+Risk: Yellow  
+Files changed: Simulator walkthrough report, status, next actions, progress, retrieval, run log, and token records  
+Implemented: Documentation only; no app code changes  
+Verification: Built app, installed/launched on iPhone 17 iOS 26.5 simulator, captured 10 screenshots  
+Gate: Partial pass  
+Issues: GUI coordinate tapping blocked by local Accessibility permissions; remaining tab/sheet screenshots pending  
+Next: Complete missing screenshot coverage with GUI click access or UI screenshot harness
+
+Manager Report  
+Phase: Post-v1.1 QA  
+Task: P19-002  
+Work board: P19-002 in progress  
+Subagents: QA responsibility applied  
+Blocked: Not fully blocked, but full manual screenshot capture needs a stronger interaction path  
+Decisions: Keep P19-002 open; do not update user guide with incomplete screenshot set  
+Risks: Missing Quick Payment, Scenario Comparison, Backup Export, and full-tab visual review  
+Next: Finish screenshot pack

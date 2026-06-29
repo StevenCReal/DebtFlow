@@ -1,7 +1,7 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: V1.1-018 complete  
+Current task: P19-002 partial simulator walkthrough  
 Work board status: v1.1 local development milestone complete; external release not approved  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 68 tests passing  
@@ -110,6 +110,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 
 ## Known Issues
 - Full manual walkthrough screenshots are not complete for every screen.
+- P19-002 partial simulator walkthrough verified onboarding, Dashboard, Plan CTA/strategy explanation, and Monthly Review. Quick Payment, Scenario Comparison, Backup Export, and full tab coverage remain pending.
 - Multi-currency debt planning is not implemented; V1.1-019 defines the required model and gates before calculation changes.
 - SwiftData integration remains unevaluated; current persistence uses local Codable JSON stores.
 - App Store/TestFlight packaging, signing, provisioning, and store metadata are out of scope until a separate red approval.
@@ -122,10 +123,10 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-V1.1-018 final v1.1 report completed. v1.1 passes local development readiness, not external distribution approval.
+P19-002 partial simulator walkthrough completed for launch/onboarding, Dashboard, Plan CTA/strategy explanation, and Monthly Review. The task remains open for missing tab/sheet coverage.
 
 ## Last Human Feedback Summary
 Human approved continuing yellow and red tasks today. V1.1-018 proceeded as a red report task; no external release was performed.
 
 ## Next Recommended Action
-Next recommended action is manual simulator walkthrough, screenshot pack, and user guide image update.
+Next recommended action is either grant GUI click access for full manual screenshots or add a dedicated UI screenshot harness, then finish P19-002.

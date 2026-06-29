@@ -1,8 +1,8 @@
 # Next Actions
 
-1. Run manual simulator walkthrough for all v1.1 flows, including V1.1-020 launch screen, greeting, Dashboard plan link, and strategy explanation copy.
-2. Capture screenshot pack for Monthly Review, Quick Payment, Plan Assumptions, Scenario Comparison, Backup Export, and core v1.0 flows.
-3. Update the user guide with v1.1 screenshots and concise operation hints.
+1. Finish P19-002 by capturing missing Quick Payment, Scenario Comparison, Backup Export, and full-tab screenshots.
+2. Choose the capture path: grant GUI click access for manual Simulator operation, or add a dedicated UI screenshot harness.
+3. Update the user guide with v1.1 screenshots and concise operation hints after the screenshot pack is complete.
 4. Keep external release/TestFlight/App Store approval separate.
 5. Keep destructive restore implementation blocked until a separate implementation gate.
 6. Keep multi-currency implementation as a separate gated future task.
