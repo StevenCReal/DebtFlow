@@ -271,3 +271,11 @@ What changed: Created localization terminology memory for core product terms, v1
 Verification: Documentation review completed.  
 Decision: V1.1-015 passes.  
 Next: V1.1-016 Chinese UX copy review.
+
+Date: 2026-06-29  
+Phase: Phase 25 localization  
+Task: V1.1-016  
+What changed: Reviewed Simplified Chinese UX copy against terminology memory and documented findings.  
+Verification: Documentation review completed; no sensitive copy changed.  
+Decision: V1.1-016 passes.  
+Next: V1.1-017 v1.1 regression gate.
