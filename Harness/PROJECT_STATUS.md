@@ -1,8 +1,8 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: V1.1-009 complete  
-Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review complete; Quick Payment Recording complete; Plan Assumptions queued  
+Current task: V1.1-010 complete  
+Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review complete; Quick Payment Recording complete; Plan Assumptions complete; Scenario Comparison queued  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 62 tests passing  
 Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.1 UX polish complete; Monthly Review implemented; Quick Payment Recording implemented
@@ -71,7 +71,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 | v1.1 risk register | done |
 | Monthly Review | done |
 | Quick Payment Recording | done |
-| Plan Assumptions | queued |
+| Plan Assumptions | done |
 | Scenario Comparison | queued |
 | Backup / Restore / Import | queued |
 | v1.1 localization polish | queued |
@@ -81,6 +81,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 | Monthly Review architecture | done, proposal only |
 | Monthly Review models/viewmodels/services | done |
 | Monthly Review UI | done |
+| Plan Assumptions UI | done |
 
 ## Post-P18 Local Polish Completed
 - Shared local app state wired through Dashboard, Plan, Accounts, Milestones, and Profile.
@@ -113,10 +114,10 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-V1.1-009 implemented Quick Payment Recording, payment status service, status badges, Plan Quick Pay action, localized copy, and status tests.
+V1.1-010 added display-only Plan Assumptions with localized estimate/safety copy and no algorithm changes.
 
 ## Last Human Feedback Summary
-Human approved continuing yellow and red tasks today. V1.1-009 proceeded as a yellow implementation task and passed tests/build.
+Human approved continuing yellow and red tasks today. V1.1-010 proceeded as a green display-only implementation task and passed tests/build.
 
 ## Next Recommended Action
-Next recommended action is V1.1-010 Plan Assumptions UI.
+Next recommended action is V1.1-011 Scenario Comparison service.

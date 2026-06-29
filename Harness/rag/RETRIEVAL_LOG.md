@@ -299,3 +299,13 @@ Key context extracted: Existing `PaymentRecordingViewModel` already safely recor
 Missing context: Manual compact-width visual review remains pending.  
 Confidence: high  
 Next action: Start Plan Assumptions UI.
+
+Date: 2026-06-29  
+Task ID: V1.1-010  
+Agent: UI Engineer Agent  
+Retrieved files: Complete v1.1 brief Plan Assumptions section, `PlanView.swift`, localization resources, and harness status.  
+Reason for retrieval: Add display-only plan transparency without changing repayment calculations.  
+Key context extracted: Existing `RepaymentPlan` already exposes required assumption values; UI can reuse planner outputs and add safety copy.  
+Missing context: None for display-only implementation.  
+Confidence: high  
+Next action: Start Scenario Comparison service.

@@ -149,6 +149,15 @@
 "plan.summary.minimum" = "最低应还";
 "plan.summary.extra" = "可额外还款";
 "plan.summary.total" = "建议合计";
+"plan.assumptions.title" = "计划假设";
+"plan.assumptions.subtitle" = "下面的估算基于你当前保存在本地的输入。";
+"plan.assumptions.available" = "可用";
+"plan.assumptions.minimum" = "最低";
+"plan.assumptions.extra" = "额外";
+"plan.assumptions.strategy" = "策略";
+"plan.assumptions.debts" = "债务数";
+"plan.assumptions.timeline" = "月数";
+"plan.assumptions.disclaimer" = "预计日期、利息和建议都只是规划估算。实际还款前请查看贷款方账单。";
 "plan.actions.title" = "计划操作";
 "plan.actions.simulate" = "模拟";
 "plan.actions.record" = "记录还款";

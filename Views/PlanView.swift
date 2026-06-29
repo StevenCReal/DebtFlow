@@ -42,6 +42,7 @@ public struct PlanView: View {
                 underfundedNotice
                 recommendations
                 summary
+                assumptions
                 actions
             }
             .padding(20)
@@ -208,6 +209,29 @@ public struct PlanView: View {
         .clipShape(RoundedRectangle(cornerRadius: DebtFlowSpacing.cardRadius, style: .continuous))
     }
 
+    private var assumptions: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            SectionHeader("plan.assumptions.title", subtitle: "plan.assumptions.subtitle")
+            HStack(spacing: 12) {
+                FormRow(label: "plan.assumptions.available", value: currency(viewModel.plan.availableToPay))
+                FormRow(label: "plan.assumptions.minimum", value: currency(viewModel.plan.minimumDue))
+                FormRow(label: "plan.assumptions.extra", value: currency(viewModel.plan.extraToPay))
+            }
+            HStack(spacing: 12) {
+                FormRow(label: "plan.assumptions.strategy", value: String(localized: viewModel.selectedStrategy.stringResource))
+                FormRow(label: "plan.assumptions.debts", value: "\(viewModel.plan.recommendations.count)")
+                FormRow(label: "plan.assumptions.timeline", value: "\(viewModel.plan.projectedPayoffMonths)")
+            }
+            Text("plan.assumptions.disclaimer")
+                .font(.footnote)
+                .foregroundStyle(DebtFlowColors.mutedText)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(DebtFlowSpacing.cardPadding)
+        .background(DebtFlowColors.cardBackground)
+        .clipShape(RoundedRectangle(cornerRadius: DebtFlowSpacing.cardRadius, style: .continuous))
+    }
+
     private var actions: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader("plan.actions.title")
@@ -275,6 +299,14 @@ public struct PlanView: View {
 
 public extension RepaymentStrategy {
     var localizedKey: LocalizedStringKey {
+        switch self {
+        case .avalanche: "strategy.avalanche"
+        case .snowball: "strategy.snowball"
+        case .customPriority: "strategy.customPriority"
+        }
+    }
+
+    var stringResource: LocalizedStringResource {
         switch self {
         case .avalanche: "strategy.avalanche"
         case .snowball: "strategy.snowball"

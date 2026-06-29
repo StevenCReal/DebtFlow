@@ -811,3 +811,31 @@ Risks: Payment duplication hardening should be revisited during regression
 Token/cost: Estimated; acceptable  
 Can continue automatically: Yes under today's approval, subject to per-task gates  
 Next: V1.1-010
+
+## 2026-06-29 - V1.1-010
+
+Agent Run Report  
+Phase: Phase 22 implementation  
+Task ID: V1.1-010  
+Owner: UI Engineer Agent  
+Risk: Green  
+Files changed: PlanView, English and Simplified Chinese localization, Xcode project, and harness records  
+Implemented: Display-only Plan Assumptions UI  
+Verification: `swift test` passed with 62 tests; generic iOS Simulator Xcode build passed  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: Manual visual review remains recommended  
+Human review: User approved continuing tasks today  
+Next: V1.1-011 Scenario Comparison service
+
+Manager Report  
+Phase: Phase 22 implementation  
+Task: V1.1-010  
+Work board: V1.1-010 complete; V1.1-011 queued  
+Subagents: UI Engineer responsibility applied  
+Blocked: None for V1.1-011  
+Decisions: Keep assumptions display-only and avoid algorithm changes  
+Risks: Scenario Comparison is yellow and must be tested separately  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes under today's approval, subject to per-task gates  
+Next: V1.1-011

@@ -223,3 +223,11 @@ What changed: Added payment status model/service, status badge UI, Quick Payment
 Verification: `swift test` passed with 62 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
 Decision: V1.1-009 passes Manager gate.  
 Next: V1.1-010 Plan Assumptions UI.
+
+Date: 2026-06-29  
+Phase: Phase 22 implementation  
+Task: V1.1-010  
+What changed: Added display-only Plan Assumptions card with available payment, minimum due, extra payment, strategy, planned debts, projected months, and estimate disclaimer.  
+Verification: `swift test` passed with 62 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
+Decision: V1.1-010 passes gate; no planner algorithm changes.  
+Next: V1.1-011 Scenario Comparison service.

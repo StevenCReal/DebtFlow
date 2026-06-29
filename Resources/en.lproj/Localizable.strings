@@ -149,6 +149,15 @@
 "plan.summary.minimum" = "Minimum due";
 "plan.summary.extra" = "Extra available";
 "plan.summary.total" = "Total recommended";
+"plan.assumptions.title" = "Plan Assumptions";
+"plan.assumptions.subtitle" = "The estimates below are based on your current local inputs.";
+"plan.assumptions.available" = "Available";
+"plan.assumptions.minimum" = "Minimum";
+"plan.assumptions.extra" = "Extra";
+"plan.assumptions.strategy" = "Strategy";
+"plan.assumptions.debts" = "Debts";
+"plan.assumptions.timeline" = "Months";
+"plan.assumptions.disclaimer" = "Projected dates, interest, and recommendations are planning estimates. Review actual lender statements before making payments.";
 "plan.actions.title" = "Plan Actions";
 "plan.actions.simulate" = "Simulate";
 "plan.actions.record" = "Record payment";
