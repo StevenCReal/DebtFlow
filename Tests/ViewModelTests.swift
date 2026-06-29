@@ -100,13 +100,15 @@ struct ViewModelTests {
         let cashFlowStore = InMemoryCashFlowStore(cashFlow: SampleData.cashFlow)
         let paymentStore = InMemoryPaymentStore(payments: [])
         let preferencesStore = InMemoryUserPreferencesStore(preferences: .defaultDebtFlowPreferences)
+        let monthlyReviewStore = InMemoryMonthlyReviewStore(reviews: [])
         let appState = AppStateViewModel(
             debts: [],
             cashFlow: CashFlow(monthlyIncome: 0, fixedExpenses: 0, variableExpenses: 0, emergencyReserveContribution: 0),
             debtStore: debtStore,
             cashFlowStore: cashFlowStore,
             paymentStore: paymentStore,
-            userPreferencesStore: preferencesStore
+            userPreferencesStore: preferencesStore,
+            monthlyReviewStore: monthlyReviewStore
         )
 
         appState.load()
@@ -123,19 +125,34 @@ struct ViewModelTests {
                 emergencyReserveContribution: 400
             )
         )
+        let reviewResult = try? MonthlyReviewService.completeReview(
+            debts: appState.debts,
+            cashFlow: appState.cashFlow,
+            payments: appState.payments,
+            selectedStrategy: appState.preferences.selectedStrategy,
+            paymentChoices: [:],
+            balanceUpdates: [:],
+            reviewDate: Date(timeIntervalSince1970: 1_704_153_600),
+            calendar: SampleData.calendar
+        )
+        if let reviewResult {
+            appState.completeMonthlyReview(reviewResult)
+        }
 
         #expect(appState.debts.count == SampleData.debts.count)
         #expect(appState.cashFlow.availableForDebtPayment == 3_250)
         #expect(appState.payments.first?.amount == 125)
+        #expect(appState.monthlyReviews.count == 1)
         #expect(appState.preferences.selectedStrategy == .snowball)
         #expect(appState.preferences.lastSimulationScenario?.strategy == .customPriority)
         #expect(appState.preferences.lastSimulationScenario?.extraMonthlyPaymentAdjustment == 250)
         #expect(debtStore.savedDebts?.count == SampleData.debts.count)
         #expect(cashFlowStore.savedCashFlow?.availableForDebtPayment == 3_250)
         #expect(paymentStore.savedPayments?.first?.amount == 125)
+        #expect(monthlyReviewStore.savedReviews?.count == 1)
         #expect(preferencesStore.savedPreferences?.selectedStrategy == .snowball)
         #expect(preferencesStore.savedPreferences?.lastSimulationScenario?.emergencyReserveContribution == 400)
-        #expect(appState.revision >= 6)
+        #expect(appState.revision >= 7)
     }
 
     @Test
@@ -371,5 +388,23 @@ private final class InMemoryUserPreferencesStore: UserPreferencesStoring {
     func saveUserPreferences(_ preferences: UserPreferences) throws {
         savedPreferences = preferences
         self.preferences = preferences
+    }
+}
+
+private final class InMemoryMonthlyReviewStore: MonthlyReviewStoring {
+    var reviews: [MonthlyReview]
+    var savedReviews: [MonthlyReview]?
+
+    init(reviews: [MonthlyReview]) {
+        self.reviews = reviews
+    }
+
+    func loadMonthlyReviews() throws -> [MonthlyReview] {
+        reviews
+    }
+
+    func saveMonthlyReviews(_ reviews: [MonthlyReview]) throws {
+        savedReviews = reviews
+        self.reviews = reviews
     }
 }

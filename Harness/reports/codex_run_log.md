@@ -727,3 +727,31 @@ Risks: Multi-write persistence is not transactional; expose errors and do not cl
 Token/cost: Estimated; acceptable  
 Can continue automatically: Yes under today's yellow/red approval, subject to per-task gates  
 Next: V1.1-007
+
+## 2026-06-29 - V1.1-007
+
+Agent Run Report  
+Phase: Phase 20 implementation  
+Task ID: V1.1-007  
+Owner: iOS Architect Agent  
+Risk: Yellow  
+Files changed: Monthly Review model, service, ViewModel, local store, AppState integration, tests, Xcode project, and harness records  
+Implemented: Monthly Review non-UI logic and local persistence  
+Verification: `swift test` passed with 59 tests; generic iOS Simulator Xcode build passed  
+Gate: Pass  
+Tokens: Estimated, within max  
+Issues: UI and localization remain queued for V1.1-008  
+Human review: User approved continuing yellow/red tasks today  
+Next: V1.1-008 Monthly Review UI
+
+Manager Report  
+Phase: Phase 20 implementation  
+Task: V1.1-007  
+Work board: V1.1-007 complete; V1.1-008 queued  
+Subagents: iOS Architect responsibility applied  
+Blocked: None for UI start; red restore/distribution tasks still require their own gates  
+Decisions: Keep Monthly Review logic local and deterministic; do not create duplicate payments; preserve explicit user confirmation boundaries  
+Risks: UI must not bypass service-layer duplicate checks  
+Token/cost: Estimated; acceptable  
+Can continue automatically: Yes under today's approval, subject to per-task gates  
+Next: V1.1-008

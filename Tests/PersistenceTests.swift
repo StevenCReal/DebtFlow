@@ -71,6 +71,20 @@ struct PersistenceTests {
     }
 
     @Test
+    func monthlyReviewStoreReturnsEmptyDefaultAndPersistsReviews() throws {
+        let directory = temporaryDirectory()
+        let store = MonthlyReviewStore(directoryURL: directory)
+        let review = sampleMonthlyReview()
+
+        #expect(try store.loadMonthlyReviews().isEmpty)
+
+        try store.saveMonthlyReviews([review])
+        let loaded = try store.loadMonthlyReviews()
+
+        #expect(loaded == [review])
+    }
+
+    @Test
     func userPreferencesStoreLoadsLegacyPreferencesWithoutOnboardingFlag() throws {
         let directory = temporaryDirectory()
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -114,11 +128,13 @@ struct PersistenceTests {
             Payment(debtId: SampleData.debts[1].id, amount: 700, date: fixedDate(), paymentType: .minimum)
         ])
         try container.userPreferencesStore.saveUserPreferences(preferences)
+        try container.monthlyReviewStore.saveMonthlyReviews([sampleMonthlyReview()])
 
         #expect(try container.debtStore.loadDebts() == SampleData.debts)
         #expect(try container.cashFlowStore.loadCashFlow() == SampleData.cashFlow)
         #expect(try container.paymentStore.loadPayments().count == 1)
         #expect(try container.userPreferencesStore.loadUserPreferences() == preferences)
+        #expect(try container.monthlyReviewStore.loadMonthlyReviews().count == 1)
     }
 
     private func temporaryDirectory() -> URL {
@@ -129,5 +145,27 @@ struct PersistenceTests {
 
     private func fixedDate() -> Date {
         Date(timeIntervalSince1970: 1_704_067_200)
+    }
+
+    private func sampleMonthlyReview() -> MonthlyReview {
+        MonthlyReview(
+            periodStart: fixedDate(),
+            periodEnd: Date(timeIntervalSince1970: 1_706_745_600),
+            completedAt: fixedDate(),
+            cashFlowSnapshot: SampleData.cashFlow,
+            recordedPaymentIDs: [],
+            updatedDebtIDs: [],
+            selectedStrategy: .avalanche,
+            summary: MonthlyReviewSummary(
+                paymentsRecordedCount: 0,
+                paymentsRecordedTotal: 0,
+                debtsUpdatedCount: 0,
+                availableToPay: 7_700,
+                minimumDue: 1_650,
+                extraToPay: 6_050,
+                projectedPayoffMonths: 12,
+                focusDebtName: "Chase Card"
+            )
+        )
     }
 }

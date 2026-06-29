@@ -269,3 +269,13 @@ Key context extracted: Monthly Review should persist a local record, keep duplic
 Missing context: UI layout and localized copy are deferred to V1.1-008.  
 Confidence: high  
 Next action: Implement Monthly Review models, stores, service, ViewModel, and tests.
+
+Date: 2026-06-29  
+Task ID: V1.1-007  
+Agent: iOS Architect Agent  
+Retrieved files: V1.1-005 flow, V1.1-006 architecture, `Models/DebtFlowModels.swift`, `Services/RepaymentPlanner.swift`, `Persistence/LocalStores.swift`, `Persistence/JSONFileStore.swift`, `ViewModels/AppViewModels.swift`, and existing persistence/view-model tests.  
+Reason for retrieval: Implement Monthly Review logic and tests using existing app patterns.  
+Key context extracted: Local JSON stores and AppState are the right integration point; service logic should own duplicate-payment prevention and summaries; UI remains separate.  
+Missing context: None for non-UI logic implementation.  
+Confidence: high  
+Next action: Implement Monthly Review UI.

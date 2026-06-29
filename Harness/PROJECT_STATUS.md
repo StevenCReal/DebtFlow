@@ -1,11 +1,11 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: V1.1-006 complete  
-Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review flow and architecture defined; v1.1 feature implementation still queued  
+Current task: V1.1-007 complete  
+Work board status: Phase 0 through Phase 19 done; v1.1 planning complete; Monthly Review logic implemented; Monthly Review UI still queued  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
-Test status: 51 tests passing  
-Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.1 UX polish started; v1.1 feature implementation not started
+Test status: 59 tests passing  
+Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.1 UX polish complete; Monthly Review logic implemented; Monthly Review UI not started
 
 ## Completed Phases
 - Phase 0 harness setup
@@ -69,7 +69,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 | User guide | initial v1.0 guide created |
 | v1.1 planning | done |
 | v1.1 risk register | done |
-| Monthly Review | queued |
+| Monthly Review | logic done; UI queued |
 | Quick Payment Recording | queued |
 | Plan Assumptions | queued |
 | Scenario Comparison | queued |
@@ -79,6 +79,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 | Multi-currency planning model | done, proposal only |
 | Monthly Review user flow | done, proposal only |
 | Monthly Review architecture | done, proposal only |
+| Monthly Review models/viewmodels/services | done |
 
 ## Post-P18 Local Polish Completed
 - Shared local app state wired through Dashboard, Plan, Accounts, Milestones, and Profile.
@@ -90,7 +91,7 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 - Main tab scroll views include bottom padding for iOS floating tab bar.
 
 ## Verification
-- `swift test`: 51 tests in 8 suites passing.
+- `swift test`: 59 tests in 9 suites passing.
 - `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet`: passing.
 - Concrete simulator build/install/launch verified on iOS 26.5 iPhone 17.
 - Screenshots captured:
@@ -111,10 +112,10 @@ Completeness: v1.0 implementation complete; v1.1 planning complete; targeted v1.
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-V1.1-006 completed Monthly Review architecture. The design adds a local `MonthlyReview` record, monthly review JSON store, service-layer duplicate-payment prevention, AppState integration, and Dashboard recent activity path.
+V1.1-007 implemented Monthly Review models, local JSON store, service logic, ViewModel draft state, AppState integration, and non-UI tests. UI remains queued for V1.1-008.
 
 ## Last Human Feedback Summary
-Human approved continuing yellow and red tasks today. V1.1-006 proceeded as a yellow architecture task; no app implementation was performed.
+Human approved continuing yellow and red tasks today. V1.1-007 proceeded as a yellow implementation task and passed tests/build.
 
 ## Next Recommended Action
-Next recommended action is V1.1-007 Monthly Review models/viewmodels/services implementation with tests.
+Next recommended action is V1.1-008 Monthly Review UI implementation and localization.

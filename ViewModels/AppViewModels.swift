@@ -8,6 +8,7 @@ public final class AppStateViewModel {
     public private(set) var cashFlow: CashFlow
     public private(set) var payments: [Payment]
     public private(set) var preferences: UserPreferences
+    public private(set) var monthlyReviews: [MonthlyReview]
     public private(set) var revision: Int
     public private(set) var lastErrorMessage: String?
 
@@ -15,26 +16,31 @@ public final class AppStateViewModel {
     private let cashFlowStore: CashFlowStoring
     private let paymentStore: PaymentStoring
     private let userPreferencesStore: UserPreferencesStoring
+    private let monthlyReviewStore: MonthlyReviewStoring
 
     public init(
         debts: [Debt] = SampleData.debts,
         cashFlow: CashFlow = SampleData.cashFlow,
         payments: [Payment] = [],
         preferences: UserPreferences = .defaultDebtFlowPreferences,
+        monthlyReviews: [MonthlyReview] = [],
         debtStore: DebtStoring = LocalPersistenceContainer.appContainer().debtStore,
         cashFlowStore: CashFlowStoring = LocalPersistenceContainer.appContainer().cashFlowStore,
         paymentStore: PaymentStoring = LocalPersistenceContainer.appContainer().paymentStore,
-        userPreferencesStore: UserPreferencesStoring = LocalPersistenceContainer.appContainer().userPreferencesStore
+        userPreferencesStore: UserPreferencesStoring = LocalPersistenceContainer.appContainer().userPreferencesStore,
+        monthlyReviewStore: MonthlyReviewStoring = LocalPersistenceContainer.appContainer().monthlyReviewStore
     ) {
         self.debts = debts
         self.cashFlow = cashFlow
         self.payments = payments.sorted { $0.date > $1.date }
         self.preferences = preferences
+        self.monthlyReviews = monthlyReviews.sorted { $0.completedAt > $1.completedAt }
         self.revision = 0
         self.debtStore = debtStore
         self.cashFlowStore = cashFlowStore
         self.paymentStore = paymentStore
         self.userPreferencesStore = userPreferencesStore
+        self.monthlyReviewStore = monthlyReviewStore
     }
 
     public func load() {
@@ -44,6 +50,7 @@ public final class AppStateViewModel {
             cashFlow = try cashFlowStore.loadCashFlow() ?? cashFlow
             payments = try paymentStore.loadPayments().sorted { $0.date > $1.date }
             preferences = try userPreferencesStore.loadUserPreferences() ?? preferences
+            monthlyReviews = try monthlyReviewStore.loadMonthlyReviews().sorted { $0.completedAt > $1.completedAt }
             markChanged()
         } catch {
             lastErrorMessage = error.localizedDescription
@@ -86,6 +93,33 @@ public final class AppStateViewModel {
         do {
             self.preferences = preferences
             try userPreferencesStore.saveUserPreferences(preferences)
+            markChanged()
+        } catch {
+            lastErrorMessage = error.localizedDescription
+        }
+    }
+
+    public func saveMonthlyReviews(_ reviews: [MonthlyReview]) {
+        do {
+            self.monthlyReviews = reviews.sorted { $0.completedAt > $1.completedAt }
+            try monthlyReviewStore.saveMonthlyReviews(self.monthlyReviews)
+            markChanged()
+        } catch {
+            lastErrorMessage = error.localizedDescription
+        }
+    }
+
+    public func completeMonthlyReview(_ result: MonthlyReviewCompletionResult) {
+        do {
+            cashFlow = result.cashFlow
+            debts = result.debts
+            payments = result.payments.sorted { $0.date > $1.date }
+            monthlyReviews.insert(result.review, at: 0)
+            monthlyReviews.sort { $0.completedAt > $1.completedAt }
+            try cashFlowStore.saveCashFlow(cashFlow)
+            try debtStore.saveDebts(debts)
+            try paymentStore.savePayments(payments)
+            try monthlyReviewStore.saveMonthlyReviews(monthlyReviews)
             markChanged()
         } catch {
             lastErrorMessage = error.localizedDescription

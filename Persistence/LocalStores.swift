@@ -20,6 +20,11 @@ public protocol UserPreferencesStoring {
     func saveUserPreferences(_ preferences: UserPreferences) throws
 }
 
+public protocol MonthlyReviewStoring {
+    func loadMonthlyReviews() throws -> [MonthlyReview]
+    func saveMonthlyReviews(_ reviews: [MonthlyReview]) throws
+}
+
 public struct DebtStore: DebtStoring {
     private let store: JSONFileStore<[Debt]>
 
@@ -84,17 +89,35 @@ public struct UserPreferencesStore: UserPreferencesStoring {
     }
 }
 
+public struct MonthlyReviewStore: MonthlyReviewStoring {
+    private let store: JSONFileStore<[MonthlyReview]>
+
+    public init(directoryURL: URL) {
+        self.store = JSONFileStore(fileName: "monthly-reviews.json", directoryURL: directoryURL)
+    }
+
+    public func loadMonthlyReviews() throws -> [MonthlyReview] {
+        try store.load(default: [])
+    }
+
+    public func saveMonthlyReviews(_ reviews: [MonthlyReview]) throws {
+        try store.save(reviews)
+    }
+}
+
 public struct LocalPersistenceContainer {
     public let debtStore: DebtStore
     public let cashFlowStore: CashFlowStore
     public let paymentStore: PaymentStore
     public let userPreferencesStore: UserPreferencesStore
+    public let monthlyReviewStore: MonthlyReviewStore
 
     public init(directoryURL: URL) {
         self.debtStore = DebtStore(directoryURL: directoryURL)
         self.cashFlowStore = CashFlowStore(directoryURL: directoryURL)
         self.paymentStore = PaymentStore(directoryURL: directoryURL)
         self.userPreferencesStore = UserPreferencesStore(directoryURL: directoryURL)
+        self.monthlyReviewStore = MonthlyReviewStore(directoryURL: directoryURL)
     }
 
     public static func appContainer(fileManager: FileManager = .default) -> LocalPersistenceContainer {

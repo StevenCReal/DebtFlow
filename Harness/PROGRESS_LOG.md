@@ -199,3 +199,11 @@ What changed: Designed Monthly Review model, store, service, ViewModel, AppState
 Verification: Architecture review completed; no app implementation code changed.  
 Decision: V1.1-006 passes Manager gate.  
 Next: V1.1-007 Monthly Review models/viewmodels/services implementation with tests.
+
+Date: 2026-06-29  
+Phase: Phase 20 implementation  
+Task: V1.1-007  
+What changed: Added Monthly Review models, local JSON store, service, ViewModel, AppState integration, Xcode project updates, and non-UI tests.  
+Verification: `swift test` passed with 59 tests; `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet` passed.  
+Decision: V1.1-007 passes Manager gate.  
+Next: V1.1-008 Monthly Review UI implementation and localization.
