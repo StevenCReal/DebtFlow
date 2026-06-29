@@ -71,6 +71,31 @@ struct PersistenceTests {
     }
 
     @Test
+    func userPreferencesStoreLoadsLegacyPreferencesWithoutOnboardingFlag() throws {
+        let directory = temporaryDirectory()
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let legacyJSON = """
+        {
+          "currencyCode" : "USD",
+          "dueDateReminderEnabled" : true,
+          "id" : "00000000-0000-0000-0000-000000000001",
+          "languageCode" : "en",
+          "monthlyReviewReminderEnabled" : false,
+          "notificationsEnabled" : true,
+          "paymentReminderEnabled" : true,
+          "selectedStrategy" : "avalanche"
+        }
+        """
+        try legacyJSON.data(using: .utf8)?.write(to: directory.appendingPathComponent("user-preferences.json"))
+
+        let store = UserPreferencesStore(directoryURL: directory)
+        let loaded = try store.loadUserPreferences()
+
+        #expect(loaded?.hasCompletedOnboarding == false)
+        #expect(loaded?.selectedStrategy == .avalanche)
+    }
+
+    @Test
     func localPersistenceContainerStoresAllEntitiesInSharedDirectory() throws {
         let directory = temporaryDirectory()
         let container = LocalPersistenceContainer(directoryURL: directory)

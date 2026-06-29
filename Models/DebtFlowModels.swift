@@ -176,6 +176,7 @@ public struct UserPreferences: Identifiable, Codable, Equatable, Sendable {
     public var monthlyReviewReminderEnabled: Bool
     public var paymentReminderEnabled: Bool
     public var languageCode: String?
+    public var hasCompletedOnboarding: Bool
 
     public init(
         id: UUID = UUID(),
@@ -185,7 +186,8 @@ public struct UserPreferences: Identifiable, Codable, Equatable, Sendable {
         dueDateReminderEnabled: Bool,
         monthlyReviewReminderEnabled: Bool,
         paymentReminderEnabled: Bool,
-        languageCode: String? = nil
+        languageCode: String? = nil,
+        hasCompletedOnboarding: Bool = false
     ) {
         self.id = id
         self.currencyCode = currencyCode
@@ -195,5 +197,31 @@ public struct UserPreferences: Identifiable, Codable, Equatable, Sendable {
         self.monthlyReviewReminderEnabled = monthlyReviewReminderEnabled
         self.paymentReminderEnabled = paymentReminderEnabled
         self.languageCode = languageCode
+        self.hasCompletedOnboarding = hasCompletedOnboarding
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id
+        case currencyCode
+        case selectedStrategy
+        case notificationsEnabled
+        case dueDateReminderEnabled
+        case monthlyReviewReminderEnabled
+        case paymentReminderEnabled
+        case languageCode
+        case hasCompletedOnboarding
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        currencyCode = try container.decode(String.self, forKey: .currencyCode)
+        selectedStrategy = try container.decode(RepaymentStrategy.self, forKey: .selectedStrategy)
+        notificationsEnabled = try container.decode(Bool.self, forKey: .notificationsEnabled)
+        dueDateReminderEnabled = try container.decode(Bool.self, forKey: .dueDateReminderEnabled)
+        monthlyReviewReminderEnabled = try container.decode(Bool.self, forKey: .monthlyReviewReminderEnabled)
+        paymentReminderEnabled = try container.decode(Bool.self, forKey: .paymentReminderEnabled)
+        languageCode = try container.decodeIfPresent(String.self, forKey: .languageCode)
+        hasCompletedOnboarding = try container.decodeIfPresent(Bool.self, forKey: .hasCompletedOnboarding) ?? false
     }
 }
