@@ -32,9 +32,11 @@ public enum DebtFlowTab: String, CaseIterable, Identifiable {
 
 public struct RootTabView: View {
     @State private var selection: DebtFlowTab
+    @State private var appState: AppStateViewModel
 
-    public init(selection: DebtFlowTab = .dashboard) {
+    public init(selection: DebtFlowTab = .dashboard, appState: AppStateViewModel = AppStateViewModel()) {
         self.selection = selection
+        self._appState = State(initialValue: appState)
     }
 
     public var body: some View {
@@ -50,6 +52,9 @@ public struct RootTabView: View {
             }
         }
         .tint(DebtFlowColors.primaryPurple)
+        .task {
+            appState.load()
+        }
     }
 }
 
@@ -58,15 +63,52 @@ private extension RootTabView {
     func tabContent(for tab: DebtFlowTab) -> some View {
         switch tab {
         case .dashboard:
-            DashboardView()
+            DashboardView(
+                viewModel: DashboardViewModel(
+                    debts: appState.debts,
+                    cashFlow: appState.cashFlow,
+                    payments: appState.payments,
+                    selectedStrategy: appState.preferences.selectedStrategy
+                ),
+                currencyCode: appState.preferences.currencyCode
+            ) { cashFlow in
+                appState.saveCashFlow(cashFlow)
+            }
+            .id(appState.revision)
         case .plan:
-            PlanView()
+            PlanView(
+                viewModel: PlanViewModel(
+                    debts: appState.debts,
+                    cashFlow: appState.cashFlow,
+                    selectedStrategy: appState.preferences.selectedStrategy
+                ),
+                currencyCode: appState.preferences.currencyCode,
+                payments: appState.payments,
+                onStrategyChanged: { strategy in
+                    appState.updateSelectedStrategy(strategy)
+                },
+                onPaymentRecorded: { debts, payments in
+                    appState.savePayments(payments, debts: debts)
+                }
+            )
+            .id(appState.revision)
         case .accounts:
-            AccountsView()
+            AccountsView(
+                viewModel: AccountsViewModel(debts: appState.debts),
+                currencyCode: appState.preferences.currencyCode
+            ) { debts in
+                appState.saveDebts(debts)
+            }
+            .id(appState.revision)
         case .milestones:
             MilestonesView()
         case .profile:
-            ProfileView()
+            ProfileView(
+                viewModel: SettingsViewModel(preferences: appState.preferences)
+            ) { preferences in
+                appState.savePreferences(preferences)
+            }
+            .id(appState.revision)
         }
     }
 }

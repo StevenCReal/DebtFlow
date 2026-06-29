@@ -96,4 +96,10 @@ public struct LocalPersistenceContainer {
         self.paymentStore = PaymentStore(directoryURL: directoryURL)
         self.userPreferencesStore = UserPreferencesStore(directoryURL: directoryURL)
     }
+
+    public static func appContainer(fileManager: FileManager = .default) -> LocalPersistenceContainer {
+        let baseURL = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? fileManager.temporaryDirectory
+        return LocalPersistenceContainer(directoryURL: baseURL.appendingPathComponent("DebtFlow", isDirectory: true))
+    }
 }

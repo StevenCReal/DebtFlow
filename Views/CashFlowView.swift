@@ -8,14 +8,16 @@ public struct CashFlowView: View {
     @State private var variableExpenses: Double
     @State private var emergencyReserveContribution: Double
     @State private var errorMessage: String?
+    private let onSave: (CashFlow) -> Void
 
-    public init(viewModel: CashFlowViewModel = CashFlowViewModel()) {
+    public init(viewModel: CashFlowViewModel = CashFlowViewModel(), onSave: @escaping (CashFlow) -> Void = { _ in }) {
         let cashFlow = viewModel.cashFlow
         self._viewModel = State(initialValue: viewModel)
         self._monthlyIncome = State(initialValue: cashFlow.monthlyIncome)
         self._fixedExpenses = State(initialValue: cashFlow.fixedExpenses)
         self._variableExpenses = State(initialValue: cashFlow.variableExpenses)
         self._emergencyReserveContribution = State(initialValue: cashFlow.emergencyReserveContribution)
+        self.onSave = onSave
     }
 
     public var body: some View {
@@ -126,6 +128,7 @@ public struct CashFlowView: View {
                 variableExpenses: max(0, variableExpenses),
                 emergencyReserveContribution: max(0, emergencyReserveContribution)
             )
+            onSave(viewModel.cashFlow)
             dismiss()
         } catch {
             errorMessage = error.localizedDescription

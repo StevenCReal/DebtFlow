@@ -1,6 +1,109 @@
 import Foundation
 import Observation
 
+@Observable
+@MainActor
+public final class AppStateViewModel {
+    public private(set) var debts: [Debt]
+    public private(set) var cashFlow: CashFlow
+    public private(set) var payments: [Payment]
+    public private(set) var preferences: UserPreferences
+    public private(set) var revision: Int
+    public private(set) var lastErrorMessage: String?
+
+    private let debtStore: DebtStoring
+    private let cashFlowStore: CashFlowStoring
+    private let paymentStore: PaymentStoring
+    private let userPreferencesStore: UserPreferencesStoring
+
+    public init(
+        debts: [Debt] = SampleData.debts,
+        cashFlow: CashFlow = SampleData.cashFlow,
+        payments: [Payment] = [],
+        preferences: UserPreferences = .defaultDebtFlowPreferences,
+        debtStore: DebtStoring = LocalPersistenceContainer.appContainer().debtStore,
+        cashFlowStore: CashFlowStoring = LocalPersistenceContainer.appContainer().cashFlowStore,
+        paymentStore: PaymentStoring = LocalPersistenceContainer.appContainer().paymentStore,
+        userPreferencesStore: UserPreferencesStoring = LocalPersistenceContainer.appContainer().userPreferencesStore
+    ) {
+        self.debts = debts
+        self.cashFlow = cashFlow
+        self.payments = payments.sorted { $0.date > $1.date }
+        self.preferences = preferences
+        self.revision = 0
+        self.debtStore = debtStore
+        self.cashFlowStore = cashFlowStore
+        self.paymentStore = paymentStore
+        self.userPreferencesStore = userPreferencesStore
+    }
+
+    public func load() {
+        do {
+            let storedDebts = try debtStore.loadDebts()
+            debts = storedDebts.isEmpty ? debts : storedDebts
+            cashFlow = try cashFlowStore.loadCashFlow() ?? cashFlow
+            payments = try paymentStore.loadPayments().sorted { $0.date > $1.date }
+            preferences = try userPreferencesStore.loadUserPreferences() ?? preferences
+            markChanged()
+        } catch {
+            lastErrorMessage = error.localizedDescription
+        }
+    }
+
+    public func saveDebts(_ debts: [Debt]) {
+        do {
+            self.debts = debts
+            try debtStore.saveDebts(debts)
+            markChanged()
+        } catch {
+            lastErrorMessage = error.localizedDescription
+        }
+    }
+
+    public func saveCashFlow(_ cashFlow: CashFlow) {
+        do {
+            self.cashFlow = cashFlow
+            try cashFlowStore.saveCashFlow(cashFlow)
+            markChanged()
+        } catch {
+            lastErrorMessage = error.localizedDescription
+        }
+    }
+
+    public func savePayments(_ payments: [Payment], debts: [Debt]) {
+        do {
+            self.payments = payments.sorted { $0.date > $1.date }
+            self.debts = debts
+            try paymentStore.savePayments(self.payments)
+            try debtStore.saveDebts(debts)
+            markChanged()
+        } catch {
+            lastErrorMessage = error.localizedDescription
+        }
+    }
+
+    public func savePreferences(_ preferences: UserPreferences) {
+        do {
+            self.preferences = preferences
+            try userPreferencesStore.saveUserPreferences(preferences)
+            markChanged()
+        } catch {
+            lastErrorMessage = error.localizedDescription
+        }
+    }
+
+    public func updateSelectedStrategy(_ strategy: RepaymentStrategy) {
+        var updatedPreferences = preferences
+        updatedPreferences.selectedStrategy = strategy
+        savePreferences(updatedPreferences)
+    }
+
+    private func markChanged() {
+        revision += 1
+        lastErrorMessage = nil
+    }
+}
+
 @MainActor
 public final class DashboardViewModel {
     public private(set) var debts: [Debt]

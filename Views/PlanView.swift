@@ -5,10 +5,22 @@ public struct PlanView: View {
     @State private var isShowingSimulation = false
     @State private var isRecordingPayment = false
     private let currencyCode: String
+    private let payments: [Payment]
+    private let onStrategyChanged: (RepaymentStrategy) -> Void
+    private let onPaymentRecorded: ([Debt], [Payment]) -> Void
 
-    public init(viewModel: PlanViewModel = PlanViewModel(), currencyCode: String = "USD") {
+    public init(
+        viewModel: PlanViewModel = PlanViewModel(),
+        currencyCode: String = "USD",
+        payments: [Payment] = [],
+        onStrategyChanged: @escaping (RepaymentStrategy) -> Void = { _ in },
+        onPaymentRecorded: @escaping ([Debt], [Payment]) -> Void = { _, _ in }
+    ) {
         self._viewModel = State(initialValue: viewModel)
         self.currencyCode = currencyCode
+        self.payments = payments
+        self.onStrategyChanged = onStrategyChanged
+        self.onPaymentRecorded = onPaymentRecorded
     }
 
     public var body: some View {
@@ -38,10 +50,11 @@ public struct PlanView: View {
         }
         .sheet(isPresented: $isRecordingPayment) {
             PaymentEntryView(
-                viewModel: PaymentRecordingViewModel(debts: viewModel.debts),
+                viewModel: PaymentRecordingViewModel(debts: viewModel.debts, payments: payments),
                 currencyCode: currencyCode
-            ) { debts, _ in
+            ) { debts, payments in
                 viewModel.updateDebts(debts)
+                onPaymentRecorded(debts, payments)
             }
         }
     }
@@ -64,7 +77,10 @@ public struct PlanView: View {
             SectionHeader("plan.strategy.title")
             Picker("plan.strategy.title", selection: Binding(
                 get: { viewModel.selectedStrategy },
-                set: { viewModel.updateStrategy($0) }
+                set: { strategy in
+                    viewModel.updateStrategy(strategy)
+                    onStrategyChanged(strategy)
+                }
             )) {
                 ForEach(RepaymentStrategy.allCases, id: \.self) { strategy in
                     Text(strategy.localizedKey).tag(strategy)

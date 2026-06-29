@@ -95,6 +95,40 @@ struct ViewModelTests {
     }
 
     @Test
+    func appStateLoadsAndPersistsSharedState() {
+        let debtStore = InMemoryDebtStore(debts: [SampleData.debts[0]])
+        let cashFlowStore = InMemoryCashFlowStore(cashFlow: SampleData.cashFlow)
+        let paymentStore = InMemoryPaymentStore(payments: [])
+        let preferencesStore = InMemoryUserPreferencesStore(preferences: .defaultDebtFlowPreferences)
+        let appState = AppStateViewModel(
+            debts: [],
+            cashFlow: CashFlow(monthlyIncome: 0, fixedExpenses: 0, variableExpenses: 0, emergencyReserveContribution: 0),
+            debtStore: debtStore,
+            cashFlowStore: cashFlowStore,
+            paymentStore: paymentStore,
+            userPreferencesStore: preferencesStore
+        )
+
+        appState.load()
+        appState.saveDebts(SampleData.debts)
+        appState.saveCashFlow(CashFlow(monthlyIncome: 6_000, fixedExpenses: 2_000, variableExpenses: 500, emergencyReserveContribution: 250))
+        appState.savePayments([
+            Payment(debtId: SampleData.debts[0].id, amount: 125, date: Date(timeIntervalSince1970: 500), paymentType: .custom)
+        ], debts: SampleData.debts)
+        appState.updateSelectedStrategy(.snowball)
+
+        #expect(appState.debts.count == SampleData.debts.count)
+        #expect(appState.cashFlow.availableForDebtPayment == 3_250)
+        #expect(appState.payments.first?.amount == 125)
+        #expect(appState.preferences.selectedStrategy == .snowball)
+        #expect(debtStore.savedDebts?.count == SampleData.debts.count)
+        #expect(cashFlowStore.savedCashFlow?.availableForDebtPayment == 3_250)
+        #expect(paymentStore.savedPayments?.first?.amount == 125)
+        #expect(preferencesStore.savedPreferences?.selectedStrategy == .snowball)
+        #expect(appState.revision >= 5)
+    }
+
+    @Test
     func onboardingAdvancesAndCompletes() {
         let viewModel = OnboardingViewModel(steps: [
             OnboardingStep(id: 0, iconName: "1.circle", titleKey: "one", messageKey: "one.message", accent: .purple),

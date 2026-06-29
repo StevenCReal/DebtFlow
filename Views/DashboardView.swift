@@ -4,10 +4,16 @@ public struct DashboardView: View {
     @State private var isEditingCashFlow = false
     private let viewModel: DashboardViewModel
     private let currencyCode: String
+    private let onCashFlowSaved: (CashFlow) -> Void
 
-    public init(viewModel: DashboardViewModel = DashboardViewModel(), currencyCode: String = "USD") {
+    public init(
+        viewModel: DashboardViewModel = DashboardViewModel(),
+        currencyCode: String = "USD",
+        onCashFlowSaved: @escaping (CashFlow) -> Void = { _ in }
+    ) {
         self.viewModel = viewModel
         self.currencyCode = currencyCode
+        self.onCashFlowSaved = onCashFlowSaved
     }
 
     public var body: some View {
@@ -26,7 +32,9 @@ public struct DashboardView: View {
         .navigationTitle("tab.dashboard")
         .debtFlowNavigationTitleDisplayMode()
         .sheet(isPresented: $isEditingCashFlow) {
-            CashFlowView(viewModel: CashFlowViewModel(cashFlow: viewModel.cashFlow))
+            CashFlowView(viewModel: CashFlowViewModel(cashFlow: viewModel.cashFlow)) { cashFlow in
+                onCashFlowSaved(cashFlow)
+            }
         }
     }
 

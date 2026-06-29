@@ -6,9 +6,14 @@ public struct ProfileView: View {
     @State private var infoSheet: ProfileInfoSheet?
 
     private let currencyCodes = ["USD", "HKD", "CNY", "EUR", "GBP"]
+    private let onPreferencesChanged: (UserPreferences) -> Void
 
-    public init(viewModel: SettingsViewModel = SettingsViewModel()) {
+    public init(
+        viewModel: SettingsViewModel = SettingsViewModel(),
+        onPreferencesChanged: @escaping (UserPreferences) -> Void = { _ in }
+    ) {
         self._viewModel = State(initialValue: viewModel)
+        self.onPreferencesChanged = onPreferencesChanged
     }
 
     public var body: some View {
@@ -169,6 +174,7 @@ public struct ProfileView: View {
     private func update(_ action: () throws -> Void) {
         do {
             try action()
+            onPreferencesChanged(viewModel.preferences)
         } catch {
             errorMessage = error.localizedDescription
         }

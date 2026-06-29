@@ -5,9 +5,17 @@ public struct AccountsView: View {
     @State private var editor: DebtEditorState?
     @State private var debtPendingDeletion: Debt?
     @State private var errorMessage: String?
+    private let currencyCode: String
+    private let onChange: ([Debt]) -> Void
 
-    public init(viewModel: AccountsViewModel = AccountsViewModel()) {
+    public init(
+        viewModel: AccountsViewModel = AccountsViewModel(),
+        currencyCode: String = "USD",
+        onChange: @escaping ([Debt]) -> Void = { _ in }
+    ) {
         self._viewModel = State(initialValue: viewModel)
+        self.currencyCode = currencyCode
+        self.onChange = onChange
     }
 
     public var body: some View {
@@ -50,6 +58,7 @@ public struct AccountsView: View {
                     case .edit:
                         try viewModel.updateDebt(debt)
                     }
+                    onChange(viewModel.debts)
                     editor = nil
                 } catch {
                     errorMessage = error.localizedDescription
@@ -68,6 +77,7 @@ public struct AccountsView: View {
                 guard let debt = debtPendingDeletion else { return }
                 do {
                     try viewModel.permanentlyDeleteDebt(id: debt.id)
+                    onChange(viewModel.debts)
                     debtPendingDeletion = nil
                 } catch {
                     errorMessage = error.localizedDescription
@@ -91,7 +101,7 @@ public struct AccountsView: View {
     private var summary: some View {
         GradientSummaryCard(
             title: "accounts.summary.title",
-            value: DebtFlowFormatters.currency(viewModel.totalBalance),
+            value: DebtFlowFormatters.currency(viewModel.totalBalance, currencyCode: currencyCode),
             subtitle: "accounts.summary.subtitle",
             progress: viewModel.debts.isEmpty ? 0 : viewModel.activeDebts.reduce(0) { $0 + viewModel.progress(for: $1) } / Double(max(viewModel.activeDebts.count, 1))
         )
@@ -124,10 +134,10 @@ public struct AccountsView: View {
             DebtCard(
                 name: debt.name,
                 type: debt.type.localizedKey,
-                balance: DebtFlowFormatters.currency(debt.balance),
+                balance: DebtFlowFormatters.currency(debt.balance, currencyCode: currencyCode),
                 apr: "\(debt.apr.formatted(.number.precision(.fractionLength(0...2))))%",
                 aprLabel: "label.apr",
-                minimumPayment: DebtFlowFormatters.currency(debt.minimumPayment),
+                minimumPayment: DebtFlowFormatters.currency(debt.minimumPayment, currencyCode: currencyCode),
                 minimumPaymentLabel: "label.minimumPayment",
                 dueDay: "\(debt.dueDay)",
                 dueDayLabel: "label.dueDay",
@@ -142,10 +152,14 @@ public struct AccountsView: View {
 
                 if debt.isActive {
                     accountAction("accounts.archive", iconName: "archivebox") {
-                        try? viewModel.archiveDebt(id: debt.id)
+                        if (try? viewModel.archiveDebt(id: debt.id)) != nil {
+                            onChange(viewModel.debts)
+                        }
                     }
                     accountAction("accounts.paidOff", iconName: "checkmark.circle") {
-                        try? viewModel.markPaidOff(id: debt.id)
+                        if (try? viewModel.markPaidOff(id: debt.id)) != nil {
+                            onChange(viewModel.debts)
+                        }
                     }
                 }
 
