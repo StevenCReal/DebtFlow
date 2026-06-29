@@ -183,3 +183,11 @@ What changed: Created the multi-currency planning model proposal covering per-de
 Verification: Documentation review completed; no app calculation code changed.  
 Decision: V1.1-019 passes Manager gate as proposal-only work.  
 Next: Start Phase 20 Monthly Review context pack, or create a separate gated multi-currency implementation task from the proposal.
+
+Date: 2026-06-29  
+Phase: Phase 20 planning  
+Task: V1.1-005  
+What changed: Defined the Monthly Review user flow, including Dashboard/Plan entry points, cash-flow review, payment confirmation, balance updates, plan generation, summary, save boundaries, empty states, and supportive copy rules.  
+Verification: Documentation review completed; no app implementation code changed.  
+Decision: V1.1-005 passes Manager gate as flow-definition work.  
+Next: V1.1-006 Monthly Review architecture design.

@@ -249,3 +249,13 @@ Key context extracted: Existing `currencyCode` is display/base preference only; 
 Missing context: No user-specific preferred base currency policy beyond the current profile setting.  
 Confidence: high  
 Next action: Use the proposal to create a separate implementation task if multi-currency is prioritized.
+
+Date: 2026-06-29  
+Task ID: V1.1-005  
+Agent: Product Architect Agent  
+Retrieved files: Complete v1.1 brief Monthly Review section, `AGENTS.md`, work board, next actions, scope proposal, models, planner, and app state view models.  
+Reason for retrieval: Define Monthly Review flow before architecture or implementation.  
+Key context extracted: Monthly Review must guide cash-flow review, payment confirmation, balance update, plan regeneration, progress, and encouragement while using local data and avoiding shame-based copy.  
+Missing context: Architecture persistence choice is intentionally deferred to V1.1-006.  
+Confidence: high  
+Next action: Design Monthly Review architecture.
