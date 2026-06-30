@@ -335,3 +335,11 @@ What changed: Added a testable notification delivery boundary, verified cleanup/
 Verification: `swift test` passed with 71 tests; generic iOS Simulator build passed; iPhone 17 simulator build/install/launch passed for `com.local.DebtFlow`.  
 Decision: P19-030 passes for local/simulator verification; keep physical-device banner delivery as a beta checklist item.  
 Next: P19-020 persistence strategy evaluation.
+
+Date: 2026-06-30  
+Phase: Post-v1.1 architecture  
+Task: P19-020  
+What changed: Completed persistence strategy evaluation comparing Codable JSON and SwiftData, with migration risks and next-step schema versioning recommendation.  
+Verification: Documentation review; latest `swift test` remains 71 tests passing from P19-030.  
+Decision: Stay on Codable JSON for v1.1/internal beta hardening; do not migrate to SwiftData until schema versioning, backups, recovery, and migration tests exist.  
+Next: P19-040 beta feedback capture template or P19-021 persistence schema versioning.

@@ -1,10 +1,10 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: P19-030 complete  
+Current task: P19-020 complete  
 Work board status: v1.1 local development milestone complete; external release not approved  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
-Test status: 68 tests passing  
+Test status: 71 tests passing  
 Completeness: v1.0 implementation complete; v1.1 local development milestone complete
 
 ## Completed Phases
@@ -36,7 +36,6 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Phase 26 v1.1 Regression and Release Review
 
 ## Pending Post-v1.1 Tasks
-- Persistence strategy evaluation
 - Internal beta release checklist
 
 ## Feature Completion
@@ -49,6 +48,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 | Planner logic | done |
 | UI | done |
 | Persistence | done |
+| Persistence strategy evaluation | done; stay on Codable JSON for now |
 | Shared app state | done |
 | ViewModels | done |
 | Design system/components | done |
@@ -100,13 +100,14 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Main tab scroll views include bottom padding for iOS floating tab bar.
 
 ## Verification
-- `swift test`: 68 tests in 12 suites passing.
+- `swift test`: 71 tests in 12 suites passing.
 - `xcodebuild -project DebtFlow.xcodeproj -scheme DebtFlow -destination 'generic/platform=iOS Simulator' build -quiet`: passing.
 - Concrete simulator build/install/launch verified on iOS 26.5 iPhone 17.
 - P19-002 UI screenshot harness passed on iPhone 17 iOS 26.5 and generated 16 screenshots under `/tmp/debtflow-screenshots/v1_1_ui_tests`.
 - P19-003 v1.1 illustrated user guide created with persistent screenshots under `Harness/assets/v1_1_screenshots`.
 - P19-004 localization and Dynamic Type audit completed; iPhone SE English accessibility-large UI screenshot walkthrough passed and generated 16 persistent screenshots under `Harness/assets/v1_1_dynamic_type_audit/se_en_accessibility_large`.
 - P19-030 notification delivery verification completed; `swift test` passes with 71 tests and iPhone 17 simulator build/install/launch passed for `com.local.DebtFlow`.
+- P19-020 persistence strategy evaluation completed; recommendation is to stay on Codable JSON and add explicit local schema versioning before any SwiftData migration.
 - Screenshots captured:
   - `/tmp/debtflow-screenshots/debtflow-launch-app.png`
   - `/tmp/debtflow-screenshots/debtflow-dashboard-padding-wait.png`
@@ -114,7 +115,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 ## Known Issues
 - Real-device walkthrough screenshots are not complete.
 - Multi-currency debt planning is not implemented; V1.1-019 defines the required model and gates before calculation changes.
-- SwiftData integration remains unevaluated; current persistence uses local Codable JSON stores.
+- SwiftData migration is not recommended yet; current persistence uses local Codable JSON stores and needs explicit local schema versioning before migration.
 - App Store/TestFlight packaging, signing, provisioning, and store metadata are out of scope until a separate red approval.
 - Physical-device notification banner delivery remains recommended before external beta because simulator privacy controls did not expose a notifications service.
 - Dashboard `Start review` can sit close to the floating tab bar on iPhone SE with English accessibility-large text; Plan tab Review remains usable, and Dashboard compact-layout polish is recommended before external beta.
@@ -126,10 +127,10 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-P19-030 notification delivery verification completed. Notification scheduling now has test coverage for cleanup, authorization denial, and successful local scheduling.
+P19-020 persistence strategy evaluation completed. Recommendation is to keep Codable JSON for v1.1/internal beta hardening and make P19-021 a schema-versioning/migration-plan task.
 
 ## Last Human Feedback Summary
 Human approved continuing yellow and red tasks today. V1.1-018 proceeded as a red report task; no external release was performed.
 
 ## Next Recommended Action
-Next recommended action is P19-020 persistence strategy evaluation.
+Next recommended action is P19-040 beta feedback capture template, or P19-021 persistence schema versioning if data durability is prioritized.

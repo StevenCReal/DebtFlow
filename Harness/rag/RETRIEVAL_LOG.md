@@ -439,3 +439,13 @@ Key context extracted: Existing planner tests covered request creation, but deli
 Missing context: Physical-device delivered notification banner screenshot.  
 Confidence: high  
 Next action: Persistence strategy evaluation.
+
+Date: 2026-06-30  
+Task ID: P19-020  
+Agent: Persistence Agent / iOS Architect Agent  
+Retrieved files: Local JSON stores, JSON file store, core models, backup model/exporter, AppState persistence wiring, persistence tests, restore proposal, multi-currency proposal, scope proposal, and risk register.  
+Reason for retrieval: Evaluate SwiftData migration versus staying with Codable JSON.  
+Key context extracted: Current data is small, local-first, inspectable, and aligned with Codable backup export; missing piece is explicit local schema versioning, not a database framework.  
+Missing context: Real-world beta data volume and corruption cases.  
+Confidence: high  
+Next action: Beta feedback template or persistence schema versioning.

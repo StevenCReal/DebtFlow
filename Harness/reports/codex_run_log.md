@@ -1183,3 +1183,27 @@ Blocked: None for simulator/local verification
 Decisions: Verify notification permission behavior through injected delivery tests because local `simctl privacy` does not expose notifications  
 Risks: Real-device notification delivery can still differ due to OS settings, Focus, and notification summary  
 Next: Persistence strategy evaluation
+
+## 2026-06-30 - P19-020
+
+Agent Run Report  
+Phase: Post-v1.1 architecture  
+Task ID: P19-020  
+Owner: Persistence Agent / iOS Architect Agent  
+Risk: Yellow  
+Files changed: Persistence strategy report, eval, context pack, status, next actions, progress, retrieval, run log, and token records  
+Implemented: Documentation-only persistence recommendation; no storage migration or app feature implementation  
+Verification: Documentation review; latest `swift test` baseline remains 71 tests passing  
+Gate: Pass  
+Issues: Local schema versioning and migration registry are still future work  
+Next: P19-040 beta feedback capture template or P19-021 persistence schema versioning
+
+Manager Report  
+Phase: Post-v1.1 architecture  
+Task: P19-020  
+Work board: P19-020 done  
+Subagents: Persistence/iOS architecture responsibility applied  
+Blocked: None for evaluation  
+Decisions: Stay on Codable JSON; defer SwiftData until a clear product/scale need and tested migration plan exist  
+Risks: Future multi-currency, restore, or import work must not proceed without schema/versioning discipline  
+Next: Beta feedback template or schema versioning task

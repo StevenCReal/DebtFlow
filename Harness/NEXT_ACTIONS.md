@@ -1,6 +1,6 @@
 # Next Actions
 
-1. Start P19-020 persistence strategy evaluation.
+1. Start P19-040 beta feedback capture template, or P19-021 persistence schema versioning if data durability is prioritized.
 2. Use the UI screenshot harness as the repeatable capture path for future guide and localization updates.
 3. Keep one physical-device notification banner smoke test in the beta checklist.
 4. Keep external release/TestFlight/App Store approval separate.
@@ -9,3 +9,4 @@
 7. If multi-currency implementation is prioritized, create a new gated task from `Harness/reports/v1_1_multi_currency_planning_model.md` before code changes.
 8. Keep JSON restore/overwrite gated despite today's red-task approval; destructive behavior still needs an explicit implementation plan.
 9. Keep TestFlight/App Store work gated behind release-track checklist and explicit shipping approval.
+10. Do not migrate to SwiftData until explicit schema versioning, backup, recovery, and migration tests exist.
