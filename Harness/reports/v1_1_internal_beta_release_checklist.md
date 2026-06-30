@@ -109,7 +109,7 @@ DebtFlow is a local-first debt payoff planner that helps users organize debts, c
 | Data collection inventory | draft | Current app stores data locally and has no backend. |
 | Third-party SDK inventory | pending | Confirm no analytics/ads/crash SDKs are added before release. |
 | App privacy answers | pending | Must be completed in App Store Connect before release. |
-| Privacy policy URL | GitHub Pages prepared | Enable GitHub Pages from `/docs` to publish the privacy page. |
+| Privacy policy URL | done | `https://stevencreal.github.io/DebtFlow/privacy/` returns HTTP 200. |
 | Local backup warning | done | Backup export warns about sensitive local JSON. |
 | No tracking | expected | Confirm no tracking SDKs or identifiers before submission. |
 | No bank sync/auth/cloud | done | Product boundary preserved. |
@@ -169,7 +169,7 @@ Before distribution, prepare screenshots that are:
 | Local bundle ID `com.local.DebtFlow` | High | Replace with owned bundle ID. |
 | Temporary app icon needs approval | Medium | Approve beta icon or replace with final artwork. |
 | App Store privacy answers not completed | High | Complete data inventory and App Store Connect privacy details. |
-| Privacy policy/support URL not hosted | Medium/High | Enable GitHub Pages from `/docs` and verify both URLs before upload/review. |
+| Privacy policy/support URL not hosted | resolved | Privacy and support URLs return HTTP 200. |
 | Physical-device notification banner not captured | Medium | Run one real-device smoke test. |
 | No explicit release approval | High | Human must approve upload/distribution. |
 

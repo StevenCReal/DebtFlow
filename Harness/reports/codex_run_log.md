@@ -1351,3 +1351,27 @@ Blocked: Public URLs not live until GitHub Pages is enabled and branch is pushed
 Decisions: Use GitHub Pages instead of a paid domain  
 Risks: App Store Connect/TestFlight may still require metadata completion before upload or review  
 Next: Enable Pages and verify URLs
+
+## 2026-06-30 - GitHub Pages Verification
+
+Agent Run Report  
+Phase: Internal beta release preflight  
+Task ID: GitHub Pages verification  
+Owner: Release Agent / Manager Agent  
+Risk: Red  
+Files changed: Internal beta checklist/preflight, status, next actions, progress, retrieval, run log  
+Implemented: Documentation/status update only  
+Verification: Privacy URL and support URL return HTTP 200 and expected titles  
+Gate: Pass  
+Issues: Upload/distribution still requires explicit approval  
+Next: Decide whether to approve internal TestFlight upload
+
+Manager Report  
+Phase: Internal beta release preflight  
+Task: GitHub Pages verification  
+Work board: Release-track action outside implementation board  
+Subagents: Release/Manager responsibility applied  
+Blocked: TestFlight upload remains blocked pending explicit approval  
+Decisions: Use GitHub Pages URLs for App Store Connect metadata  
+Risks: App Store Connect metadata/upload may still expose account-specific blockers  
+Next: Upload approval decision

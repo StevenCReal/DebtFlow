@@ -54,7 +54,7 @@ The next blockers are human-owned release/upload decisions:
 | Bundle ID must exist in Apple Developer | Register/confirm `com.stevenchen.DebtFlow`. |
 | App Icon is temporary | Approve the generated internal beta icon or provide final artwork. |
 | App Store Connect app record | Confirm whether the app record exists or should be created manually. |
-| Privacy/support URLs | GitHub Pages site prepared under `/docs`; enable Pages to publish `https://stevencreal.github.io/DebtFlow/privacy/` and `https://stevencreal.github.io/DebtFlow/support/`. |
+| Privacy/support URLs | Pass. GitHub Pages returns HTTP 200 for `https://stevencreal.github.io/DebtFlow/privacy/` and `https://stevencreal.github.io/DebtFlow/support/`. |
 | Upload approval | Explicitly approve an upload action after blockers are resolved. |
 
 ## Recommended Next Action
@@ -71,4 +71,4 @@ Ask the human owner for:
 
 ## Decision
 
-Internal beta release preparation is partially complete. Local Release archive is healthy and versioned as `1.1 (2)` with bundle ID `com.stevenchen.DebtFlow` and a compiled temporary App Icon. GitHub Pages files are prepared in `/docs`, with planned URLs `https://stevencreal.github.io/DebtFlow/privacy/` and `https://stevencreal.github.io/DebtFlow/support/`. Upload/distribution remains blocked until explicit upload approval is given.
+Internal beta release preparation is partially complete. Local Release archive is healthy and versioned as `1.1 (2)` with bundle ID `com.stevenchen.DebtFlow` and a compiled temporary App Icon. GitHub Pages privacy/support URLs are live. Upload/distribution remains blocked until explicit upload approval is given.

@@ -1,6 +1,6 @@
 # Next Actions
 
-1. Enable GitHub Pages from `/docs`, verify `https://stevencreal.github.io/DebtFlow/privacy/` and `https://stevencreal.github.io/DebtFlow/support/`, then decide whether to approve internal TestFlight upload.
+1. Decide whether to approve internal TestFlight upload.
 2. Use the UI screenshot harness as the repeatable capture path for future guide and localization updates.
 3. Keep one physical-device notification banner smoke test in the beta checklist.
 4. Keep external release/TestFlight/App Store approval separate.

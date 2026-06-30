@@ -391,3 +391,11 @@ What changed: Prepared GitHub Pages files under `/docs` for the support and priv
 Verification: Documentation/static file review; planned URLs are `https://stevencreal.github.io/DebtFlow/privacy/` and `https://stevencreal.github.io/DebtFlow/support/` once GitHub Pages is enabled from `/docs`.  
 Decision: Use GitHub Pages instead of a paid domain.  
 Next: Enable GitHub Pages in the GitHub repository settings and verify both URLs.
+
+Date: 2026-06-30  
+Phase: Internal beta release preflight  
+Task: GitHub Pages verification  
+What changed: Verified GitHub Pages privacy and support URLs are live.  
+Verification: `curl -L -I https://stevencreal.github.io/DebtFlow/privacy/` returned HTTP 200; `curl -L -I https://stevencreal.github.io/DebtFlow/support/` returned HTTP 200; page titles match DebtFlow Privacy Policy and DebtFlow Support.  
+Decision: Privacy/support URL blocker is resolved for internal beta metadata.  
+Next: Decide whether to approve internal TestFlight upload.
