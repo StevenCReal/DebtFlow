@@ -43,6 +43,7 @@
 		918929F93229956B4897D799 /* AppViewModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D600874FB263ABA0478BB7 /* AppViewModels.swift */; };
 		A87FB5D8E5D96D374A312569 /* MonthlyReviewService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B13E37B10D5BF5781CD9D12 /* MonthlyReviewService.swift */; };
 		B2506A9AABB5FB9F6E3C3020 /* DesignSystemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A34AD7E57990E8A6F1E1FFE /* DesignSystemTests.swift */; };
+		B2C0EDEFE57FED6B99C496B3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8935EEDAC27268F062ACA968 /* Assets.xcassets */; };
 		B6F6942CC0CACBA8892992D1 /* LocalStores.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3D4CB05E486A3104673948D /* LocalStores.swift */; };
 		B6FE038F992D7A1695BFB813 /* MonthlyReviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29E9907EDBDCD0ED625B9CC /* MonthlyReviewTests.swift */; };
 		BDF477FB7099EF8CD8015A6B /* ScenarioComparisonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD134BD562B168DAB476C008 /* ScenarioComparisonTests.swift */; };
@@ -102,6 +103,7 @@
 		804712A06B1C0B50DCFF5CC2 /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
 		83366E98AB7F917E6B930AD7 /* DebtFlowIOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtFlowIOSApp.swift; sourceTree = "<group>"; };
 		8454C11F68C7EADEB33F061E /* BackupExporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupExporterTests.swift; sourceTree = "<group>"; };
+		8935EEDAC27268F062ACA968 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8B13E37B10D5BF5781CD9D12 /* MonthlyReviewService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthlyReviewService.swift; sourceTree = "<group>"; };
 		8B16A9D610576D7C2A95E425 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		94232DA65606F305FF658517 /* PaymentStatusService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentStatusService.swift; sourceTree = "<group>"; };
@@ -161,6 +163,7 @@
 		120E7DB3A4EE9B9978690F84 /* AppTarget */ = {
 			isa = PBXGroup;
 			children = (
+				8935EEDAC27268F062ACA968 /* Assets.xcassets */,
 				83366E98AB7F917E6B930AD7 /* DebtFlowIOSApp.swift */,
 				D92B5D1E5BA36EFC308EB218 /* Info.plist */,
 				C66EFE5E9E5F480A51170914 /* LaunchScreen.storyboard */,
@@ -411,6 +414,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B2C0EDEFE57FED6B99C496B3 /* Assets.xcassets in Resources */,
 				3BEE7EF00A9F1FEAEA81E9CA /* LaunchScreen.storyboard in Resources */,
 				30AA9ACAF46BD44201B3726E /* Localizable.strings in Resources */,
 			);
@@ -521,7 +525,7 @@
 		3EDDDB9473D78DF8189BDA66 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 92ADYB9LJW;
@@ -530,7 +534,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.local.DebtFlow;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stevenchen.DebtFlow;
 				PRODUCT_NAME = DebtFlow;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -642,7 +646,7 @@
 		7C426D54DFC33C23CAB4BFA7 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 92ADYB9LJW;
@@ -651,7 +655,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.local.DebtFlow;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stevenchen.DebtFlow;
 				PRODUCT_NAME = DebtFlow;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";

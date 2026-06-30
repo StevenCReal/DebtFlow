@@ -1,6 +1,6 @@
 # Next Actions
 
-1. Provide internal beta release identity/assets: owned bundle ID, App Icon direction/approval, support URL, privacy URL, and upload approval decision.
+1. Make `https://debtflow.app/support` and `https://debtflow.app/privacy` live, then decide whether to approve internal TestFlight upload.
 2. Use the UI screenshot harness as the repeatable capture path for future guide and localization updates.
 3. Keep one physical-device notification banner smoke test in the beta checklist.
 4. Keep external release/TestFlight/App Store approval separate.
@@ -12,4 +12,4 @@
 10. Do not migrate to SwiftData until explicit schema versioning, backup, recovery, and migration tests exist.
 11. Use `Harness/reports/v1_1_beta_feedback_template.md` for tester feedback capture.
 12. Use `Harness/reports/v1_1_internal_beta_release_checklist.md` before any TestFlight/App Store action.
-13. Review `Harness/reports/v1_1_internal_beta_preflight.md`; local archive is ready as `1.1 (2)` but still uses `com.local.DebtFlow`.
+13. Review `Harness/reports/v1_1_internal_beta_preflight.md`; local archive is ready as `1.1 (2)` with bundle ID `com.stevenchen.DebtFlow`.

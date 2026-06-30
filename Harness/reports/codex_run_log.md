@@ -1279,3 +1279,27 @@ Blocked: Upload/distribution blocked by missing bundle ID, App Icon, URLs/privac
 Decisions: Prepare archive locally but do not upload or invite testers  
 Risks: TestFlight/App Store actions remain red  
 Next: Collect release identity/assets
+
+## 2026-06-30 - Internal Beta Identity And Assets
+
+Agent Run Report  
+Phase: Internal beta release preflight  
+Task ID: Internal beta identity/assets  
+Owner: Release Agent / Manager Agent  
+Risk: Red  
+Files changed: Bundle ID config, generated Xcode project, temporary App Icon asset catalog, support/privacy draft pages, internal beta reports, status, next actions, progress, retrieval, run log  
+Implemented: Bundle ID set to `com.stevenchen.DebtFlow`; temporary internal beta App Icon added; support/privacy static pages drafted  
+Verification: `swift test` passed with 71 tests; generic iOS Simulator build passed; Release archive passed with `com.stevenchen.DebtFlow`, `1.1 (2)`, and compiled App Icon assets  
+Gate: Partial pass  
+Issues: Support/privacy pages are not live; upload approval has not been given  
+Next: Deploy URLs and decide whether to approve internal TestFlight upload
+
+Manager Report  
+Phase: Internal beta release preflight  
+Task: Internal beta identity/assets  
+Work board: Release-track action outside implementation board  
+Subagents: Release/Manager responsibility applied  
+Blocked: Upload/distribution blocked by live URL and explicit approval requirements  
+Decisions: Use `com.stevenchen.DebtFlow`, `https://debtflow.app/support`, and `https://debtflow.app/privacy` as selected beta defaults  
+Risks: Temporary icon is acceptable only for internal beta unless approved as final branding  
+Next: Host URLs and approve/decline upload

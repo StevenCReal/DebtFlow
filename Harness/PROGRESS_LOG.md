@@ -367,3 +367,11 @@ What changed: Updated version/build configuration to `1.1 (2)`, regenerated Xcod
 Verification: `swift test` passed with 71 tests; generic iOS Simulator build passed; Release archive passed and reports version `1.1`, build `2`.  
 Decision: Local archive path is healthy; upload remains blocked by bundle ID, App Icon, URLs/privacy metadata, and explicit upload approval.  
 Next: Human owner provides release identity/assets and confirms whether to proceed to internal TestFlight upload.
+
+Date: 2026-06-30  
+Phase: Internal beta release preflight  
+Task: Internal beta identity/assets  
+What changed: Set bundle ID to `com.stevenchen.DebtFlow`, added a temporary internal beta App Icon asset, generated draft support/privacy HTML pages, regenerated the Xcode project, and verified Release archive.  
+Verification: `swift test` passed with 71 tests; generic iOS Simulator build passed; Release archive passed and reports bundle ID `com.stevenchen.DebtFlow`, version `1.1`, build `2`, with App Icon assets compiled.  
+Decision: Local archive is ready for the selected bundle ID. Upload remains blocked until support/privacy pages are live and explicit upload approval is given.  
+Next: Deploy support/privacy pages and decide whether to approve internal TestFlight upload.

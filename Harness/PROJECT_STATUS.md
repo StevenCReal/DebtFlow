@@ -123,7 +123,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - SwiftData migration is not recommended yet; current persistence uses local Codable JSON stores and needs explicit local schema versioning before migration.
 - App Store/TestFlight packaging, signing, provisioning, and store metadata are out of scope until a separate red approval.
 - Internal beta checklist identifies blockers: production bundle ID, app icon asset, privacy metadata, support/privacy URLs, physical-device notification smoke test, and explicit release-track approval.
-- Current archive still uses local bundle ID `com.local.DebtFlow`; upload remains blocked until an owned bundle ID and App Icon are provided/approved.
+- Current release identity is set to `com.stevenchen.DebtFlow`; archive succeeds with a temporary App Icon. Upload remains blocked until support/privacy URLs are live and explicit upload approval is given.
 - Physical-device notification banner delivery remains recommended before external beta because simulator privacy controls did not expose a notifications service.
 - Dashboard `Start review` can sit close to the floating tab bar on iPhone SE with English accessibility-large text; Plan tab Review remains usable, and Dashboard compact-layout polish is recommended before external beta.
 - `Harness/reports/final_v1_report.md` reflects the P18 release-review moment; P19 documents capture post-P18 polish.
@@ -134,10 +134,10 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-Internal beta preflight started. Local Release archive succeeds as `1.1 (2)`, but upload/distribution remains blocked by bundle ID, App Icon, URLs/privacy metadata, and explicit upload approval.
+Internal beta preflight started. Local Release archive succeeds as `1.1 (2)`, with bundle ID set to `com.stevenchen.DebtFlow` and a temporary internal beta icon added. Draft support/privacy pages are in `ReleaseSite/`. Upload/distribution remains blocked by live URLs and explicit upload approval.
 
 ## Last Human Feedback Summary
 Human approved continuing yellow and red tasks today. V1.1-018 proceeded as a red report task; no external release was performed.
 
 ## Next Recommended Action
-Next recommended action is to provide release identity/assets: owned bundle ID, App Icon direction/approval, support URL, privacy URL, and upload approval decision.
+Next recommended action is to make `https://debtflow.app/support` and `https://debtflow.app/privacy` live, then decide whether to approve internal TestFlight upload.

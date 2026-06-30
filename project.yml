@@ -43,9 +43,9 @@ targets:
           - UIInterfaceOrientationLandscapeRight
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.local.DebtFlow
+        PRODUCT_BUNDLE_IDENTIFIER: com.stevenchen.DebtFlow
         PRODUCT_NAME: DebtFlow
-        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: 92ADYB9LJW
   DebtFlowTests:

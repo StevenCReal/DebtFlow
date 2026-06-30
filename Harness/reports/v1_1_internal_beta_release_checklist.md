@@ -31,10 +31,10 @@ Those require an explicit release-track approval after this checklist is reviewe
 
 | Area | Current state | Release implication |
 |---|---|---|
-| Bundle identifier | `com.local.DebtFlow` | Must be replaced with an owned production/beta bundle ID before upload. |
+| Bundle identifier | `com.stevenchen.DebtFlow` | Must be registered/confirmed in Apple Developer before upload. |
 | Development team | `92ADYB9LJW` in `project.yml` | Confirm it is the intended Apple Developer team. |
 | Version | `MARKETING_VERSION = 1.1`, build `2` | Updated during internal beta preflight. |
-| App icon | `ASSETCATALOG_COMPILER_APPICON_NAME` is empty | Add or approve a real app icon asset catalog before upload. |
+| App icon | Temporary internal beta App Icon added | Approve for beta or replace with final artwork before upload. |
 | Launch screen | `AppTarget/LaunchScreen.storyboard` exists | Pass for launch screen presence. |
 | Screenshots | Internal screenshot packs exist under `Harness/assets` | Need App Store/TestFlight-ready device screenshots if distribution begins. |
 | Privacy | Local-first app, no backend/auth/cloud | App privacy details still need formal App Store Connect answers. |
@@ -92,9 +92,9 @@ Choose one before doing any release work:
 | Subtitle | Local debt payoff planner |
 | Category | Finance |
 | Age rating | To be completed in App Store Connect |
-| Support URL | pending |
+| Support URL | `https://debtflow.app/support` |
 | Marketing URL | optional/pending |
-| Privacy Policy URL | pending if external distribution starts |
+| Privacy Policy URL | `https://debtflow.app/privacy` |
 | Copyright | pending |
 | Review notes | Explain local-only data, no bank sync, no financial advice, simulator-tested local notifications |
 
@@ -109,7 +109,7 @@ DebtFlow is a local-first debt payoff planner that helps users organize debts, c
 | Data collection inventory | draft | Current app stores data locally and has no backend. |
 | Third-party SDK inventory | pending | Confirm no analytics/ads/crash SDKs are added before release. |
 | App privacy answers | pending | Must be completed in App Store Connect before release. |
-| Privacy policy URL | pending | Needed for external distribution/public product page expectations. |
+| Privacy policy URL | draft available | Host `ReleaseSite/privacy.html` at `https://debtflow.app/privacy`. |
 | Local backup warning | done | Backup export warns about sensitive local JSON. |
 | No tracking | expected | Confirm no tracking SDKs or identifiers before submission. |
 | No bank sync/auth/cloud | done | Product boundary preserved. |
@@ -167,9 +167,9 @@ Before distribution, prepare screenshots that are:
 | Blocker | Severity | Required action |
 |---|---|---|
 | Local bundle ID `com.local.DebtFlow` | High | Replace with owned bundle ID. |
-| Missing app icon asset | High | Add app icon and verify install. |
+| Temporary app icon needs approval | Medium | Approve beta icon or replace with final artwork. |
 | App Store privacy answers not completed | High | Complete data inventory and App Store Connect privacy details. |
-| Privacy policy/support URL missing | Medium/High | Provide URLs before external distribution. |
+| Privacy policy/support URL not hosted | Medium/High | Deploy `ReleaseSite/privacy.html` and `ReleaseSite/support.html` to `debtflow.app`. |
 | Physical-device notification banner not captured | Medium | Run one real-device smoke test. |
 | No explicit release approval | High | Human must approve upload/distribution. |
 

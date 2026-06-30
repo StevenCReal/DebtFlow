@@ -9,10 +9,10 @@ Internal beta release preparation has started. The local project now archives as
 
 The next blockers are human-owned release identity and asset decisions:
 
-1. Replace `com.local.DebtFlow` with an owned bundle identifier.
+1. Confirm `com.stevenchen.DebtFlow` is available in the Apple Developer account.
 2. Confirm the Apple Developer team is the intended team.
-3. Add/approve an App Icon asset.
-4. Provide privacy/support URLs if App Store Connect/TestFlight distribution begins.
+3. Confirm the temporary internal beta App Icon is acceptable.
+4. Host the selected privacy/support URLs before App Store Connect submission.
 5. Confirm whether to upload to internal TestFlight.
 
 ## What Changed
@@ -40,7 +40,7 @@ The next blockers are human-owned release identity and asset decisions:
 
 | Field | Value |
 |---|---|
-| Bundle ID | `com.local.DebtFlow` |
+| Bundle ID | `com.stevenchen.DebtFlow` |
 | Version | `1.1` |
 | Build | `2` |
 | Team | `92ADYB9LJW` |
@@ -50,10 +50,10 @@ The next blockers are human-owned release identity and asset decisions:
 
 | Blocker | Required input/action |
 |---|---|
-| Bundle ID is local | Provide the owned bundle identifier to use, for example `com.yourdomain.DebtFlow`. |
-| App Icon missing | Provide/approve an icon direction, or allow a temporary internal beta icon. |
+| Bundle ID must exist in Apple Developer | Register/confirm `com.stevenchen.DebtFlow`. |
+| App Icon is temporary | Approve the generated internal beta icon or provide final artwork. |
 | App Store Connect app record | Confirm whether the app record exists or should be created manually. |
-| Privacy/support URLs | Provide URLs if moving beyond local-only QA. |
+| Privacy/support URLs | Host `ReleaseSite/privacy.html` at `https://debtflow.app/privacy` and `ReleaseSite/support.html` at `https://debtflow.app/support`. |
 | Upload approval | Explicitly approve an upload action after blockers are resolved. |
 
 ## Recommended Next Action
@@ -61,14 +61,14 @@ The next blockers are human-owned release identity and asset decisions:
 Ask the human owner for:
 
 ```text
-1. Desired bundle identifier:
+1. Confirm bundle identifier `com.stevenchen.DebtFlow`:
 2. Confirm Apple Developer team ID 92ADYB9LJW is correct: yes/no
-3. App Icon direction or permission to create a temporary internal beta icon:
-4. Support URL:
-5. Privacy Policy URL:
+3. Approve temporary internal beta App Icon:
+4. Support URL: `https://debtflow.app/support`
+5. Privacy Policy URL: `https://debtflow.app/privacy`
 6. Confirm whether to proceed to internal TestFlight upload after blockers are fixed: yes/no
 ```
 
 ## Decision
 
-Internal beta release preparation is partially complete. Local Release archive is healthy and versioned as `1.1 (2)`. Upload/distribution remains blocked by release identity/assets and explicit upload approval.
+Internal beta release preparation is partially complete. Local Release archive is healthy and versioned as `1.1 (2)` with bundle ID `com.stevenchen.DebtFlow` and a compiled temporary App Icon. Upload/distribution remains blocked until `https://debtflow.app/support` and `https://debtflow.app/privacy` are live and explicit upload approval is given.
