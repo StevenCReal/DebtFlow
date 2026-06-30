@@ -92,9 +92,9 @@ Choose one before doing any release work:
 | Subtitle | Local debt payoff planner |
 | Category | Finance |
 | Age rating | To be completed in App Store Connect |
-| Support URL | `https://debtflow.app/support` |
+| Support URL | `https://stevencreal.github.io/DebtFlow/support/` |
 | Marketing URL | optional/pending |
-| Privacy Policy URL | `https://debtflow.app/privacy` |
+| Privacy Policy URL | `https://stevencreal.github.io/DebtFlow/privacy/` |
 | Copyright | pending |
 | Review notes | Explain local-only data, no bank sync, no financial advice, simulator-tested local notifications |
 
@@ -109,7 +109,7 @@ DebtFlow is a local-first debt payoff planner that helps users organize debts, c
 | Data collection inventory | draft | Current app stores data locally and has no backend. |
 | Third-party SDK inventory | pending | Confirm no analytics/ads/crash SDKs are added before release. |
 | App privacy answers | pending | Must be completed in App Store Connect before release. |
-| Privacy policy URL | draft available | Host `ReleaseSite/privacy.html` at `https://debtflow.app/privacy`. |
+| Privacy policy URL | GitHub Pages prepared | Enable GitHub Pages from `/docs` to publish the privacy page. |
 | Local backup warning | done | Backup export warns about sensitive local JSON. |
 | No tracking | expected | Confirm no tracking SDKs or identifiers before submission. |
 | No bank sync/auth/cloud | done | Product boundary preserved. |
@@ -169,7 +169,7 @@ Before distribution, prepare screenshots that are:
 | Local bundle ID `com.local.DebtFlow` | High | Replace with owned bundle ID. |
 | Temporary app icon needs approval | Medium | Approve beta icon or replace with final artwork. |
 | App Store privacy answers not completed | High | Complete data inventory and App Store Connect privacy details. |
-| Privacy policy/support URL not hosted | Medium/High | Deploy `ReleaseSite/privacy.html` and `ReleaseSite/support.html` to `debtflow.app`. |
+| Privacy policy/support URL not hosted | Medium/High | Enable GitHub Pages from `/docs` and verify both URLs before upload/review. |
 | Physical-device notification banner not captured | Medium | Run one real-device smoke test. |
 | No explicit release approval | High | Human must approve upload/distribution. |
 

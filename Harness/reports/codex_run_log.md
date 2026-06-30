@@ -1303,3 +1303,51 @@ Blocked: Upload/distribution blocked by live URL and explicit approval requireme
 Decisions: Use `com.stevenchen.DebtFlow`, `https://debtflow.app/support`, and `https://debtflow.app/privacy` as selected beta defaults  
 Risks: Temporary icon is acceptable only for internal beta unless approved as final branding  
 Next: Host URLs and approve/decline upload
+
+## 2026-06-30 - No-Domain Internal Beta Adjustment
+
+Agent Run Report  
+Phase: Internal beta release preflight  
+Task ID: No-domain internal beta adjustment  
+Owner: Release Agent / Manager Agent  
+Risk: Red  
+Files changed: Internal beta metadata draft, export options plist, internal beta reports, status, next actions, progress, retrieval, run log  
+Implemented: Documentation and local export preparation only; no upload or distribution  
+Verification: Documentation review; Apple official internal tester and privacy URL references checked; local IPA export succeeded  
+Gate: Partial pass  
+Issues: Public privacy/support URLs are deferred; App Store Connect may still require privacy URL metadata before upload/review  
+Next: Decide upload approval or continue with local IPA/device testing
+
+Manager Report  
+Phase: Internal beta release preflight  
+Task: No-domain internal beta adjustment  
+Work board: Release-track action outside implementation board  
+Subagents: Release/Manager responsibility applied  
+Blocked: Upload/distribution still requires explicit approval and may require App Store Connect metadata completion  
+Decisions: Avoid paid domain; use free hosting if public privacy/support URLs become required  
+Risks: App Store Connect requirements may block upload/review until a privacy URL is live  
+Next: Upload approval or local export
+
+## 2026-06-30 - GitHub Pages Privacy And Support
+
+Agent Run Report  
+Phase: Internal beta release preflight  
+Task ID: GitHub Pages privacy/support setup  
+Owner: Release Agent / Manager Agent  
+Risk: Red  
+Files changed: `/docs` GitHub Pages site, internal beta metadata/checklist/preflight, status, next actions, progress, retrieval, run log  
+Implemented: Static GitHub Pages privacy/support pages; no upload or distribution  
+Verification: Static file review; Git remote confirms expected Pages base path `StevenCReal/DebtFlow`  
+Gate: Partial pass  
+Issues: GitHub Pages still needs to be enabled in repository settings after push  
+Next: Enable GitHub Pages from `/docs`, verify URLs, then decide upload approval
+
+Manager Report  
+Phase: Internal beta release preflight  
+Task: GitHub Pages privacy/support setup  
+Work board: Release-track action outside implementation board  
+Subagents: Release/Manager responsibility applied  
+Blocked: Public URLs not live until GitHub Pages is enabled and branch is pushed  
+Decisions: Use GitHub Pages instead of a paid domain  
+Risks: App Store Connect/TestFlight may still require metadata completion before upload or review  
+Next: Enable Pages and verify URLs

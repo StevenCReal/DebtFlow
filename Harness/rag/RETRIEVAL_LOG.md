@@ -489,3 +489,23 @@ Key context extracted: Xcode can create the development provisioning profile for
 Missing context: Live hosting for `debtflow.app` support/privacy pages and explicit upload approval.  
 Confidence: high  
 Next action: Deploy support/privacy pages or approve upload after URLs are live.
+
+Date: 2026-06-30  
+Task ID: No-domain internal beta adjustment  
+Agent: Release Agent / Manager Agent  
+Retrieved files: Internal beta preflight/checklist, release status records, and Apple official App Store Connect references for internal testers and privacy URLs.  
+Reason for retrieval: Adjust internal beta plan after user said paid domain/URLs are not needed for now.  
+Key context extracted: Internal TestFlight can continue as a preparation track, but App Store Connect app privacy metadata requires a privacy policy URL for app metadata; free hosting is the practical no-cost path if required.  
+Missing context: App Store Connect account state and whether upload UI blocks without privacy/support URLs for this app record.  
+Confidence: medium-high  
+Next action: Upload approval or local IPA export.
+
+Date: 2026-06-30  
+Task ID: GitHub Pages privacy/support setup  
+Agent: Release Agent / Manager Agent  
+Retrieved files: Git remote, ReleaseSite drafts, internal beta metadata/checklist/preflight, and GitHub Pages source guidance.  
+Reason for retrieval: User chose GitHub Pages instead of a paid domain for privacy/support URLs.  
+Key context extracted: Repository remote is `StevenCReal/DebtFlow`, so GitHub Pages URLs should be `https://stevencreal.github.io/DebtFlow/privacy/` and `/support/` when Pages is enabled from `/docs`.  
+Missing context: Whether GitHub Pages is enabled in repository settings.  
+Confidence: high  
+Next action: Enable GitHub Pages and verify URLs.

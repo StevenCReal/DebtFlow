@@ -375,3 +375,19 @@ What changed: Set bundle ID to `com.stevenchen.DebtFlow`, added a temporary inte
 Verification: `swift test` passed with 71 tests; generic iOS Simulator build passed; Release archive passed and reports bundle ID `com.stevenchen.DebtFlow`, version `1.1`, build `2`, with App Icon assets compiled.  
 Decision: Local archive is ready for the selected bundle ID. Upload remains blocked until support/privacy pages are live and explicit upload approval is given.  
 Next: Deploy support/privacy pages and decide whether to approve internal TestFlight upload.
+
+Date: 2026-06-30  
+Phase: Internal beta release preflight  
+Task: No-domain internal beta adjustment  
+What changed: Deferred paid-domain support/privacy URLs, added internal TestFlight metadata draft, and added a local debugging export options plist for non-upload IPA export.  
+Verification: Documentation review; Apple official App Store Connect references checked for internal testers and privacy URL requirements; local IPA export succeeded at `/tmp/DebtFlowInternalBetaExport/DebtFlow.ipa`.  
+Decision: Continue internal beta preparation without buying a domain. Use free hosting if App Store Connect requires public privacy/support URLs.  
+Next: Decide whether to approve internal TestFlight upload or continue with local IPA/device testing.
+
+Date: 2026-06-30  
+Phase: Internal beta release preflight  
+Task: GitHub Pages privacy/support setup  
+What changed: Prepared GitHub Pages files under `/docs` for the support and privacy URLs needed by App Store Connect metadata.  
+Verification: Documentation/static file review; planned URLs are `https://stevencreal.github.io/DebtFlow/privacy/` and `https://stevencreal.github.io/DebtFlow/support/` once GitHub Pages is enabled from `/docs`.  
+Decision: Use GitHub Pages instead of a paid domain.  
+Next: Enable GitHub Pages in the GitHub repository settings and verify both URLs.
