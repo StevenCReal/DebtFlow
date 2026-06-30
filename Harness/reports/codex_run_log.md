@@ -1255,3 +1255,27 @@ Blocked: External release remains blocked by approval and checklist prerequisite
 Decisions: Do not upload, invite testers, submit for review, or release from this task  
 Risks: Any TestFlight/App Store action remains red and requires a separate approval task  
 Next: Persistence schema versioning or release blocker resolution after approval
+
+## 2026-06-30 - Internal Beta Preflight
+
+Agent Run Report  
+Phase: Internal beta release preflight  
+Task ID: Internal beta preflight  
+Owner: Release Agent / Manager Agent  
+Risk: Red  
+Files changed: `project.yml`, `AppTarget/Info.plist`, generated Xcode project, internal beta checklist, preflight report, status, next actions, progress, retrieval, run log  
+Implemented: Version/build preparation for internal beta archive; no upload or distribution  
+Verification: `swift test` passed with 71 tests; generic iOS Simulator build passed; Release archive passed and reports `1.1 (2)`  
+Gate: Partial pass  
+Issues: Bundle ID remains `com.local.DebtFlow`; App Icon is missing; privacy/support URLs and upload approval are missing  
+Next: Human release identity/assets and explicit upload decision
+
+Manager Report  
+Phase: Internal beta release preflight  
+Task: Internal beta preflight  
+Work board: Release-track action outside implementation board  
+Subagents: Release/Manager responsibility applied  
+Blocked: Upload/distribution blocked by missing bundle ID, App Icon, URLs/privacy metadata, and explicit upload approval  
+Decisions: Prepare archive locally but do not upload or invite testers  
+Risks: TestFlight/App Store actions remain red  
+Next: Collect release identity/assets

@@ -33,8 +33,8 @@ Those require an explicit release-track approval after this checklist is reviewe
 |---|---|---|
 | Bundle identifier | `com.local.DebtFlow` | Must be replaced with an owned production/beta bundle ID before upload. |
 | Development team | `92ADYB9LJW` in `project.yml` | Confirm it is the intended Apple Developer team. |
-| Version | `MARKETING_VERSION = 1.0`, build `1` | Decide whether beta should be `1.1` or keep `1.0` with build increment. |
-| App icon | `ASSETCATALOG_COMPILER_APPICON_NAME` is empty | Add a real app icon asset catalog before upload. |
+| Version | `MARKETING_VERSION = 1.1`, build `2` | Updated during internal beta preflight. |
+| App icon | `ASSETCATALOG_COMPILER_APPICON_NAME` is empty | Add or approve a real app icon asset catalog before upload. |
 | Launch screen | `AppTarget/LaunchScreen.storyboard` exists | Pass for launch screen presence. |
 | Screenshots | Internal screenshot packs exist under `Harness/assets` | Need App Store/TestFlight-ready device screenshots if distribution begins. |
 | Privacy | Local-first app, no backend/auth/cloud | App privacy details still need formal App Store Connect answers. |
@@ -72,6 +72,7 @@ Choose one before doing any release work:
 | Set marketing version/build number | pending | Release | Decide `1.1` vs `1.0` beta semantics. |
 | Archive on Release config | pending | Release | Use Xcode archive only after approval. |
 | Export/upload only after approval | blocked | Human | P19-005 does not upload. |
+| Release archive | done | Local archive passed for version `1.1` build `2`; see `v1_1_internal_beta_preflight.md`. |
 
 ## App Icon and Assets Checklist
 
@@ -159,6 +160,7 @@ Before distribution, prepare screenshots that are:
 | Feedback capture template | pass | P19-040. |
 | Physical-device smoke test | pending | Required before broader beta. |
 | App icon/home screen check | pending | Blocked by missing app icon. |
+| Release archive | pass | Version `1.1` build `2` archive created locally. |
 
 ## Known Blockers Before Upload
 

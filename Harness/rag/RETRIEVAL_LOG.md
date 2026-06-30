@@ -469,3 +469,13 @@ Key context extracted: Bundle ID is local, app icon asset is missing, v1.1 local
 Missing context: Human-owned Apple Developer/App Store Connect account choices, support/privacy URLs, app icon asset, and release approval.  
 Confidence: high  
 Next action: Persistence schema versioning or approval-gated release blocker resolution.
+
+Date: 2026-06-30  
+Task ID: Internal beta preflight  
+Agent: Release Agent / Manager Agent  
+Retrieved files: `project.yml`, generated Xcode project, Info.plist, internal beta checklist, release checklist, archive Info.plist, and status records.  
+Reason for retrieval: Start internal beta release preparation after user approval.  
+Key context extracted: Release archive succeeds locally; version settings needed Info.plist/XcodeGen correction; bundle ID remains local and App Icon remains missing.  
+Missing context: Owned bundle identifier, App Icon approval/assets, support URL, privacy URL, App Store Connect app record, and explicit upload approval.  
+Confidence: high  
+Next action: Resolve release identity/assets before upload.

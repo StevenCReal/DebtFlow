@@ -359,3 +359,11 @@ What changed: Created internal beta release checklist covering signing, bundle I
 Verification: Checklist review completed; Apple official TestFlight/product page/privacy/app icon references consulted.  
 Decision: P19-005 passes as checklist-only work; no upload, TestFlight distribution, App Review submission, or external release performed.  
 Next: P19-021 persistence schema versioning or a separate approval-gated release-track blocker resolution task.
+
+Date: 2026-06-30  
+Phase: Internal beta release preflight  
+Task: Internal beta preflight  
+What changed: Updated version/build configuration to `1.1 (2)`, regenerated Xcode project, and created a local Release archive.  
+Verification: `swift test` passed with 71 tests; generic iOS Simulator build passed; Release archive passed and reports version `1.1`, build `2`.  
+Decision: Local archive path is healthy; upload remains blocked by bundle ID, App Icon, URLs/privacy metadata, and explicit upload approval.  
+Next: Human owner provides release identity/assets and confirms whether to proceed to internal TestFlight upload.
