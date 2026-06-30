@@ -327,3 +327,11 @@ What changed: Completed localization and Dynamic Type audit, added configurable 
 Verification: `swift test` passed with 68 tests; iPhone SE English accessibility-large UI screenshot walkthrough passed with 16 screenshots.  
 Decision: P19-004 passes with a tracked Dashboard compact-layout follow-up for `Start review`.  
 Next: P19-030 notification delivery verification.
+
+Date: 2026-06-30  
+Phase: Post-v1.1 QA  
+Task: P19-030  
+What changed: Added a testable notification delivery boundary, verified cleanup/authorization/scheduling behavior with injected tests, and ran simulator build/install/launch sanity.  
+Verification: `swift test` passed with 71 tests; generic iOS Simulator build passed; iPhone 17 simulator build/install/launch passed for `com.local.DebtFlow`.  
+Decision: P19-030 passes for local/simulator verification; keep physical-device banner delivery as a beta checklist item.  
+Next: P19-020 persistence strategy evaluation.

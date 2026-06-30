@@ -1,8 +1,8 @@
 # Next Actions
 
-1. Start P19-030 notification delivery verification.
+1. Start P19-020 persistence strategy evaluation.
 2. Use the UI screenshot harness as the repeatable capture path for future guide and localization updates.
-3. Schedule a compact-layout follow-up for Dashboard `Start review` on iPhone SE English accessibility-large before external beta.
+3. Keep one physical-device notification banner smoke test in the beta checklist.
 4. Keep external release/TestFlight/App Store approval separate.
 5. Keep destructive restore implementation blocked until a separate implementation gate.
 6. Keep multi-currency implementation as a separate gated future task.

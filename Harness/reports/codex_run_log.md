@@ -1159,3 +1159,27 @@ Blocked: None
 Decisions: Keep Dashboard compact-layout redesign as a future polish task; use Plan Review as the repeatable Monthly Review screenshot entry  
 Risks: Real-device Dynamic Type validation still recommended before external beta  
 Next: Notification delivery verification
+
+## 2026-06-30 - P19-030
+
+Agent Run Report  
+Phase: Post-v1.1 QA  
+Task ID: P19-030  
+Owner: iOS Architect Agent / QA Eval Agent  
+Risk: Yellow  
+Files changed: Local notification scheduler, notification tests, notification verification report, eval, context pack, status, next actions, progress, retrieval, run log, and token records  
+Implemented: Testable notification delivery boundary and scheduler tests for cleanup, authorization denial, and successful scheduling  
+Verification: `swift test` passed with 71 tests; generic iOS Simulator build passed; iPhone 17 simulator build/install/launch passed  
+Gate: Pass  
+Issues: Physical-device banner delivery remains a beta checklist item  
+Next: P19-020 persistence strategy evaluation
+
+Manager Report  
+Phase: Post-v1.1 QA  
+Task: P19-030  
+Work board: P19-030 done; P19-020 next  
+Subagents: iOS/QA responsibility applied  
+Blocked: None for simulator/local verification  
+Decisions: Verify notification permission behavior through injected delivery tests because local `simctl privacy` does not expose notifications  
+Risks: Real-device notification delivery can still differ due to OS settings, Focus, and notification summary  
+Next: Persistence strategy evaluation

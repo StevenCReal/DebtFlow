@@ -117,43 +117,122 @@ public protocol LocalNotificationScheduling: Sendable {
     func replaceScheduledNotifications(with requests: [LocalNotificationRequest]) async throws
 }
 
-#if canImport(UserNotifications)
-import UserNotifications
+public struct ScheduledLocalNotification: Equatable, Sendable {
+    public var id: String
+    public var title: String
+    public var body: String
+    public var day: Int
+    public var hour: Int
+    public var minute: Int
+    public var repeatsMonthly: Bool
 
-public struct UserNotificationsLocalScheduler: LocalNotificationScheduling, @unchecked Sendable {
-    private let center: UNUserNotificationCenter
+    public init(
+        id: String,
+        title: String,
+        body: String,
+        day: Int,
+        hour: Int,
+        minute: Int,
+        repeatsMonthly: Bool
+    ) {
+        self.id = id
+        self.title = title
+        self.body = body
+        self.day = day
+        self.hour = hour
+        self.minute = minute
+        self.repeatsMonthly = repeatsMonthly
+    }
+}
 
-    public init(center: UNUserNotificationCenter = .current()) {
+public protocol LocalNotificationDeliveryCenter: Sendable {
+    func pendingNotificationIdentifiers() async -> [String]
+    func removePendingNotificationRequests(withIdentifiers identifiers: [String])
+    func requestAuthorization() async throws -> Bool
+    func add(_ notification: ScheduledLocalNotification) async throws
+}
+
+public struct LocalNotificationDeliveryScheduler<DeliveryCenter: LocalNotificationDeliveryCenter>: LocalNotificationScheduling {
+    private let center: DeliveryCenter
+
+    public init(center: DeliveryCenter) {
         self.center = center
     }
 
     public func replaceScheduledNotifications(with requests: [LocalNotificationRequest]) async throws {
-        let pendingRequests = await center.pendingNotificationRequests()
-        let existingDebtFlowIdentifiers = pendingRequests
-            .map(\.identifier)
+        let existingDebtFlowIdentifiers = await center.pendingNotificationIdentifiers()
             .filter(LocalNotificationIdentifier.isDebtFlowIdentifier)
         center.removePendingNotificationRequests(withIdentifiers: existingDebtFlowIdentifiers)
 
         guard !requests.isEmpty else { return }
 
-        let granted = try await center.requestAuthorization(options: [.alert, .sound, .badge])
+        let granted = try await center.requestAuthorization()
         guard granted else { return }
 
         for request in requests {
-            let content = UNMutableNotificationContent()
-            content.title = String(localized: String.LocalizationValue(request.titleKey))
-            content.body = String(localized: String.LocalizationValue(request.bodyKey))
-            content.sound = .default
-
-            var components = DateComponents()
-            components.day = request.day
-            components.hour = request.hour
-            components.minute = request.minute
-
-            let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: request.repeatsMonthly)
-            let notificationRequest = UNNotificationRequest(identifier: request.id, content: content, trigger: trigger)
-            try await center.add(notificationRequest)
+            try await center.add(
+                ScheduledLocalNotification(
+                    id: request.id,
+                    title: String(localized: String.LocalizationValue(request.titleKey)),
+                    body: String(localized: String.LocalizationValue(request.bodyKey)),
+                    day: request.day,
+                    hour: request.hour,
+                    minute: request.minute,
+                    repeatsMonthly: request.repeatsMonthly
+                )
+            )
         }
+    }
+}
+
+#if canImport(UserNotifications)
+import UserNotifications
+
+public struct UserNotificationsLocalScheduler: LocalNotificationScheduling, @unchecked Sendable {
+    private let scheduler: LocalNotificationDeliveryScheduler<UserNotificationDeliveryCenter>
+
+    public init(center: UNUserNotificationCenter = .current()) {
+        self.scheduler = LocalNotificationDeliveryScheduler(center: UserNotificationDeliveryCenter(center: center))
+    }
+
+    public func replaceScheduledNotifications(with requests: [LocalNotificationRequest]) async throws {
+        try await scheduler.replaceScheduledNotifications(with: requests)
+    }
+}
+
+private struct UserNotificationDeliveryCenter: LocalNotificationDeliveryCenter, @unchecked Sendable {
+    private let center: UNUserNotificationCenter
+
+    init(center: UNUserNotificationCenter) {
+        self.center = center
+    }
+
+    func pendingNotificationIdentifiers() async -> [String] {
+        await center.pendingNotificationRequests().map(\.identifier)
+    }
+
+    func removePendingNotificationRequests(withIdentifiers identifiers: [String]) {
+        center.removePendingNotificationRequests(withIdentifiers: identifiers)
+    }
+
+    func requestAuthorization() async throws -> Bool {
+        try await center.requestAuthorization(options: [.alert, .sound, .badge])
+    }
+
+    func add(_ notification: ScheduledLocalNotification) async throws {
+        let content = UNMutableNotificationContent()
+        content.title = notification.title
+        content.body = notification.body
+        content.sound = .default
+
+        var components = DateComponents()
+        components.day = notification.day
+        components.hour = notification.hour
+        components.minute = notification.minute
+
+        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: notification.repeatsMonthly)
+        let request = UNNotificationRequest(identifier: notification.id, content: content, trigger: trigger)
+        try await center.add(request)
     }
 }
 #endif

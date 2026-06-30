@@ -1,7 +1,7 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: P19-004 complete  
+Current task: P19-030 complete  
 Work board status: v1.1 local development milestone complete; external release not approved  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 68 tests passing  
@@ -36,7 +36,6 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Phase 26 v1.1 Regression and Release Review
 
 ## Pending Post-v1.1 Tasks
-- Notification delivery verification
 - Persistence strategy evaluation
 - Internal beta release checklist
 
@@ -64,6 +63,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 | Milestones | done, local-progress derived |
 | Profile + Settings | done |
 | Local Notifications | done, Profile-triggered local scheduling wired |
+| Notification delivery verification | done for simulator/local scheduler boundary |
 | CSV Export | done, local ShareLink exports wired |
 | Privacy / Disclaimer | done |
 | Localization | done for implemented surfaces |
@@ -106,6 +106,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - P19-002 UI screenshot harness passed on iPhone 17 iOS 26.5 and generated 16 screenshots under `/tmp/debtflow-screenshots/v1_1_ui_tests`.
 - P19-003 v1.1 illustrated user guide created with persistent screenshots under `Harness/assets/v1_1_screenshots`.
 - P19-004 localization and Dynamic Type audit completed; iPhone SE English accessibility-large UI screenshot walkthrough passed and generated 16 persistent screenshots under `Harness/assets/v1_1_dynamic_type_audit/se_en_accessibility_large`.
+- P19-030 notification delivery verification completed; `swift test` passes with 71 tests and iPhone 17 simulator build/install/launch passed for `com.local.DebtFlow`.
 - Screenshots captured:
   - `/tmp/debtflow-screenshots/debtflow-launch-app.png`
   - `/tmp/debtflow-screenshots/debtflow-dashboard-padding-wait.png`
@@ -115,7 +116,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Multi-currency debt planning is not implemented; V1.1-019 defines the required model and gates before calculation changes.
 - SwiftData integration remains unevaluated; current persistence uses local Codable JSON stores.
 - App Store/TestFlight packaging, signing, provisioning, and store metadata are out of scope until a separate red approval.
-- Notification delivery needs deeper real-device verification.
+- Physical-device notification banner delivery remains recommended before external beta because simulator privacy controls did not expose a notifications service.
 - Dashboard `Start review` can sit close to the floating tab bar on iPhone SE with English accessibility-large text; Plan tab Review remains usable, and Dashboard compact-layout polish is recommended before external beta.
 - `Harness/reports/final_v1_report.md` reflects the P18 release-review moment; P19 documents capture post-P18 polish.
 
@@ -125,10 +126,10 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-P19-004 localization and Dynamic Type audit completed. Monthly Review navigation is now fixed at the bottom, the screenshot harness supports language/config variants, and the hardest iPhone SE English accessibility-large screenshot flow passes.
+P19-030 notification delivery verification completed. Notification scheduling now has test coverage for cleanup, authorization denial, and successful local scheduling.
 
 ## Last Human Feedback Summary
 Human approved continuing yellow and red tasks today. V1.1-018 proceeded as a red report task; no external release was performed.
 
 ## Next Recommended Action
-Next recommended action is P19-030 notification delivery verification, followed by P19-020 persistence strategy evaluation.
+Next recommended action is P19-020 persistence strategy evaluation.
