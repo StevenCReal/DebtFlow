@@ -9,6 +9,15 @@ Requested change: Build according to the specification.
 Manager Agent response: Started with Phase 0 as specified.  
 Status: resolved
 
+Date: 2026-06-30  
+Phase: Post-v1.1 product learning  
+Task ID: P19-040  
+Feedback: Create a structured beta feedback capture template for future testers.  
+Severity: low  
+Requested change: Provide a reusable template that maps feedback to screen, severity, risk, status, and task.  
+Manager Agent response: Created `Harness/reports/v1_1_beta_feedback_template.md`; kept this file as the harness/user feedback history log.  
+Status: resolved
+
 Date: 2026-06-29  
 Phase: Phase 19  
 Task ID: P19-001  

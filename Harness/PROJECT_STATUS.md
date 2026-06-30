@@ -1,7 +1,7 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: P19-020 complete  
+Current task: P19-040 complete  
 Work board status: v1.1 local development milestone complete; external release not approved  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 71 tests passing  
@@ -83,6 +83,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 | v1.1 regression gate | done |
 | v1.1 final report | done |
 | Dashboard/Plan clarity polish | done |
+| Beta feedback capture template | done |
 | Multi-currency planning model | done, proposal only |
 | Monthly Review user flow | done, proposal only |
 | Monthly Review architecture | done, proposal only |
@@ -108,6 +109,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - P19-004 localization and Dynamic Type audit completed; iPhone SE English accessibility-large UI screenshot walkthrough passed and generated 16 persistent screenshots under `Harness/assets/v1_1_dynamic_type_audit/se_en_accessibility_large`.
 - P19-030 notification delivery verification completed; `swift test` passes with 71 tests and iPhone 17 simulator build/install/launch passed for `com.local.DebtFlow`.
 - P19-020 persistence strategy evaluation completed; recommendation is to stay on Codable JSON and add explicit local schema versioning before any SwiftData migration.
+- P19-040 beta feedback capture template completed at `Harness/reports/v1_1_beta_feedback_template.md`.
 - Screenshots captured:
   - `/tmp/debtflow-screenshots/debtflow-launch-app.png`
   - `/tmp/debtflow-screenshots/debtflow-dashboard-padding-wait.png`
@@ -127,10 +129,10 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-P19-020 persistence strategy evaluation completed. Recommendation is to keep Codable JSON for v1.1/internal beta hardening and make P19-021 a schema-versioning/migration-plan task.
+P19-040 beta feedback capture template completed. Future tester feedback can now be captured with screen/workflow, severity, risk, status, and mapped task.
 
 ## Last Human Feedback Summary
 Human approved continuing yellow and red tasks today. V1.1-018 proceeded as a red report task; no external release was performed.
 
 ## Next Recommended Action
-Next recommended action is P19-040 beta feedback capture template, or P19-021 persistence schema versioning if data durability is prioritized.
+Next recommended action is P19-005 internal beta release checklist if release-track documentation is desired, or P19-021 persistence schema versioning if data durability is prioritized.

@@ -1,6 +1,6 @@
 # Next Actions
 
-1. Start P19-040 beta feedback capture template, or P19-021 persistence schema versioning if data durability is prioritized.
+1. Start P19-005 internal beta release checklist if release-track documentation is desired, or P19-021 persistence schema versioning if data durability is prioritized.
 2. Use the UI screenshot harness as the repeatable capture path for future guide and localization updates.
 3. Keep one physical-device notification banner smoke test in the beta checklist.
 4. Keep external release/TestFlight/App Store approval separate.
@@ -10,3 +10,4 @@
 8. Keep JSON restore/overwrite gated despite today's red-task approval; destructive behavior still needs an explicit implementation plan.
 9. Keep TestFlight/App Store work gated behind release-track checklist and explicit shipping approval.
 10. Do not migrate to SwiftData until explicit schema versioning, backup, recovery, and migration tests exist.
+11. Use `Harness/reports/v1_1_beta_feedback_template.md` for tester feedback capture.

@@ -343,3 +343,11 @@ What changed: Completed persistence strategy evaluation comparing Codable JSON a
 Verification: Documentation review; latest `swift test` remains 71 tests passing from P19-030.  
 Decision: Stay on Codable JSON for v1.1/internal beta hardening; do not migrate to SwiftData until schema versioning, backups, recovery, and migration tests exist.  
 Next: P19-040 beta feedback capture template or P19-021 persistence schema versioning.
+
+Date: 2026-06-30  
+Phase: Post-v1.1 product learning  
+Task: P19-040  
+What changed: Created a structured beta feedback capture template with screen taxonomy, feedback type, severity, risk, task mapping rules, triage queue, and manager checklist.  
+Verification: Documentation review completed.  
+Decision: P19-040 passes and is complete.  
+Next: P19-005 internal beta release checklist or P19-021 persistence schema versioning.
