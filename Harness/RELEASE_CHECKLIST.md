@@ -1,5 +1,7 @@
 # Release Checklist
 
+For v1.1 internal beta readiness, use `Harness/reports/v1_1_internal_beta_release_checklist.md`.
+
 - App builds.
 - Tests pass.
 - Required v1.0 features complete.

@@ -1231,3 +1231,27 @@ Blocked: None
 Decisions: Keep `FEEDBACK_LOG.md` as harness history and use `v1_1_beta_feedback_template.md` for tester capture  
 Risks: Feedback that implies red-risk work still needs explicit approval  
 Next: Internal beta checklist or persistence schema versioning
+
+## 2026-06-30 - P19-005
+
+Agent Run Report  
+Phase: Post-v1.1 release readiness  
+Task ID: P19-005  
+Owner: Release Agent / Manager Agent  
+Risk: Red  
+Files changed: Internal beta release checklist, release checklist pointer, eval, context pack, status, next actions, progress, retrieval, run log, and token records  
+Implemented: Documentation-only internal beta readiness checklist  
+Verification: Checklist review; Apple official TestFlight, app privacy, product page, screenshot, and app icon references consulted  
+Gate: Pass as checklist only  
+Issues: Bundle ID, app icon, privacy metadata, support/privacy URLs, physical-device notification smoke test, and explicit release approval remain blockers  
+Next: P19-021 persistence schema versioning or approval-gated release blocker resolution
+
+Manager Report  
+Phase: Post-v1.1 release readiness  
+Task: P19-005  
+Work board: P19-005 done  
+Subagents: Release/Manager responsibility applied  
+Blocked: External release remains blocked by approval and checklist prerequisites  
+Decisions: Do not upload, invite testers, submit for review, or release from this task  
+Risks: Any TestFlight/App Store action remains red and requires a separate approval task  
+Next: Persistence schema versioning or release blocker resolution after approval

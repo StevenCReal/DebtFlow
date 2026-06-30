@@ -1,7 +1,7 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: P19-040 complete  
+Current task: P19-005 complete  
 Work board status: v1.1 local development milestone complete; external release not approved  
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 71 tests passing  
@@ -36,7 +36,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Phase 26 v1.1 Regression and Release Review
 
 ## Pending Post-v1.1 Tasks
-- Internal beta release checklist
+- Persistence schema versioning and migration plan if data durability is prioritized
 
 ## Feature Completion
 | Feature | Status |
@@ -69,6 +69,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 | Localization | done for implemented surfaces |
 | Xcode app target | done |
 | Release review | done |
+| Internal beta release checklist | done, checklist only |
 | User guide | initial v1.0 guide created |
 | v1.1 illustrated user guide | done |
 | v1.1 localization and Dynamic Type audit | done |
@@ -110,6 +111,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - P19-030 notification delivery verification completed; `swift test` passes with 71 tests and iPhone 17 simulator build/install/launch passed for `com.local.DebtFlow`.
 - P19-020 persistence strategy evaluation completed; recommendation is to stay on Codable JSON and add explicit local schema versioning before any SwiftData migration.
 - P19-040 beta feedback capture template completed at `Harness/reports/v1_1_beta_feedback_template.md`.
+- P19-005 internal beta release checklist completed at `Harness/reports/v1_1_internal_beta_release_checklist.md`; no upload, TestFlight distribution, App Review submission, or external release performed.
 - Screenshots captured:
   - `/tmp/debtflow-screenshots/debtflow-launch-app.png`
   - `/tmp/debtflow-screenshots/debtflow-dashboard-padding-wait.png`
@@ -119,6 +121,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Multi-currency debt planning is not implemented; V1.1-019 defines the required model and gates before calculation changes.
 - SwiftData migration is not recommended yet; current persistence uses local Codable JSON stores and needs explicit local schema versioning before migration.
 - App Store/TestFlight packaging, signing, provisioning, and store metadata are out of scope until a separate red approval.
+- Internal beta checklist identifies blockers: production bundle ID, app icon asset, privacy metadata, support/privacy URLs, physical-device notification smoke test, and explicit release-track approval.
 - Physical-device notification banner delivery remains recommended before external beta because simulator privacy controls did not expose a notifications service.
 - Dashboard `Start review` can sit close to the floating tab bar on iPhone SE with English accessibility-large text; Plan tab Review remains usable, and Dashboard compact-layout polish is recommended before external beta.
 - `Harness/reports/final_v1_report.md` reflects the P18 release-review moment; P19 documents capture post-P18 polish.
@@ -129,10 +132,10 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-P19-040 beta feedback capture template completed. Future tester feedback can now be captured with screen/workflow, severity, risk, status, and mapped task.
+P19-005 internal beta release checklist completed as documentation only. Release/upload/distribution remains blocked pending explicit human approval and checklist blockers.
 
 ## Last Human Feedback Summary
 Human approved continuing yellow and red tasks today. V1.1-018 proceeded as a red report task; no external release was performed.
 
 ## Next Recommended Action
-Next recommended action is P19-005 internal beta release checklist if release-track documentation is desired, or P19-021 persistence schema versioning if data durability is prioritized.
+Next recommended action is P19-021 persistence schema versioning if engineering hardening continues, or a separate approval-gated release-track task to resolve beta blockers.

@@ -351,3 +351,11 @@ What changed: Created a structured beta feedback capture template with screen ta
 Verification: Documentation review completed.  
 Decision: P19-040 passes and is complete.  
 Next: P19-005 internal beta release checklist or P19-021 persistence schema versioning.
+
+Date: 2026-06-30  
+Phase: Post-v1.1 release readiness  
+Task: P19-005  
+What changed: Created internal beta release checklist covering signing, bundle ID, app icon, metadata, privacy, screenshots, tester setup, QA gates, blockers, and approval record.  
+Verification: Checklist review completed; Apple official TestFlight/product page/privacy/app icon references consulted.  
+Decision: P19-005 passes as checklist-only work; no upload, TestFlight distribution, App Review submission, or external release performed.  
+Next: P19-021 persistence schema versioning or a separate approval-gated release-track blocker resolution task.
