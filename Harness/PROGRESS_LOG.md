@@ -399,3 +399,11 @@ What changed: Verified GitHub Pages privacy and support URLs are live.
 Verification: `curl -L -I https://stevencreal.github.io/DebtFlow/privacy/` returned HTTP 200; `curl -L -I https://stevencreal.github.io/DebtFlow/support/` returned HTTP 200; page titles match DebtFlow Privacy Policy and DebtFlow Support.  
 Decision: Privacy/support URL blocker is resolved for internal beta metadata.  
 Next: Decide whether to approve internal TestFlight upload.
+
+Date: 2026-06-30
+Phase: Internal beta release preflight
+Task: Internal TestFlight upload attempt
+What changed: Created App Store Connect upload export options and attempted an internal-only TestFlight upload after explicit approval.
+Verification: `xcodebuild -exportArchive` reached App Store Connect authentication and failed with `No Accounts with App Store Connect Access`.
+Decision: Upload is blocked by App Store Connect provider/account access, not app code. No upload, distribution, tester invitation, or App Review submission occurred.
+Next: Provide an ASC-capable Xcode account or ASC API key credentials before retrying upload.

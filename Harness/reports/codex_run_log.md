@@ -1375,3 +1375,27 @@ Blocked: TestFlight upload remains blocked pending explicit approval
 Decisions: Use GitHub Pages URLs for App Store Connect metadata  
 Risks: App Store Connect metadata/upload may still expose account-specific blockers  
 Next: Upload approval decision
+
+## 2026-06-30 - Internal TestFlight Upload Attempt
+
+Agent Run Report
+Phase: Internal beta release preflight
+Task ID: Internal TestFlight upload attempt
+Owner: Release Agent / Manager Agent
+Risk: Red
+Files changed: App Store Connect upload export options, upload attempt report, status, next actions, progress, retrieval, run log
+Implemented: Created internal-only TestFlight upload options and attempted upload after explicit approval
+Verification: `xcodebuild -exportArchive` reached App Store Connect authentication and failed with `No Accounts with App Store Connect Access`
+Gate: Blocked
+Issues: Local Xcode account has no App Store Connect provider access
+Next: Sign into Xcode with ASC access, add current Apple ID to ASC, or provide ASC API key credentials
+
+Manager Report
+Phase: Internal beta release preflight
+Task: Internal TestFlight upload attempt
+Work board: Release-track action outside implementation board
+Subagents: Release/Manager responsibility applied
+Blocked: Upload/distribution blocked by App Store Connect account/provider access
+Decisions: Do not retry upload until credentials/provider access are available
+Risks: App code is release-ready locally, but TestFlight cannot proceed from this machine/account state
+Next: Resolve ASC account access, then rerun upload

@@ -519,3 +519,13 @@ Key context extracted: Privacy and support URLs both return HTTP 200 and expecte
 Missing context: App Store Connect upload approval.  
 Confidence: high  
 Next action: Decide whether to upload to internal TestFlight.
+
+Date: 2026-06-30
+Task ID: INTERNAL-BETA-TESTFLIGHT-UPLOAD
+Agent: Release Agent / Manager Agent
+Retrieved files: `ExportOptions/internal-testflight-uploadOptions.plist`, `Harness/reports/v1_1_internal_beta_preflight.md`, `Harness/PROJECT_STATUS.md`, `Harness/NEXT_ACTIONS.md`, release logs.
+Reason for retrieval: Record approved internal TestFlight upload attempt and resulting blocker.
+Key context extracted: Archive, signing, local export, and GitHub Pages URL gates had already passed; upload failed only after reaching App Store Connect authentication.
+Missing context: App Store Connect provider access/API key credentials are unavailable in the current Xcode environment.
+Confidence: high
+Next action: Resolve ASC account access before retrying upload.

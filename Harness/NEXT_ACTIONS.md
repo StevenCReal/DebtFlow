@@ -1,6 +1,6 @@
 # Next Actions
 
-1. Decide whether to approve internal TestFlight upload.
+1. Resolve App Store Connect upload access: sign into Xcode with an ASC-capable Apple ID, add the current Apple ID to App Store Connect, or provide ASC API key credentials.
 2. Use the UI screenshot harness as the repeatable capture path for future guide and localization updates.
 3. Keep one physical-device notification banner smoke test in the beta checklist.
 4. Keep external release/TestFlight/App Store approval separate.
@@ -13,3 +13,4 @@
 11. Use `Harness/reports/v1_1_beta_feedback_template.md` for tester feedback capture.
 12. Use `Harness/reports/v1_1_internal_beta_release_checklist.md` before any TestFlight/App Store action.
 13. Review `Harness/reports/v1_1_internal_beta_preflight.md`; local archive is ready as `1.1 (2)` with bundle ID `com.stevenchen.DebtFlow`.
+14. Review `Harness/reports/v1_1_testflight_upload_attempt.md`; upload attempt is blocked by App Store Connect provider access, not app code.
