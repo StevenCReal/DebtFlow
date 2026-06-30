@@ -1399,3 +1399,27 @@ Blocked: Upload/distribution blocked by App Store Connect account/provider acces
 Decisions: Do not retry upload until credentials/provider access are available
 Risks: App code is release-ready locally, but TestFlight cannot proceed from this machine/account state
 Next: Resolve ASC account access, then rerun upload
+
+## 2026-06-30 - Local Beta Path Selected
+
+Agent Run Report
+Phase: Local beta release path
+Task ID: Local beta decision
+Owner: Release Agent / Manager Agent
+Risk: Yellow
+Files changed: Local beta plan, status, next actions, progress, run log, token log
+Implemented: Documented Xcode simulator/device local beta path and smoke checklist
+Verification: Local IPA exists at `/tmp/DebtFlowInternalBetaExport/DebtFlow.ipa`
+Gate: Pass
+Issues: TestFlight remains deferred until Apple Developer Program/App Store Connect access exists
+Next: Run local beta smoke checklist
+
+Manager Report
+Phase: Local beta release path
+Task: Local beta decision
+Work board: Release-track action outside implementation board
+Subagents: Release/Manager responsibility applied
+Blocked: External/TestFlight distribution remains blocked by paid/provider access
+Decisions: Proceed locally first; do not spend on App Store Connect/TestFlight now
+Risks: Local beta cannot invite remote testers through TestFlight
+Next: Use Xcode simulator/device install for testing

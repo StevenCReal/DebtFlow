@@ -407,3 +407,11 @@ What changed: Created App Store Connect upload export options and attempted an i
 Verification: `xcodebuild -exportArchive` reached App Store Connect authentication and failed with `No Accounts with App Store Connect Access`.
 Decision: Upload is blocked by App Store Connect provider/account access, not app code. No upload, distribution, tester invitation, or App Review submission occurred.
 Next: Provide an ASC-capable Xcode account or ASC API key credentials before retrying upload.
+
+Date: 2026-06-30
+Phase: Local beta release path
+Task: Local beta decision
+What changed: Parked TestFlight upload and documented the local beta path after confirming Apple Developer Program/App Store Connect access is paid/provider-gated.
+Verification: Local IPA exists at `/tmp/DebtFlowInternalBetaExport/DebtFlow.ipa`; Xcode project and archive remain available.
+Decision: Proceed locally first through Xcode simulator/device testing.
+Next: Run local beta smoke checklist.

@@ -1,8 +1,8 @@
 # Project Status
 
 Current phase: v1.1 local polish after Phase 19  
-Current task: Internal beta release preflight blocked on App Store Connect account access
-Work board status: v1.1 local development milestone complete; TestFlight upload attempted but not completed
+Current task: Local beta testing path selected
+Work board status: v1.1 local development milestone complete; TestFlight deferred because App Store Connect requires paid/provider access
 Build status: Swift Package builds with `swift test`; Xcode app target builds for iOS Simulator  
 Test status: 71 tests passing  
 Completeness: v1.0 implementation complete; v1.1 local development milestone complete
@@ -114,6 +114,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - P19-005 internal beta release checklist completed at `Harness/reports/v1_1_internal_beta_release_checklist.md`; no upload, TestFlight distribution, App Review submission, or external release performed.
 - Internal beta preflight started; Release archive now passes locally as version `1.1` build `2`.
 - Internal TestFlight upload attempt reached App Store Connect authentication and failed with `No Accounts with App Store Connect Access`.
+- Local beta path selected; use Xcode simulator/device install first and keep TestFlight deferred.
 - Screenshots captured:
   - `/tmp/debtflow-screenshots/debtflow-launch-app.png`
   - `/tmp/debtflow-screenshots/debtflow-dashboard-padding-wait.png`
@@ -124,7 +125,7 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - SwiftData migration is not recommended yet; current persistence uses local Codable JSON stores and needs explicit local schema versioning before migration.
 - App Store/TestFlight packaging, signing, provisioning, and store metadata are release-track work requiring explicit approval.
 - Internal beta checklist identifies blockers: production bundle ID, app icon asset, privacy metadata, support/privacy URLs, physical-device notification smoke test, and explicit release-track approval.
-- Current release identity is set to `com.stevenchen.DebtFlow`; archive succeeds with a temporary App Icon. GitHub Pages privacy/support URLs are live. Upload was approved and attempted, but remains blocked by App Store Connect provider access for the local Xcode account.
+- Current release identity is set to `com.stevenchen.DebtFlow`; archive succeeds with a temporary App Icon. GitHub Pages privacy/support URLs are live. Upload was approved and attempted, but remains blocked by App Store Connect provider access for the local Xcode account. Human owner chose local beta first instead of paying for App Store Connect/TestFlight access now.
 - Physical-device notification banner delivery remains recommended before external beta because simulator privacy controls did not expose a notifications service.
 - Dashboard `Start review` can sit close to the floating tab bar on iPhone SE with English accessibility-large text; Plan tab Review remains usable, and Dashboard compact-layout polish is recommended before external beta.
 - `Harness/reports/final_v1_report.md` reflects the P18 release-review moment; P19 documents capture post-P18 polish.
@@ -135,10 +136,10 @@ Completeness: v1.0 implementation complete; v1.1 local development milestone com
 - Real-user data migration/reset/import features remain blocked pending explicit plan and approval.
 
 ## Last Manager Report
-Internal beta preflight advanced through local archive, local IPA export, GitHub Pages URL verification, and an approved TestFlight upload attempt. Upload failed at App Store Connect authentication with `No Accounts with App Store Connect Access`, so the blocker is account/provider access rather than app code.
+Internal beta preflight advanced through local archive, local IPA export, GitHub Pages URL verification, and an approved TestFlight upload attempt. Upload failed at App Store Connect authentication with `No Accounts with App Store Connect Access`. Human owner chose to proceed with local beta testing first.
 
 ## Last Human Feedback Summary
 Human approved continuing yellow and red tasks today. V1.1-018 proceeded as a red report task; no external release was performed.
 
 ## Next Recommended Action
-Next recommended action is to sign into Xcode with an App Store Connect-capable Apple ID, add the current Apple ID to App Store Connect, or provide ASC API key credentials for CLI upload.
+Next recommended action is to run local beta smoke testing through Xcode on simulator and, if available, a physical iPhone.
